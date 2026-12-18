@@ -3,3 +3,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Keep QA and regression tests local; the repository tracks game source and assets.
+test-*
