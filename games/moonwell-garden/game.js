@@ -102,7 +102,7 @@
     } else if (state.action === 'water') {
       els.actionContent.innerHTML = '<p class="action-copy">Give one planted bed a deep drink. Water restores soil moisture and can nurse a tired flower back.</p><div class="gather-options"><div class="gather-choice" aria-hidden="true"><span class="gather-symbol">◈</span><span><b>Deep drink</b><small>Spend 1 water · add 2 moisture · restore vitality</small></span></div></div>';
     } else {
-      els.actionContent.innerHTML = `<p class="action-copy">Gather from the quiet edges of the garden. Choose one bundle to bring back.</p><div class="gather-options"><button type="button" class="gather-choice ${state.gather === 'water' ? 'chosen' : ''}" data-gather="water" aria-pressed="${state.gather === 'water'}"><span class="gather-symbol" aria-hidden="true">◈</span><span><b>Collect water · +3</b><small>Fill a little from the moonwell</small></span></button><button type="button" class="gather-choice ${state.gather === 'seeds' ? 'chosen' : ''}" data-gather="seeds" aria-pressed="${state.gather === 'seeds'}"><span class="gather-symbol" aria-hidden="true">✿</span><span><b>Collect seeds · +2</b><small>Gather from the old seed tin</small></span></button></div>`;
+      els.actionContent.innerHTML = `<p class="action-copy">Gather from the quiet edges of the garden. Choose one bundle to bring back.</p><div class="gather-options"><button type="button" class="gather-choice ${state.gather === 'water' ? 'chosen' : ''}" data-gather="water" aria-pressed="${state.gather === 'water'}" ${state.finished ? 'disabled' : ''}><span class="gather-symbol" aria-hidden="true">◈</span><span><b>Collect water · +3</b><small>Fill a little from the moonwell</small></span></button><button type="button" class="gather-choice ${state.gather === 'seeds' ? 'chosen' : ''}" data-gather="seeds" aria-pressed="${state.gather === 'seeds'}" ${state.finished ? 'disabled' : ''}><span class="gather-symbol" aria-hidden="true">✿</span><span><b>Collect seeds · +2</b><small>Gather from the old seed tin</small></span></button></div>`;
     }
   }
 
@@ -286,7 +286,7 @@
       state.ready = false;
       say(`${FLOWERS[state.flower].name} selected. Find an open bed for it.`);
       render();
-    } else if (gather) {
+    } else if (gather && !gather.disabled && !state.finished) {
       state.gather = gather.dataset.gather;
       state.ready = true;
       say(state.gather === 'water' ? 'A small refill from the moonwell. Ready to gather.' : 'Two more seed packets for the garden. Ready to gather.');

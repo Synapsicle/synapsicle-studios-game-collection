@@ -148,6 +148,8 @@
 
   function finishLost(reason) {
     state.ended = true;
+    state.energy = Math.max(0, state.energy);
+    render();
     setMessage('☁', 'Your light has gone out', reason || 'The garden will wait. Restart and try another path.', 'lost');
   }
 
@@ -178,10 +180,12 @@
     if (tile === '!') cost += 2;
     state.energy -= cost;
 
+    let collectedGlowNow = false;
     if (tile === '+') {
       const key = `${nr},${nc}`;
       if (!state.collectedGlow.has(key)) {
         state.collectedGlow.add(key);
+        collectedGlowNow = true;
         state.energy = Math.min(state.maxEnergy, state.energy + 5);
       }
     }
@@ -209,7 +213,7 @@
     if (owlHit) setMessage('☄', 'The owl brushed past!', `It cost 3 extra sparks. ${state.energy} remain — watch its patrol.`, '');
     else if (tile === '~') setMessage('☾', 'The shade is deep', `Two sparks spent on that step. ${state.energy} remain.`, '');
     else if (tile === '!') setMessage('✧', 'Mind the brambles', `Thorns cost two extra sparks. ${state.energy} remain.`, '');
-    else if (tile === '+' && state.collectedGlow.has(`${nr},${nc}`)) setMessage('✧', 'A little glow returned', `The bloom lent you 5 sparks. ${state.energy} remain.`, '');
+    else if (collectedGlowNow) setMessage('✧', 'A little glow returned', `The bloom lent you 5 sparks. ${state.energy} remain.`, '');
     else setMessage('☾', 'The night is still', `${state.energy} sparks remain. Listen for the owl.`, '');
   }
 

@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a101e">
   <title>Indie Game Collection</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="collection.css">
+  <script src="collection.js" defer></script>
 </head>
 <body>
   <aside class="wip-banner" role="status">WORK IN PROGRESS <span>·</span> RELEASE GATE OPEN</aside>
@@ -13,7 +15,7 @@
     <div class="hero-inner">
       <p class="kicker">A LOCAL PLAYABLE ARCADE</p>
       <h1>Small worlds.<br><em>Big nights.</em></h1>
-      <p class="intro">Eleven independent browser games, from cozy strategy to arcade action. Pick a world and play—no install, account, or network required.</p>
+      <p class="intro">Fifteen independent browser games, from cozy strategy to arcade action. Search by title or style, then pick a world and play—no install, account, or network required.</p>
       <a class="jump" href="#games">Explore the collection <span aria-hidden="true">↓</span></a>
     </div>
     <div class="orbit orbit-one" aria-hidden="true"></div>
@@ -23,9 +25,19 @@
   <main id="games" class="collection">
     <div class="section-head">
       <div><p class="kicker">THE ARCADE</p><h2>Choose your next game</h2></div>
-      <span class="count">11 GAMES</span>
+      <span class="count">15 GAMES</span>
     </div>
-    <div class="game-grid">
+    <div class="search-panel">
+      <label class="search-label" for="game-search">Find a game</label>
+      <div class="search-control">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="game-search" type="search" placeholder="Search titles, styles, or descriptions" autocomplete="off" aria-controls="game-grid">
+        <button class="search-clear" id="clear-search" type="button" aria-label="Clear game search" hidden>Clear</button>
+      </div>
+      <p class="search-status" id="search-status" role="status" aria-live="polite">Showing all 15 games.</p>
+    </div>
+    <p class="empty-state" id="no-games" hidden>No games match that search. Try another title or style.</p>
+    <div class="game-grid" id="game-grid">
       <a class="game-card featured" href="games/tideglass-studio/index.html"><span class="number">01</span><span class="genre">PUZZLE · PROTOTYPE</span><h3>Tideglass Studio</h3><p>Send a signal from the past. Read the route in the future. Can you guide the boat home?</p><span class="play">Play Tideglass <b aria-hidden="true">↗</b></span></a>
       <a class="game-card" href="games/starling-dispatch/index.html"><span class="number">02</span><span class="genre">ROUTE PUZZLE</span><h3>Starling Dispatch</h3><p>Plot a clever courier route through a city of one-way streets.</p><span class="play">Open game <b aria-hidden="true">↗</b></span></a>
       <a class="game-card" href="games/moonwell-garden/index.html"><span class="number">03</span><span class="genre">COZY STRATEGY</span><h3>Moonwell Garden</h3><p>Grow a moonlit garden, one small choice at a time.</p><span class="play">Open game <b aria-hidden="true">↗</b></span></a>
@@ -37,6 +49,10 @@
       <a class="game-card" href="games/rift-runner/index.html"><span class="number">09</span><span class="genre">REFLEX RUNNER</span><h3>Rift Runner</h3><p>Switch lanes, snatch energy, and outrun the shifting rift.</p><span class="play">Open game <b aria-hidden="true">↗</b></span></a>
       <a class="game-card" href="games/deep-signal/index.html"><span class="number">10</span><span class="genre">MEMORY PUZZLE</span><h3>Deep Signal</h3><p>Listen to the sonar. Echo the sequence. Descend into the blue.</p><span class="play">Open game <b aria-hidden="true">↗</b></span></a>
       <a class="game-card" href="games/last-leaf/index.html"><span class="number">11</span><span class="genre">SURVIVAL STRATEGY</span><h3>Last Leaf</h3><p>Steady a fragile plant through ten unpredictable days.</p><span class="play">Open game <b aria-hidden="true">↗</b></span></a>
+      <a class="game-card" href="games/stonewake/index.html"><span class="number">12</span><span class="genre">PEG SOLITAIRE</span><h3>Stonewake</h3><p>Jump the stones, clear each board, and leave one in the center.</p><span class="play">Open game <b aria-hidden="true">↗</b></span></a>
+      <a class="game-card" href="games/clockwork-duel/index.html"><span class="number">13</span><span class="genre">TACTICAL DUEL</span><h3>Clockwork Duel</h3><p>Read an automaton’s telegraph and counter it across five bouts.</p><span class="play">Open game <b aria-hidden="true">↗</b></span></a>
+      <a class="game-card" href="games/velvet-market/index.html"><span class="number">14</span><span class="genre">MERCHANT STRATEGY</span><h3>Velvet Market</h3><p>Read customer clues, price your stock, and build a thriving stall.</p><span class="play">Open game <b aria-hidden="true">↗</b></span></a>
+      <a class="game-card" href="games/bubbles-at-dusk/index.html"><span class="number">15</span><span class="genre">PADDLE ARCADE</span><h3>Bubbles at Dusk</h3><p>Keep the orb aloft and clear three glowing formations.</p><span class="play">Open game <b aria-hidden="true">↗</b></span></a>
     </div>
     <footer><span>Built for the browser. Made to play locally.</span><a href="README.md">Collection notes</a></footer>
   </main>

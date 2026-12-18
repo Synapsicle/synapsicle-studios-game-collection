@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe3">
+  <title>Velvet Market — A six-day merchant game</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="masthead">
+      <div class="brand-mark" aria-hidden="true">VM</div>
+      <div>
+        <p class="eyebrow">A little shop, six market days</p>
+        <h1>Velvet Market</h1>
+      </div>
+      <p class="masthead-note">No clocks. Just careful choices.</p>
+    </header>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">The old arcade</p>
+        <h2 id="intro-title">Make a living by listening.</h2>
+        <p>Each day, a customer leaves you a clue. Choose what to offer, decide what to charge, and build a stall people remember.</p>
+      </div>
+      <div class="win-note"><strong>Your goal</strong><span>Finish day six with at least <b>8 coins of net profit</b> and <b>3 reputation</b>.</span></div>
+    </section>
+
+    <div class="game-layout">
+      <section class="market-card" aria-labelledby="market-heading">
+        <div class="market-topline">
+          <div>
+            <p class="eyebrow" id="day-label">Market day 1 of 6</p>
+            <h2 id="market-heading">Today's customer</h2>
+          </div>
+          <span class="day-seal" id="day-seal" aria-hidden="true">01</span>
+        </div>
+
+        <div class="customer-card" id="customer-card" aria-live="polite">
+          <div class="customer-avatar" id="customer-avatar" aria-hidden="true">M</div>
+          <div>
+            <p class="customer-name" id="customer-name">Mira</p>
+            <p class="customer-clue" id="customer-clue">“I came for tea, and I'll pay a fair price.”</p>
+            <p class="clue-detail" id="clue-detail">Preference: tea · Willingness: up to fair</p>
+          </div>
+        </div>
+
+        <form id="market-form">
+          <fieldset class="choice-group">
+            <legend>Choose your stock</legend>
+            <p class="fieldset-help">Offer one item from your shelves, or buy one unit before opening.</p>
+            <div class="product-grid" id="product-options"></div>
+          </fieldset>
+
+          <fieldset class="choice-group price-group">
+            <legend>Set your price</legend>
+            <div class="price-options" id="price-options"></div>
+          </fieldset>
+
+          <label class="restock-option" for="buy-stock">
+            <input type="checkbox" id="buy-stock" name="buyStock">
+            <span><strong>Buy one extra unit before opening</strong><small id="restock-cost">Its cost comes out of your coins. Unsold stock stays on your shelves.</small></span>
+          </label>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="primary-button" id="open-stall" type="submit">Open today's stall</button>
+        </form>
+
+        <section class="daily-recap" id="daily-recap" aria-live="polite" aria-atomic="true" hidden>
+          <p class="eyebrow">Today's ledger</p>
+          <h3 id="recap-title">A customer came by</h3>
+          <p id="recap-message"></p>
+          <div class="recap-numbers" id="recap-numbers"></div>
+          <button class="primary-button" id="next-day" type="button">Welcome the next customer</button>
+        </section>
+
+        <section class="game-over" id="game-over" aria-live="assertive" hidden>
+          <p class="eyebrow">The last bell</p>
+          <h3 id="ending-title"></h3>
+          <p id="ending-message"></p>
+          <button class="primary-button" id="restart" type="button">Start a new market week</button>
+        </section>
+      </section>
+
+      <aside class="ledger-card" aria-labelledby="ledger-heading">
+        <div class="ledger-heading">
+          <p class="eyebrow">Your stall</p>
+          <h2 id="ledger-heading">The ledger</h2>
+        </div>
+        <div class="stats-grid" aria-live="polite">
+          <div class="stat"><span>Coins</span><strong id="coins-stat">12</strong></div>
+          <div class="stat"><span>Net profit</span><strong id="profit-stat">0</strong></div>
+          <div class="stat"><span>Reputation</span><strong id="rep-stat">2</strong></div>
+          <div class="stat"><span>Day</span><strong id="progress-stat">1 / 6</strong></div>
+        </div>
+        <div class="inventory-section">
+          <h3>On your shelves</h3>
+          <ul id="inventory-list" class="inventory-list"></ul>
+        </div>
+        <div class="rules-note">
+          <h3>A small shop rule</h3>
+          <p>A customer buys only their preferred item, and only at or below the price in their clue. Matching their exact limit earns a kind word (+1 reputation); a miss costs one reputation.</p>
+        </div>
+        <div class="history-section">
+          <h3>Market notes</h3>
+          <ol id="history-list" class="history-list"><li class="empty-history">Your first customer is on the way.</li></ol>
+        </div>
+      </aside>
+    </div>
+    <footer class="page-footer">A quiet strategy game · Every customer arrives in the same order, so each week is a new chance to learn.</footer>
+  </main>
+</body>
+</html>

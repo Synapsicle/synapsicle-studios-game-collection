@@ -2,11 +2,11 @@
 
 > **WORK IN PROGRESS — release gate open.** Independent QA has identified blockers and additional late-game paths to verify. See [STATUS.md](STATUS.md) for current findings.
 
-A private collection of 11 independent browser games: the existing **Tideglass Studio** prototype plus ten new, self-contained games.
+A private collection of 15 independent browser games: the existing **Tideglass Studio** prototype plus fourteen new, self-contained games.
 
 ## Play locally
 
-Open `index.html` in a modern browser and choose a game. Each game also runs directly from its own `games/<name>/index.html`. There is no build step, install, account, or network dependency. Controls and rules are explained inside each game and in its `README.md`.
+Open `index.html` in a modern browser, search by title/style/description, and choose a game. Each game also runs directly from its own `games/<name>/index.html`. There is no build step, install, account, or network dependency. Controls and rules are explained inside each game and in its `README.md`.
 
 ## Games
 
@@ -23,6 +23,10 @@ Open `index.html` in a modern browser and choose a game. Each game also runs dir
 | Rift Runner | Reflex runner | `games/rift-runner/` |
 | Deep Signal | Sonar memory puzzle | `games/deep-signal/` |
 | Last Leaf | Plant survival strategy | `games/last-leaf/` |
+| Stonewake | Peg-solitaire puzzle | `games/stonewake/` |
+| Clockwork Duel | Tactical card duel | `games/clockwork-duel/` |
+| Velvet Market | Merchant strategy | `games/velvet-market/` |
+| Bubbles at Dusk | Paddle arcade | `games/bubbles-at-dusk/` |
 
 ## Collaboration
 
@@ -37,7 +41,7 @@ Team roles:
 
 ## Project layout
 
-- `index.html` and `collection.css` — collection launcher
+- `index.html`, `collection.css`, and `collection.js` — searchable collection launcher
 - `STATUS.md` — current release/QA status
 - `games/` — one standalone folder per game
 - `games/tideglass-studio/` — copied from the existing Tideglass Studio project, including its engine smoke test

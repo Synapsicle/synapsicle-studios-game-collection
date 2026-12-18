@@ -42,6 +42,7 @@
   const feedbackIcon = document.getElementById('feedback-icon');
   const moveCount = document.getElementById('move-count');
   const overlay = document.getElementById('win-overlay');
+  const appShell = document.querySelector('.app-shell');
   const undoButton = document.getElementById('undo-button');
   let stage = 0;
   let player = [...levels[0].start];
@@ -49,6 +50,7 @@
   let moves = 0;
   let history = [];
   let completed = new Set();
+  let stageComplete = false;
   let message = 'A new route is waiting.';
   let alertMessage = false;
 
@@ -77,7 +79,7 @@
     document.getElementById('feedback').textContent = message;
     document.getElementById('feedback-icon').textContent = alertMessage ? '!' : hasParcel ? '✓' : '✦';
     feedback.parentElement.classList.toggle('is-alert', alertMessage);
-    undoButton.disabled = history.length === 0;
+    undoButton.disabled = stageComplete || history.length === 0;
     const progress = hasParcel ? 100 : (moves > 0 ? 25 : 0);
     document.getElementById('progress-fill').style.width = `${progress}%`;
     document.getElementById('progress-label').textContent = hasParcel ? 'PARCEL ON BOARD' : moves ? 'ON THE WAY' : 'NOT STARTED';
@@ -184,6 +186,7 @@
   }
 
   function onTileClick(event) {
+    if (stageComplete) return;
     const x = Number(event.currentTarget.dataset.x);
     const y = Number(event.currentTarget.dataset.y);
     const dx = x - player[0];
@@ -198,6 +201,7 @@
   }
 
   function move(direction) {
+    if (stageComplete) return;
     const current = level();
     const arrowHere = current.arrows[keyOf(...player)];
     if (arrowHere && arrowHere !== direction) {
@@ -235,22 +239,24 @@
   }
 
   function undo() {
-    if (!history.length) return;
+    if (stageComplete || !history.length) return;
     const previous = history.pop();
     player = previous.player;
     hasParcel = previous.hasParcel;
     moves = previous.moves;
-    overlay.hidden = true;
+    stageComplete = false;
+    setOverlayVisible(false);
     setMessage('Last step undone. Your route is back in your hands.', false, '↶');
     render();
   }
 
   function reset() {
+    stageComplete = false;
     player = [...level().start];
     hasParcel = false;
     moves = 0;
     history = [];
-    overlay.hidden = true;
+    setOverlayVisible(false);
     setMessage('Route reset. Take a fresh look at the map.', false, '⟲');
     render();
     board.querySelector('.current-tile')?.focus({ preventScroll: true });
@@ -260,16 +266,18 @@
     const unlockedThrough = completed.size ? Math.min(levels.length - 1, Math.max(...completed) + 1) : 0;
     if (index < 0 || index >= levels.length || index > unlockedThrough) return;
     stage = index;
+    stageComplete = false;
     player = [...level().start];
     hasParcel = false;
     moves = 0;
     history = [];
-    overlay.hidden = true;
+    setOverlayVisible(false);
     setMessage(`Route ${level().name} is ready. Find the parcel first.`, false, '✦');
     render();
   }
 
   function completeLevel() {
+    stageComplete = true;
     completed.add(stage);
     const final = stage === levels.length - 1;
     document.getElementById('final-moves').textContent = String(moves);
@@ -279,8 +287,13 @@
     const nextButton = document.getElementById('next-button');
     nextButton.innerHTML = final ? 'Play from the beginning <span aria-hidden="true">↻</span>' : 'Next route <span aria-hidden="true">→</span>';
     render();
-    overlay.hidden = false;
+    setOverlayVisible(true);
     nextButton.focus();
+  }
+
+  function setOverlayVisible(visible) {
+    overlay.hidden = !visible;
+    appShell.inert = visible;
   }
 
   document.getElementById('undo-button').addEventListener('click', undo);
@@ -295,8 +308,21 @@
   document.addEventListener('keydown', event => {
     if (overlay.hidden === false) {
       if (event.key === 'Escape') {
-        overlay.hidden = true;
+        setOverlayVisible(false);
         board.querySelector('.current-tile')?.focus({ preventScroll: true });
+      } else if (event.key === 'Tab') {
+        const focusable = [...overlay.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first) {
+          event.preventDefault();
+        } else if (event.shiftKey && (document.activeElement === first || !overlay.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !overlay.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
       }
       return;
     }
@@ -304,6 +330,7 @@
     if (!direction) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
     event.preventDefault();
+    if (stageComplete) return;
     move(direction);
   });
 

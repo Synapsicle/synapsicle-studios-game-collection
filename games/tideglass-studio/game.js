@@ -348,11 +348,12 @@
   }
 
   function auditForecasts(badges) {
-    const layout = badges ? normalizeBadges(badges) : normalizeBadges(DEFAULT_BADGES);
-    const validation = validateBadges(layout);
+    const sourceLayout = badges || DEFAULT_BADGES;
+    const validation = validateBadges(sourceLayout);
     if (!validation.valid) {
       return [{ passes: false, error: validation.error }];
     }
+    const layout = normalizeBadges(sourceLayout);
 
     return FORECAST_CARDS.map((card) => {
       const safeBranches = {

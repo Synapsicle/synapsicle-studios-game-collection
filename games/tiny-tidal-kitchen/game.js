@@ -194,7 +194,7 @@
   function tick() {
     if (state !== 'playing') return;
     const now = Date.now();
-    const delta = Math.min((now - lastFrame) / 1000, 0.5);
+    const delta = Math.max(0, (now - lastFrame) / 1000);
     lastFrame = now;
     rushLeft = Math.max(0, rushLeft - delta);
     patienceLeft = Math.max(0, patienceLeft - delta);

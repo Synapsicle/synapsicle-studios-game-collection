@@ -279,6 +279,10 @@
     const state = currentState();
     if (isFinished(state)) return;
     const code = CASES[activeCase].code;
+    if (state.hints.length === code.length) {
+      setFeedback("All four positions have already been revealed; no new hint is available.", "hint");
+      return;
+    }
     const candidates = code.map((id, index) => ({ id, index })).filter(({ id, index }) => !state.hints.includes(index) && state.draft[index] !== id);
     if (!candidates.length) {
       setFeedback("Your current transmission already matches every confirmed position.", "hint");

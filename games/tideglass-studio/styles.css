@@ -258,7 +258,6 @@ button.branch-card:hover { border-color: rgba(115,214,193,.35); background: rgba
   .sidebar-bottom { width: 100%; display: grid; justify-items: center; padding: 15px 0 7px; }
   .layout-grid { grid-template-columns: 1fr; }
   .side-link { position: relative; }
-  .side-link::after { content: attr(aria-label); }
 }
 
 @media (max-width: 620px) {

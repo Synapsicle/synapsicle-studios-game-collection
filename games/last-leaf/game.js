@@ -52,7 +52,7 @@
     dot.style.background = state.health < 35 ? '#c7795c' : state.stress >= 65 ? '#d0a05e' : '#92b56e';
     dot.style.boxShadow = state.health < 35 ? '0 0 0 5px #f7eae2' : state.stress >= 65 ? '0 0 0 5px #f6f0e2' : '0 0 0 5px #eff4e7';
     const stage = $('plant-stage');
-    stage.classList.toggle('withered', state.health < 30);
+    stage.classList.toggle('withered', state.ended && state.health <= 0);
     stage.classList.toggle('bloomed', state.won);
     $('plant-caption').textContent = state.won ? 'A bloom, earned one day at a time.' : state.health < 30 ? 'The leaves are drooping. Hold on.' : state.growth >= 45 ? 'New growth is reaching for the light.' : state.day === 1 ? 'A new day, a little hope.' : 'Still here. Still growing.';
     buttons.forEach((button) => { button.disabled = state.ended; });
@@ -173,7 +173,12 @@
     } else {
       state.day += 1;
     }
-    addJournal(dayNumber, actionText, notes.join(' '), state.ended ? (state.won ? 'The plant bloomed!' : 'The plant withered.') : '');
+    const terminalStatus = state.won
+      ? 'The plant bloomed!'
+      : state.health <= 0
+        ? 'The plant withered.'
+        : 'The plant survived the season without blooming.';
+    addJournal(dayNumber, actionText, notes.join(' '), state.ended ? terminalStatus : '');
     render();
     if (state.ended) $('outcome').focus?.();
   }

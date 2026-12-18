@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="description" content="Read the automaton's telegraph, choose your move, and survive five tactical duels.">
+  <title>Clockwork Duel — Synapsicle Studios</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="#arena" aria-label="Clockwork Duel home"><span class="wordmark-mark" aria-hidden="true">✳</span> SYNAPSICLE <span>STUDIOS</span></a>
+      <p class="edition">THE BRASS CIRCUIT <span>·</span> TACTICAL SERIES 01</p>
+    </header>
+
+    <section class="intro" aria-labelledby="game-title">
+      <div class="intro-copy">
+        <p class="eyebrow">READ THE RHYTHM. BREAK THE MACHINE.</p>
+        <h1 id="game-title">Clockwork <em>Duel</em></h1>
+        <p class="intro-text">Five machines. One clean read at a time. Choose a card after the automaton reveals its next move.</p>
+      </div>
+      <div class="bout-stamp" aria-label="Five bouts"><span>5</span><small> BOUTS<br>TO WIN</small></div>
+    </section>
+
+    <section class="arena" id="arena" aria-label="Duel arena">
+      <div class="arena-topline">
+        <div class="bout-heading"><span class="eyebrow">CURRENT BOUT</span><h2 id="bout-name">The Rivet Warden</h2></div>
+        <div class="bout-counter" id="bout-counter">BOUT <strong>1</strong> <span>/ 5</span></div>
+      </div>
+
+      <ol class="bout-track" id="bout-track" aria-label="Bout progress">
+        <li class="is-current"><span>01</span><span class="sr-only">Current bout</span></li>
+        <li><span>02</span><span class="sr-only">Upcoming bout</span></li>
+        <li><span>03</span><span class="sr-only">Upcoming bout</span></li>
+        <li><span>04</span><span class="sr-only">Upcoming bout</span></li>
+        <li><span>05</span><span class="sr-only">Upcoming bout</span></li>
+      </ol>
+
+      <div class="combatants">
+        <article class="fighter player-fighter" aria-labelledby="player-name">
+          <div class="fighter-head"><div><p class="eyebrow">CHALLENGER</p><h3 id="player-name">The Wayfinder</h3></div><span class="fighter-glyph" aria-hidden="true">✦</span></div>
+          <div class="meter-label"><span>HULL</span><span id="player-hp-text">42 / 42</span></div>
+          <div class="meter" role="progressbar" id="player-hp-meter" aria-label="Your health" aria-valuemin="0" aria-valuemax="42" aria-valuenow="42"><span id="player-hp-fill"></span></div>
+          <div class="resource-row"><span class="resource"><b class="resource-icon guard-icon" aria-hidden="true">⬡</b> GUARD <strong id="guard-value">0</strong></span><span class="resource"><b class="resource-icon focus-icon" aria-hidden="true">✧</b> FOCUS <strong id="focus-value">0</strong></span></div>
+        </article>
+
+        <div class="versus" aria-hidden="true"><span>VS</span><i></i></div>
+
+        <article class="fighter enemy-fighter" aria-labelledby="enemy-name">
+          <div class="fighter-head"><div><p class="eyebrow">OPPONENT</p><h3 id="enemy-name">The Rivet Warden</h3></div><span class="fighter-glyph" aria-hidden="true">⚙</span></div>
+          <div class="meter-label"><span>CORE</span><span id="enemy-hp-text">24 / 24</span></div>
+          <div class="meter enemy-meter" role="progressbar" id="enemy-hp-meter" aria-label="Automaton health" aria-valuemin="0" aria-valuemax="24" aria-valuenow="24"><span id="enemy-hp-fill"></span></div>
+          <div class="intent" id="intent-panel" aria-live="polite">
+            <span class="intent-label">TELEGRAPH</span><strong id="intent-name">—</strong><span id="intent-detail">The machine is reading your stance.</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="choice-heading"><div><p class="eyebrow">YOUR TURN</p><h2>Choose an action</h2></div><p class="keyboard-hint">Keyboard: <kbd>1</kbd> Strike <kbd>2</kbd> Guard <kbd>3</kbd> Feint</p></div>
+      <div class="action-grid" id="action-grid" aria-label="Choose your action">
+        <button class="action-card strike-card" type="button" data-action="strike">
+          <span class="card-number">01 <span aria-hidden="true">↗</span></span><span class="card-icon" aria-hidden="true">⚔</span><strong>Strike</strong><span class="card-description">Deal damage. Focus makes it hit harder; interrupts a windup.</span><span class="card-foot">PRESS 1 <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="action-card guard-card" type="button" data-action="guard">
+          <span class="card-number">02 <span aria-hidden="true">↗</span></span><span class="card-icon" aria-hidden="true">⬡</span><strong>Guard</strong><span class="card-description">Build a shield and gain focus. Your guard can carry between turns.</span><span class="card-foot">PRESS 2 <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="action-card feint-card" type="button" data-action="feint">
+          <span class="card-number">03 <span aria-hidden="true">↗</span></span><span class="card-icon" aria-hidden="true">〰</span><strong>Feint</strong><span class="card-description">Build focus. Evade a lunge or punish a braced machine.</span><span class="card-foot">PRESS 3 <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+
+      <div class="result-bar" id="result-bar" role="status" aria-live="polite" aria-atomic="true"><span class="result-mark" aria-hidden="true">◈</span><span id="result-text">Read the telegraph, then play your card.</span><span class="round-indicator" id="round-indicator">ROUND 1</span></div>
+      <div class="end-panel" id="end-panel" hidden>
+        <div><p class="eyebrow" id="end-eyebrow">CIRCUIT COMPLETE</p><h2 id="end-title">A clean victory.</h2><p id="end-copy">The arena is yours.</p></div>
+        <button type="button" class="restart-button" id="restart-button">↻ <span>Play again</span></button>
+      </div>
+    </section>
+
+    <details class="field-notes">
+      <summary>Field notes <span>How to read the machine</span></summary>
+      <div class="notes-grid">
+        <p><strong>Strike</strong> deals 8 damage plus 2 per focus, spends all focus, and adds 5 damage while interrupting <em>Windup</em>. A <em>Brace</em> absorbs 4 strike damage.</p>
+        <p><strong>Guard</strong> adds 8 shield (up to 12) and 1 focus. Incoming damage consumes shield first; unused guard carries over.</p>
+        <p><strong>Feint</strong> deals 3 damage and gains 1 focus. It evades <em>Lunge</em> for a 3-damage riposte; against <em>Brace</em>, it bypasses the armor for 8 damage and gains 2 focus.</p>
+      </div>
+      <p class="notes-foot">Telegraphs and enemy patterns are deterministic. Each victory restores 6 hull and 1 focus. Reduce the core to zero before your own hull runs out.</p>
+    </details>
+    <footer><span>MADE FOR THE MOMENT BETWEEN MOVES.</span><button type="button" class="footer-restart" id="footer-restart">RESTART DUEL</button></footer>
+  </main>
+</body>
+</html>

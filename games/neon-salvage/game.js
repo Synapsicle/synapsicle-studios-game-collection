@@ -58,7 +58,7 @@
   pauseButton.addEventListener('click',togglePause);
   restartButton.addEventListener('click',restart);
   window.addEventListener('keydown',e=>{
-    if(keys[e.code]){e.preventDefault();held.add(keys[e.code]);return;}
+    if(keys[e.code]){e.preventDefault();if(state==='playing')held.add(keys[e.code]);return;}
     if(e.repeat)return;
     if(e.code==='KeyP'||e.code==='Escape'){e.preventDefault();togglePause();}
     else if(e.code==='KeyR'){e.preventDefault();restart();}
@@ -67,7 +67,7 @@
   window.addEventListener('blur',()=>held.clear());
   document.querySelectorAll('.pad-button').forEach(btn=>{
     const dir=btn.dataset.dir;
-    const down=e=>{e.preventDefault();held.add(dir);btn.classList.add('pressed');if(btn.setPointerCapture&&e.pointerId!==undefined)btn.setPointerCapture(e.pointerId);};
+    const down=e=>{e.preventDefault();if(state==='playing')held.add(dir);btn.classList.add('pressed');if(btn.setPointerCapture&&e.pointerId!==undefined)btn.setPointerCapture(e.pointerId);};
     const up=e=>{e.preventDefault();held.delete(dir);btn.classList.remove('pressed');};
     btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up);btn.addEventListener('lostpointercapture',up);
     btn.addEventListener('contextmenu',e=>e.preventDefault());

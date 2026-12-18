@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111525">
+  <title>Bubbles at Dusk — Orb Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="#game" aria-label="Bubbles at Dusk game"><span class="wordmark-mark" aria-hidden="true">◉</span> DUSK<span>ARCADE</span></a>
+      <p class="edition">A SMALL ORBITAL ADVENTURE <span aria-hidden="true">·</span> 01—03</p>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">WHEN THE SKY TURNS VIOLET</p>
+      <h1 id="title">Bubbles <em>at Dusk</em></h1>
+      <p class="lede">Keep the little moon in the air. Find the rhythm, clear three constellations, and let the evening glow.</p>
+    </section>
+
+    <section class="game-card" id="game" aria-label="Bubbles at Dusk game">
+      <div class="status-bar" aria-label="Game status">
+        <div class="stat"><span class="stat-label">SCORE</span><strong id="score">00000</strong></div>
+        <div class="stat stat-level"><span class="stat-label">FORMATION</span><strong id="level">01 <span>/ 03</span></strong></div>
+        <div class="stat stat-misses"><span class="stat-label">MISSES</span><strong id="misses" aria-label="0 of 3 misses">○ ○ ○</strong></div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="800" height="520" tabindex="0" role="img" aria-label="Arcade playfield. Use left and right arrow keys or A and D to move the paddle. Catch the orb and clear every glowing bubble.">
+          Bubbles at Dusk: move the paddle with A and D or the arrow keys, and catch the orb to clear all three formations.
+        </canvas>
+      </div>
+      <div class="game-controls">
+        <p id="game-status" class="live-status" role="status" aria-live="polite" aria-atomic="true">Ready when you are. Press Space or tap the playfield to launch.</p>
+        <div class="button-row">
+          <button id="pause-button" class="button button-secondary" type="button" aria-pressed="false">Pause</button>
+          <button id="restart-button" class="button button-primary" type="button">Restart game <span aria-hidden="true">↻</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-to" aria-labelledby="how-title">
+      <div class="how-heading"><span class="moon-icon" aria-hidden="true">◒</span><h2 id="how-title">A little guide to the night</h2></div>
+      <div class="guide-grid">
+        <p><span class="guide-number">01</span><span><strong>Launch the moon.</strong> Press <kbd>Space</kbd> or <kbd>Enter</kbd>, or tap the playfield.</span></p>
+        <p><span class="guide-number">02</span><span><strong>Guide its path.</strong> Move with <kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd>; pointer and touch work too.</span></p>
+        <p><span class="guide-number">03</span><span><strong>Keep it close.</strong> Bounce the orb off your paddle to pop every bubble. You can miss three times.</span></p>
+      </div>
+      <p class="small-note">Pause with <kbd>P</kbd> or the Pause button. Press <kbd>R</kbd> or choose Restart game for a fresh sky.</p>
+    </section>
+
+    <footer><span>BUBBLES AT DUSK</span><span>THREE SKIES. ONE LITTLE MOON.</span></footer>
+  </main>
+</body>
+</html>

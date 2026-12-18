@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2eee4">
+  <meta name="description" content="A quiet, tactile game of peg solitaire. Clear three handcrafted boards and leave one stone at the heart.">
+  <title>Stonewake — a peg-solitaire study</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Stonewake home"><span class="mark" aria-hidden="true">✳</span> stonewake</a>
+      <button class="quiet-button help-trigger" id="help-button" type="button"><span aria-hidden="true">?</span> How to play</button>
+    </header>
+
+    <main id="top" class="game-layout">
+      <section class="intro" aria-labelledby="game-title">
+        <p class="eyebrow">A small game of patience</p>
+        <h1 id="game-title">Leave a little<br><em>room for stillness.</em></h1>
+        <p class="lede">Jump one stone over another. Let the board grow quiet, one thoughtful move at a time.</p>
+        <div class="ornament" aria-hidden="true"><span></span><b>✳</b><span></span></div>
+        <div class="goal-note"><span class="goal-icon" aria-hidden="true">◎</span><p><strong>The heart is home.</strong><br>One stone left is a win. Leave it in the center for the perfect finish.</p></div>
+      </section>
+
+      <section class="play-area" aria-label="Peg solitaire game">
+        <div class="game-topline">
+          <div>
+            <p class="eyebrow" id="board-kicker">Board one · 33 stones</p>
+            <h2 id="board-name">The Crossroads</h2>
+          </div>
+          <div class="move-count" aria-live="off"><span class="count-number" id="peg-count">32</span><span class="count-label">stones<br>remaining</span></div>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board" id="board" role="group" aria-label="The Crossroads board"></div>
+        </div>
+
+        <div class="game-footer">
+          <p class="status" id="game-status" role="status" aria-live="polite" aria-atomic="true">Choose a stone, then choose the empty hole to jump into.</p>
+          <div class="controls" aria-label="Game controls">
+            <button class="control-button" id="undo-button" type="button" disabled><span aria-hidden="true">↶</span> Undo</button>
+            <button class="control-button" id="restart-button" type="button"><span aria-hidden="true">⟳</span> Restart board</button>
+            <button class="control-button next-button" id="next-button" type="button" hidden>Next board <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <nav class="board-nav" aria-label="Choose a board">
+          <span class="nav-caption">THE THREE STUDIES</span>
+          <div id="board-choices" class="board-choices"></div>
+        </nav>
+      </section>
+    </main>
+    <footer class="site-footer"><span>Take your time.</span><span>STONEWAKE <i>·</i> 01—03</span></footer>
+  </div>
+
+  <dialog class="welcome-dialog" id="start-dialog" aria-labelledby="welcome-title">
+    <div class="dialog-mark" aria-hidden="true">✳</div>
+    <p class="eyebrow">A quiet puzzle in three parts</p>
+    <h2 id="welcome-title">Welcome to<br><em>Stonewake.</em></h2>
+    <p class="dialog-copy">Every board begins almost full, with the heart left open. Clear the stones by jumping, and see how few you can leave behind.</p>
+    <ol class="how-list">
+      <li><b>01</b><span>Select any stone.</span></li>
+      <li><b>02</b><span>Jump it over a neighbor into an empty hole.</span></li>
+      <li><b>03</b><span>Remove the stone you jumped. Aim to finish at the center.</span></li>
+    </ol>
+    <button class="primary-button" id="start-button" type="button">Begin the first board <span aria-hidden="true">→</span></button>
+    <p class="dialog-footnote">Three hand-shaped boards · no timer, no rush</p>
+  </dialog>
+
+  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+    <button class="dialog-close" id="close-help" type="button" aria-label="Close how to play">×</button>
+    <div class="dialog-mark" aria-hidden="true">✳</div>
+    <p class="eyebrow">The gentle rules</p>
+    <h2 id="help-title">How to play</h2>
+    <p class="dialog-copy">Choose a stone, then an empty hole exactly two spaces away in a straight line. Diagonal jumps are not allowed; the hole between must hold a stone.</p>
+    <div class="help-tip"><strong>One stone left</strong><span>Clearing a board unlocks the next study. The center is the ideal final landing.</span></div>
+    <div class="help-tip"><strong>Need a do-over?</strong><span>Undo retraces one move. Restart restores the current board; you can also choose any study below the board.</span></div>
+    <button class="primary-button" id="close-help-action" type="button">Back to the board <span aria-hidden="true">→</span></button>
+  </dialog>
+</body>
+</html>
