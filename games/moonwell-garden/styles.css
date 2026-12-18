@@ -14,6 +14,9 @@ html body .garden-hint,html body .action-tab,html body .action-copy,html body .f
 .results-panel .results-formula{margin:8px auto 0;color:#d4ddcb;font-size:12px;font-weight:600}
 
 
+/* Center the last resource card when narrow three-column cards would clip. */
+@media(max-width:360px){.resource-row{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-row .bloom-card{grid-column:1/-1;justify-self:center;width:calc((100% - 6px)/2)}}
+
 /* Keep every visible game navigation and action target at least 44 CSS px tall. */
 .game-shell .collection-return a,
 .wordmark,

@@ -230,6 +230,8 @@
     });
 
     function renderStatsAndShelf() {
+      byId('day-label').textContent = state.finished ? 'Market week complete' : `Market day ${state.dayIndex + 1} of ${CUSTOMER_DECK.length}`;
+      byId('day-seal').textContent = String(Math.min(state.dayIndex + 1, CUSTOMER_DECK.length)).padStart(2, '0');
       byId('coins-stat').textContent = state.coins;
       byId('profit-stat').textContent = `${state.profit >= 0 ? '+' : ''}${state.profit}`;
       byId('rep-stat').textContent = state.reputation;

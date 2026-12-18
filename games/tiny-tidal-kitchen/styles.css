@@ -8,6 +8,14 @@ html body .guest-ask,html body .empty-queue,html body .game-message,html body .b
 }
 @media(max-width:480px){.queue-list{grid-template-columns:minmax(0,1fr)}}
 
+/* Keep the longest ingredient names inside compact desktop/tablet buttons. */
+@media (min-width: 801px) and (max-width: 900px) {
+  .ingredient-button { gap: 5px; padding-inline: 7px; }
+  .ingredient-button .food-icon { width: 22px; height: 22px; }
+  html body .ingredient-button .food-name,
+  html body .ingredient-button .food-key { font-size: 11px; }
+}
+
 /* Keep visible touch targets at or above 44 CSS px without changing layout styling. */
 html body .brand{min-height:44px}
 html body .button,html body .button-quiet,html body .button-outline{min-height:44px}

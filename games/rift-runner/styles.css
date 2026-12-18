@@ -25,6 +25,9 @@ button{font:inherit;color:inherit}
 .top-meta,.eyebrow,.hud-label,.run-label,.corner-tag,.overlay-kicker,.overlay .overlay-hint,.under-label,.arena-tip,.tip-key,kbd,.restart-button span,.legend-item,.bottom-note,.footer{font-size:10px}
 .overlay p{font-size:12px}
 
+/* Give narrow portrait instructions their full usable width to avoid vertical clipping. */
+@media(max-width:390px){.overlay .overlay-panel{width:100%}}
+
 /* Touch devices get the same explicit, generously sized controls at any width. */
 @media (hover:none) and (pointer:coarse){
   .touch-controls{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);gap:12px;width:min(100%,700px);margin:12px auto 0}
@@ -64,8 +67,8 @@ button{font:inherit;color:inherit}
 /* Readability pass: keep compact UI text legible without changing the game’s visual language. */
 html body .top-meta,html body .eyebrow,html body .hud-label,html body .run-label,html body .corner-tag,html body .overlay-kicker,html body .overlay .overlay-hint,html body .under-label,html body .arena-tip,html body .tip-key,html body kbd,html body .restart-button span,html body .legend-item,html body .bottom-note,html body .footer,html body .lane-button small,html body .pause-button small{font-size:clamp(11px,.78em,13px)}
 html body .overlay p,html body .primary-button{font-size:clamp(12px,.82em,14px)}@media(max-width:700px) and (orientation:portrait){
-  .canvas-frame{aspect-ratio:auto;min-height:275px}
-  .overlay-panel{width:min(85%,290px)}
+  .canvas-frame{aspect-ratio:auto;min-height:300px}
+  .overlay-panel{width:min(100%,355px)}
   .under-arena{height:auto;min-height:48px;gap:8px;flex-wrap:wrap;padding:8px 9px}
   .arena-tip{flex:1;justify-content:center;flex-wrap:wrap}
   .primary-button{min-height:44px}
@@ -95,6 +98,11 @@ html body .overlay p,html body .primary-button{font-size:clamp(12px,.82em,14px)}
   }
   .primary-button:hover, .primary-button:active,
   .restart-button:hover, .lane-button:hover, .pause-button:hover { transform: none !important; }
+}
+
+/* Keep short-landscape hints readable while fitting the fixed canvas. */
+@media (orientation:landscape) and (max-height:500px) and (hover:none) and (pointer:coarse) {
+  html body .overlay .overlay-hint { font-size: 11px; }
 }
 
 
