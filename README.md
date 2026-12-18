@@ -1,6 +1,6 @@
 # Indie Game Collection
 
-> **QA COMPLETE — ready to play locally.** All 11 games passed simulated full-loop checks, and Moonwell Garden's repaired end-of-night flow passed an eight-day play-through. See [STATUS.md](STATUS.md) for the QA summary.
+> **WORK IN PROGRESS — release gate open.** Independent QA has identified blockers and additional late-game paths to verify. See [STATUS.md](STATUS.md) for current findings.
 
 A private collection of 11 independent browser games: the existing **Tideglass Studio** prototype plus ten new, self-contained games.
 
@@ -23,6 +23,10 @@ Open `index.html` in a modern browser and choose a game. Each game also runs dir
 | Rift Runner | Reflex runner | `games/rift-runner/` |
 | Deep Signal | Sonar memory puzzle | `games/deep-signal/` |
 | Last Leaf | Plant survival strategy | `games/last-leaf/` |
+
+## Collaboration
+
+Game collaboration team: **Jimmy, Cue, Negy, Terminal Guy, playboi, and Bob**. Jimmy and Terminal Guy are collaborating agents.
 
 ## Project layout
 

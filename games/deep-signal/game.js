@@ -74,7 +74,7 @@
     replayButton.disabled = !canInput;
     hintButton.disabled = !canInput || hintUsed;
     startButton.hidden = state === 'input' || state === 'playing' || state === 'transition' || state === 'complete';
-    startButton.disabled = state === 'playing' || state === 'transition';
+    startButton.disabled = state !== 'ready';
     startButton.querySelector('span:first-child').textContent = stageIndex === 0 ? 'Begin dive' : 'Enter next depth';
   }
 
@@ -145,6 +145,7 @@
   function startCurrentStage() {
     if (state !== 'ready') return;
     if (!sequence.length) prepareStage();
+    $('#depth-number').textContent = stages[stageIndex].depth.toLocaleString('en-US');
     void playSequence('initial');
   }
 

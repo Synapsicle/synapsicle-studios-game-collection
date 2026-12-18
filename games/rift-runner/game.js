@@ -25,7 +25,7 @@
   const laneBottom = [325, 480, 635];
   const laneTop = [423, 480, 537];
   const state = {
-    mode: 'ready', elapsed: 0, score: 0, best: loadBest(), integrity: 3,
+    mode: 'ready', elapsed: 0, score: 0, cachesCollected: 0, best: loadBest(), integrity: 3,
     lane: 1, playerX: laneBottom[1], objects: [], particles: [],
     spawnIn: 0.55, invulnerable: 0, shake: 0, lastFrame: 0, ambient: 0,
     stars: Array.from({ length: 76 }, (_, i) => ({
@@ -63,6 +63,7 @@
     state.mode = 'playing';
     state.elapsed = 0;
     state.score = 0;
+    state.cachesCollected = 0;
     state.integrity = 3;
     state.lane = 1;
     state.playerX = laneBottom[1];
@@ -105,11 +106,11 @@
     pauseButton.setAttribute('aria-label', 'Pause run');
     setOverlay(cleared ? {
       kicker: 'SIGNAL ACQUIRED', title: 'You made it<br><em>through.</em>',
-      copy: `Rift crossed. You collected ${Math.floor(state.score / 125)} energy caches and scored ${formatScore(state.score)}. Ready for one more?`,
+      copy: `Rift crossed. You collected ${state.cachesCollected} energy caches and scored ${formatScore(state.score)}. Ready for one more?`,
       button: 'RUN AGAIN', hint: 'Press R to jump straight back in'
     } : {
       kicker: 'RUN OVER', title: 'The rift<br><em>closed in.</em>',
-      copy: `Three impacts. You scored ${formatScore(state.score)} and collected ${Math.floor(state.score / 125)} energy caches. The signal is still out there.`,
+      copy: `Three impacts. You scored ${formatScore(state.score)} and collected ${state.cachesCollected} energy caches. The signal is still out there.`,
       button: 'TRY AGAIN', hint: 'Press R to jump straight back in'
     });
   }
@@ -186,6 +187,7 @@
           const point = project(item.lane, 1);
           if (item.type === 'energy') {
             state.score += 125;
+            state.cachesCollected += 1;
             burst(point.x, 500, '#55f0e0', 14);
           } else if (state.invulnerable <= 0) {
             state.integrity -= 1;
