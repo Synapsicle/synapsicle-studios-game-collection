@@ -109,4 +109,85 @@ assert.ok(FORMATIONS.every((formation) => formation.rows.length >= 5));
   assert.equal(game.misses, 0);
 }
 
+// Mounting starts a persistent animation loop; launch and resume advance the orb.
+{
+  const { mount } = require('./game.js');
+  const originalRequestAnimationFrame = globalThis.requestAnimationFrame;
+  const frames = [];
+  let scheduledFrames = 0;
+  globalThis.requestAnimationFrame = (callback) => { scheduledFrames += 1; frames.push(callback); };
+
+  function fakeElement() {
+    const listeners = {};
+    return {
+      dataset: {}, disabled: false, textContent: '', innerHTML: '',
+      addEventListener(type, callback) { listeners[type] = callback; },
+      setAttribute() {}, focus() {},
+      dispatch(type, event = {}) { listeners[type](event); }
+    };
+  }
+  const context = new Proxy({}, {
+    get(target, key) {
+      if (!(key in target)) target[key] = String(key).startsWith('create') ? () => ({ addColorStop() {} }) : () => {};
+      return target[key];
+    },
+    set(target, key, value) { target[key] = value; return true; }
+  });
+  const canvas = fakeElement();
+  canvas.getContext = () => context;
+  canvas.getBoundingClientRect = () => ({ left: 0, width: 800 });
+  const elements = {
+    'game-canvas': canvas, score: fakeElement(), level: fakeElement(), misses: fakeElement(),
+    'game-status': fakeElement(), 'pause-button': fakeElement(), 'restart-button': fakeElement()
+  };
+  const doc = {
+    getElementById(id) { return elements[id]; },
+    addEventListener(type, callback) { this[`${type}Listener`] = callback; }
+  };
+  const nextFrame = (time) => {
+    const callback = frames.shift();
+    assert.ok(callback, 'an animation frame was scheduled');
+    callback(time);
+  };
+
+  try {
+    const game = mount(doc);
+    assert.equal(scheduledFrames, 1, 'mount schedules the initial animation frame');
+    nextFrame(16);
+    assert.equal(scheduledFrames, 2, 'the animation loop schedules its next frame');
+
+    doc.keydownListener({ key: ' ', target: { tagName: 'BODY' }, preventDefault() {} });
+    assert.equal(game.phase, 'playing', 'Space launches the orb');
+    const launchPosition = { x: game.orb.x, y: game.orb.y };
+    nextFrame(32);
+    assert.notDeepEqual({ x: game.orb.x, y: game.orb.y }, launchPosition, 'the launched orb advances');
+    assert.equal(scheduledFrames, 3, 'launch continues scheduling animation frames');
+
+    elements['pause-button'].dispatch('click');
+    assert.equal(game.phase, 'paused', 'Pause button pauses the game');
+    const pausedPosition = { x: game.orb.x, y: game.orb.y };
+    nextFrame(48);
+    assert.deepEqual({ x: game.orb.x, y: game.orb.y }, pausedPosition, 'paused frame does not advance the orb');
+    assert.equal(scheduledFrames, 4, 'animation frames keep scheduling while paused');
+
+    elements['pause-button'].dispatch('click');
+    assert.equal(game.phase, 'playing', 'Resume button returns to play');
+    nextFrame(64);
+    assert.notDeepEqual({ x: game.orb.x, y: game.orb.y }, pausedPosition, 'the orb advances again after resume');
+    assert.equal(scheduledFrames, 5, 'animation loop continues scheduling after resume');
+
+    game.misses = MAX_MISSES - 1;
+    setOrb(game, 100, 527, 0, 220);
+    game.step(0.05);
+    assert.equal(game.phase, 'lost', 'the third miss reaches game over');
+    const terminalPaddleX = game.paddleX;
+    canvas.dispatch('pointermove', { clientX: 700 });
+    canvas.dispatch('pointerdown', { clientX: 700 });
+    assert.equal(game.paddleX, terminalPaddleX, 'pointer movement and a playfield tap cannot move the paddle after game over');
+  } finally {
+    if (originalRequestAnimationFrame === undefined) delete globalThis.requestAnimationFrame;
+    else globalThis.requestAnimationFrame = originalRequestAnimationFrame;
+  }
+}
+
 console.log('Bubbles at Dusk: all deterministic game tests passed.');

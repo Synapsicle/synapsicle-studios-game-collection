@@ -77,6 +77,12 @@ function movePath(move, directions) {
 
 {
   const { elements, hooks } = createGame();
+  hooks.beginLevel(1);
+  assert.match(elements.get('board').innerHTML, /class="cell thorn" role="gridcell" aria-label="thornbush, costs two extra sparks"><span class="thorn-mark" aria-hidden="true">✣<\/span>/, 'thorn tiles use a non-color glyph and explain their hazard to assistive technology');
+}
+
+{
+  const { elements, hooks } = createGame();
   const routeToGlowbloom = [
     'down', 'down', 'down', 'down',
     'right', 'right', 'down', 'down', 'right', 'right'

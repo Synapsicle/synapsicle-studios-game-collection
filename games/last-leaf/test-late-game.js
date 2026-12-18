@@ -105,6 +105,16 @@ function createGameHarness() {
 
 const actions = (letters) => [...letters].map((letter) => ({ w: 'water', f: 'feed', p: 'prune', s: 'protect' })[letter]);
 
+// Protection applies the documented 55% moisture and 60% stress reductions after its action cost.
+{
+  const game = createGameHarness();
+  game.clickAction('protect');
+  assert.equal(game.elements.get('moisture-value').textContent, '45', 'Bright sun moisture change is reduced by 55%');
+  assert.equal(game.elements.get('stress-value').textContent, '6', 'Protect removes 8 stress, then 40% of forecast stress remains');
+  assert.equal(game.elements.get('health-value').textContent, '80', 'Protect blocks direct weather vitality damage');
+  assert.match(game.elements.get('journal-list').textContent, /Bright sun was softened by your shelter/);
+}
+
 // This balanced route reaches at least the 65% bloom target on Day 10.
 {
   const game = createGameHarness();
@@ -155,4 +165,4 @@ const actions = (letters) => [...letters].map((letter) => ({ w: 'water', f: 'fee
   assert.doesNotMatch(game.elements.get('journal-list').textContent, /survived|withered|bloomed/);
 }
 
-console.log('PASS: win, living Day 10 loss, zero-vitality wither, and restart');
+console.log('PASS: Protect weather factors, win, living Day 10 loss, zero-vitality wither, and restart');

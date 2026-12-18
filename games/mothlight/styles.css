@@ -3,3 +3,21 @@
 @media(max-width:780px){.shell{width:min(590px,calc(100% - 28px));padding-top:16px}.game-layout{grid-template-columns:1fr;gap:12px}.board-card{padding:15px 12px 12px}.side-panel{grid-template-columns:1fr 1fr;align-items:stretch}.message-card,.controls-card{min-height:138px}.howto-card,.chapters{grid-column:1/-1}.howto-card{min-height:0}.intro{padding:20px 0 17px}.footer{padding-top:13px}}
 @media(max-width:430px){:root{--tile:clamp(27px,8.1vw,35px)}.shell{width:calc(100% - 20px)}.board{gap:2px;padding:6px}.board-card{padding:13px 7px 10px}.board-legend{gap:9px;font-size:9px}.side-panel{gap:8px}.side-panel>section{padding:12px}.message-card,.controls-card{min-height:137px}.chapter-button{padding:5px}.chapter-button span{font-size:8px}.intro p{font-size:13px}.footer{font-size:9px;gap:10px}.top-note{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Thorn cells use a recognizable glyph and inset outline in addition to their hue. */
+.thorn::before{content:"";position:absolute;z-index:0;inset:3px;border:1px dashed #eee6d6;border-radius:4px;opacity:.72;pointer-events:none}.thorn-mark{position:relative;z-index:1;color:#f4eee2;font-size:calc(var(--tile)*.56);font-weight:900;line-height:1;text-shadow:0 1px 3px #111a29}
+.top-note,.board-legend,.energy-top,.energy-card p,.message-card p,.section-head h3,.key-hint,.section-head>span,.control-caption,.howto-card ul,.tutorial-note,.chapter-button b,.chapter-button span,.footer{font-size:11px}
+@media(max-width:430px){.board-legend,.energy-top,.energy-card p,.message-card p,.control-caption,.howto-card ul,.tutorial-note,.chapter-button b,.chapter-button span,.footer,.top-note{font-size:10px}}
+
+/* Readability pass: keep compact UI text legible without changing the game’s visual language. */
+html body .top-note,html body .eyebrow,html body .level-kicker,html body .board-legend,html body .energy-top,html body .energy-top small,html body .message-card h3,html body .controls-card h3,html body .howto-card h3,html body .chapters h3,html body .key-hint,html body .section-head>span,html body .control-caption kbd,html body .tutorial-note kbd,html body .chapter-button b,html body .chapter-button span,html body .footer{font-size:clamp(11px,.78em,13px)}
+html body .energy-card p,html body .message-card p,html body .control-caption,html body .howto-card ul,html body .tutorial-note{font-size:clamp(12px,.82em,14px)}
+
+/* Keep visible navigation and game actions within the 44px touch-target minimum. */
+.shell .collection-return a{min-height:44px}
+.wordmark{display:inline-flex;align-items:center;min-height:44px}
+.restart-button{min-height:44px}
+.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px)}
+.move-button{min-width:44px;min-height:44px}
+.chapter-button{min-height:44px}
+.side-panel>section{min-width:0}

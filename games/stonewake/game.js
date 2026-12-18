@@ -126,7 +126,7 @@
   let state = createState();
   let startFocus = null;
 
-  function updateBoardChoice() {
+  function updateBoardChoice(restoreFocus = false) {
     choicesEl.replaceChildren();
     BOARDS.forEach((board, index) => {
       const button = doc.createElement('button');
@@ -135,16 +135,18 @@
       button.textContent = `0${index + 1}`;
       button.setAttribute('aria-label', `Board ${index + 1}: ${board.name}`);
       if (index === state.boardIndex) button.setAttribute('aria-current', 'step');
-      button.addEventListener('click', () => {
+      button.addEventListener('click', (event) => {
+        const restoreFocus = event.detail === 0 || doc.activeElement === button;
         state = createState(index);
         state.message = `${board.name} selected. Choose a stone to begin.`;
-        render();
+        render(restoreFocus);
       });
       choicesEl.append(button);
     });
+    if (restoreFocus) choicesEl.querySelector('[aria-current="step"]')?.focus({ preventScroll: true });
   }
 
-  function render() {
+  function render(restoreBoardChoiceFocus = false) {
     const board = BOARDS[state.boardIndex];
     boardEl.style.setProperty('--board-width', board.width);
     boardEl.style.setProperty('--board-ratio', `${board.width} / ${board.height}`);
@@ -183,7 +185,7 @@
       }
     }
     boardEl.replaceChildren(fragment);
-    updateBoardChoice();
+    updateBoardChoice(restoreBoardChoiceFocus);
   }
 
   function onHoleClick(event) {

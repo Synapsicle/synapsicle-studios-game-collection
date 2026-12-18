@@ -13,6 +13,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const GAME_PATH = path.join(__dirname, 'game.js');
+const HTML_PATH = path.join(__dirname, 'index.html');
+const CSS_PATH = path.join(__dirname, 'styles.css');
 const FRAME_MS = 40;
 const FULL_RUN_FRAMES = 1600;
 
@@ -54,12 +56,13 @@ class FakeElement {
   focus() {}
 }
 
-function makeCanvasContext() {
+function makeCanvasContext(translations) {
   const gradient = { addColorStop() {} };
   return new Proxy({}, {
     get(target, name) {
       if (name === 'createLinearGradient' || name === 'createRadialGradient') return () => gradient;
       if (name === 'measureText') return () => ({ width: 0 });
+      if (name === 'translate') return (x, y) => translations.push([x, y]);
       if (!(name in target)) target[name] = () => {};
       return target[name];
     },
@@ -67,8 +70,23 @@ function makeCanvasContext() {
   });
 }
 
-function makeGame() {
+function makeGame({ reducedMotion = false } = {}) {
   let now = 1000;
+  const translations = [];
+  const motionListeners = [];
+  const motionQuery = {
+    matches: reducedMotion,
+    addEventListener(type, callback) {
+      assert.equal(type, 'change');
+      motionListeners.push(callback);
+    }
+  };
+  const window = {
+    matchMedia(query) {
+      assert.equal(query, '(prefers-reduced-motion: reduce)');
+      return motionQuery;
+    }
+  };
   const elements = new Map();
   const getElement = id => {
     if (!elements.has(id)) elements.set(id, new FakeElement(id));
@@ -77,7 +95,7 @@ function makeGame() {
   const canvas = getElement('game-canvas');
   canvas.getContext = type => {
     assert.equal(type, '2d');
-    return makeCanvasContext();
+    return makeCanvasContext(translations);
   };
   const pipNodes = Array.from({ length: 3 }, (_, i) => new FakeElement(`pip-${i}`));
   const documentListeners = new Map();
@@ -110,10 +128,11 @@ function makeGame() {
   const hook = '  function update(dt) {';
   assert.equal(source.split(hook).length, 2, 'Expected one update() insertion point for the in-memory test hook');
   source = source.replace(hook,
-    '  globalThis.__riftTest = { state };\n' + hook);
+    '  globalThis.__riftTest = { state, render, burst };\n' + hook);
 
   const sandbox = {
     document,
+    window,
     localStorage,
     Math: math,
     performance: { now: () => now },
@@ -145,8 +164,12 @@ function makeGame() {
     for (let i = 0; i < FULL_RUN_FRAMES && sandbox.__riftTest.state.mode === 'playing'; i++) frame();
     assert.equal(sandbox.__riftTest.state.mode, 'finished', 'Run should finish through the RAF update loop');
   }
+  function setReducedMotion(value) {
+    motionQuery.matches = Boolean(value);
+    for (const listener of motionListeners) listener({ matches: motionQuery.matches });
+  }
 
-  return { sandbox, document, elements, pipNodes, frame, click, key, start, place, runToFinish };
+  return { sandbox, document, elements, pipNodes, frame, click, key, start, place, runToFinish, setReducedMotion, translations };
 }
 
 function assertResultCopy(game, pattern, description) {
@@ -164,6 +187,83 @@ function testSuccessWithoutCaches() {
   console.log('PASS success: zero caches, 000480 survival score');
 }
 
+function testExactSixtySecondBoundary() {
+  const game = makeGame();
+  game.start();
+  for (let i = 0; i < 1500; i++) game.frame();
+  assert.equal(game.sandbox.__riftTest.state.mode, 'finished',
+    'the run must finish after exactly 1,500 fixed 40 ms updates');
+  assert.equal(game.sandbox.__riftTest.state.elapsed, 60,
+    'the displayed run state must clamp to exactly 60 seconds');
+  console.log('PASS exact timer boundary: 1,500 × 40 ms finishes at 60 seconds');
+}
+
+function testReducedMotionCanvasAndGameplay() {
+  const standardGame = makeGame();
+  standardGame.start();
+  const standardState = standardGame.sandbox.__riftTest.state;
+  standardState.spawnIn = Infinity;
+  standardGame.sandbox.__riftTest.burst(100, 100, '#fff', 2);
+  standardState.shake = 8;
+  standardGame.frame();
+  assert.ok(standardState.ambient > 0, 'ambient scene motion should remain enabled by default');
+  assert.equal(standardState.particles.length, 2, 'impact/collection particles should remain enabled by default');
+  assert.ok(standardGame.translations.some(([x, y]) => Math.abs(x) <= 4 && Math.abs(y) <= 4),
+    'standard mode should apply the canvas impact shake');
+
+  const reducedGame = makeGame({ reducedMotion: true });
+  reducedGame.start();
+  const state = reducedGame.sandbox.__riftTest.state;
+  state.spawnIn = Infinity;
+  reducedGame.sandbox.__riftTest.burst(100, 100, '#fff', 2);
+  assert.equal(state.particles.length, 0, 'reduced motion should suppress new particles');
+  state.shake = 8;
+  reducedGame.translations.length = 0;
+  reducedGame.frame();
+  assert.equal(state.ambient, 0, 'reduced motion should freeze ambient canvas effects');
+  assert.equal(state.shake, 0, 'reduced motion should clear impact shake');
+  assert.equal(reducedGame.translations.some(([x, y]) => Math.abs(x) <= 4 && Math.abs(y) <= 4), false,
+    'reduced motion should not translate the canvas for shake');
+
+  reducedGame.key('d');
+  assert.equal(state.lane, 2, 'keyboard lane control must remain active under reduced motion');
+  reducedGame.click('left-control');
+  assert.equal(state.lane, 1, 'touch lane control must remain active under reduced motion');
+  reducedGame.place('shard', 1);
+  reducedGame.frame();
+  assert.equal(state.integrity, 2, 'collision detection must remain active under reduced motion');
+  assert.equal(state.mode, 'playing', 'nonfatal collision must preserve the active run');
+  assert.equal(state.shake, 0, 'reduced-motion collision must not set shake');
+  assert.equal(state.particles.length, 0, 'reduced-motion collision must not emit particles');
+  console.log('PASS reduced motion: ambient/particle/shake effects suppressed; keyboard, touch, and collision gameplay retained');
+}
+
+function testLiveReducedMotionPreferenceAndExactTimer() {
+  const dynamicGame = makeGame();
+  dynamicGame.start();
+  const dynamicState = dynamicGame.sandbox.__riftTest.state;
+  dynamicState.spawnIn = Infinity;
+  dynamicGame.sandbox.__riftTest.burst(100, 100, '#fff', 1);
+  dynamicState.shake = 7;
+  dynamicGame.setReducedMotion(true);
+  assert.equal(dynamicState.shake, 0, 'enabling the preference live must clear existing shake');
+  assert.equal(dynamicState.particles.length, 0, 'enabling the preference live must clear existing particles');
+  const frozenAmbient = dynamicState.ambient;
+  dynamicGame.frame();
+  assert.equal(dynamicState.ambient, frozenAmbient, 'ambient motion must freeze when the preference changes live');
+  dynamicGame.setReducedMotion(false);
+  dynamicGame.frame();
+  assert.ok(dynamicState.ambient > frozenAmbient, 'ambient motion should resume when the preference is disabled');
+
+  const reducedTimerGame = makeGame({ reducedMotion: true });
+  reducedTimerGame.start();
+  for (let i = 0; i < 1500; i++) reducedTimerGame.frame();
+  const state = reducedTimerGame.sandbox.__riftTest.state;
+  assert.equal(state.mode, 'finished', 'reduced-motion run must still finish after 1,500 fixed updates');
+  assert.equal(state.elapsed, 60, 'reduced-motion run must still end at exactly 60 seconds');
+  console.log('PASS live preference changes and exact 60-second completion under reduced motion');
+}
+
 function testSuccessWithCacheThenRestartAndMiss() {
   const game = makeGame();
   game.start();
@@ -172,8 +272,8 @@ function testSuccessWithCacheThenRestartAndMiss() {
   assert.equal(game.sandbox.__riftTest.state.cachesCollected, 1,
     'an energy object colliding in the player lane must collect one cache');
   game.runToFinish();
-  assertResultCopy(game, /Rift crossed\. You collected 1 energy caches and scored 000605\./,
-    'successful result must show one actually collected cache plus survival score');
+  assertResultCopy(game, /Rift crossed\. You collected 1 energy cache and scored 000605\./,
+    'successful result must use singular wording for one actually collected cache');
 
   // Restart through the real R key handler. Then send an energy item through an
   // adjacent lane and prove it is missed, does not increment the cache count,
@@ -219,15 +319,70 @@ function testFailureCounts() {
   cacheGame.frame();
   assert.equal(cacheGame.sandbox.__riftTest.state.cachesCollected, 1);
   causeThreeImpacts(cacheGame);
-  assertResultCopy(cacheGame, /Three impacts\. You scored \d{6} and collected 1 energy caches\./,
-    'three-impact failure after a real energy collision must show one');
+  assertResultCopy(cacheGame, /Three impacts\. You scored \d{6} and collected 1 energy cache\./,
+    'three-impact failure after a real energy collision must use singular wording');
   console.log('PASS failure: three impacts report 0 caches and 1 cache in separate runs');
+}
+
+function testTouchControlsAndKeyboard() {
+  const game = makeGame();
+  const state = game.sandbox.__riftTest.state;
+  game.start();
+
+  game.click('left-control');
+  assert.equal(state.lane, 0, 'left touch control must move one lane left');
+  game.click('left-control');
+  assert.equal(state.lane, 0, 'left touch control must respect the left lane boundary');
+  game.click('right-control');
+  assert.equal(state.lane, 1, 'right touch control must move one lane right');
+  game.key('d');
+  assert.equal(state.lane, 2, 'keyboard lane controls must remain available');
+  game.click('right-control');
+  assert.equal(state.lane, 2, 'right touch control must respect the right lane boundary');
+
+  game.click('pause-control');
+  assert.equal(state.mode, 'paused', 'pause touch control must pause an active run');
+  assert.equal(game.elements.get('pause-control').attributes['aria-label'], 'Resume run',
+    'paused touch control must expose its resume action to assistive technology');
+  game.click('pause-control');
+  assert.equal(state.mode, 'playing', 'pause touch control must resume a paused run');
+  assert.equal(game.elements.get('pause-control').attributes['aria-label'], 'Pause run');
+  console.log('PASS touch/keyboard controls: lane bounds, pause/resume, accessible state labels');
+}
+
+function testTouchControlMarkupAndResponsiveStyles() {
+  const html = fs.readFileSync(HTML_PATH, 'utf8');
+  const css = fs.readFileSync(CSS_PATH, 'utf8');
+  assert.match(html, /<nav class="touch-controls" aria-label="Touch game controls">/,
+    'touch controls must be grouped in a labelled navigation region');
+  for (const [id, label] of [
+    ['left-control', 'Move one lane left'],
+    ['pause-control', 'Pause run'],
+    ['right-control', 'Move one lane right']
+  ]) {
+    assert.match(html, new RegExp(`<button class="[^\"]+" id="${id}" type="button" aria-label="${label}"`),
+      `${id} must remain a native, explicitly named button`);
+  }
+  assert.match(css, /@media\s*\(hover\s*:\s*none\)\s*and\s*\(pointer\s*:\s*coarse\)/,
+    'touch controls must be available on coarse-pointer devices beyond narrow viewports');
+  assert.match(css, /min-height:\s*56px/,
+    'touch controls must provide a comfortable 56px minimum target height');
+  assert.match(css, /@media\s*\(orientation\s*:\s*landscape\)\s*and\s*\(max-height\s*:\s*500px\)/,
+    'short landscape screens must use the compact arena layout');
+  assert.match(css, /\.lane-button:focus-visible,\.pause-button:focus-visible/,
+    'touch-control buttons must retain a visible keyboard focus indicator');
+  console.log('PASS touch markup/styles: labelled buttons, coarse-pointer targets, short landscape and focus');
 }
 
 function main() {
   testSuccessWithoutCaches();
+  testExactSixtySecondBoundary();
+  testReducedMotionCanvasAndGameplay();
+  testLiveReducedMotionPreferenceAndExactTimer();
   testSuccessWithCacheThenRestartAndMiss();
   testFailureCounts();
+  testTouchControlsAndKeyboard();
+  testTouchControlMarkupAndResponsiveStyles();
   console.log('All Rift Runner regression tests passed.');
 }
 

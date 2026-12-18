@@ -1,9 +1,9 @@
 (function (root, factory) {
-  const api = factory();
+  const api = factory(root);
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.BubblesAtDusk = api;
   if (typeof document !== 'undefined') api.mount(document);
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
 
   const WIDTH = 800;
@@ -302,6 +302,7 @@
 
     function syncMovement() { engine.setMove((keys.has('ArrowRight') || keys.has('d') || keys.has('D') ? 1 : 0) - (keys.has('ArrowLeft') || keys.has('a') || keys.has('A') ? 1 : 0)); }
     function pointerX(event) {
+      if (engine.phase !== 'ready' && engine.phase !== 'playing') return;
       const rect = canvas.getBoundingClientRect();
       engine.movePaddle((event.clientX - rect.left) * WIDTH / rect.width);
     }

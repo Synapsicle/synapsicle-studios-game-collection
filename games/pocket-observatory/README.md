@@ -10,8 +10,8 @@ Open `index.html` directly in a modern browser. No server, build step, network a
 
 1. Read the next star name in the hint and sequence list.
 2. Select that star on the chart. Continue in order until the full line is drawn.
-3. If you choose the wrong star, the chart marks it and tells you which name to look for next.
-4. Use **Undo** to take back the last connection or **Reset** to start the current chart over. Finish a chart and choose **Next chart** to continue. Complete all three and you can play again.
+3. If you choose an unconnected wrong star, the chart marks it and tells you which name to look for next. Choosing an already-connected star other than the current endpoint has no effect; choosing the current endpoint is treated as a wrong pick.
+4. Use **Undo** to take back the last connection or **Reset** to start the current chart over. Selecting any chart tab—even the active one—clears that chart’s current line, so switch tabs only when you are ready to discard it. Finish a chart and choose **Next chart** to continue. Complete all three and you can play again.
 
 ## Controls
 

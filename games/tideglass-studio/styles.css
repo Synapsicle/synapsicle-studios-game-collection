@@ -291,3 +291,21 @@ button.branch-card:hover { border-color: rgba(115,214,193,.35); background: rgba
 
 .undertow-notice { display: flex; align-items: flex-start; gap: 9px; margin: 12px 0 13px; padding: 12px 13px; border: 1px solid rgba(255,148,123,.38); border-radius: 10px; background: rgba(255,148,123,.1); color: #ffc0ad; font-size: 11px; font-weight: 750; line-height: 1.5; }
 .undertow-icon { flex: none; color: var(--coral); font-size: 15px; }
+
+/* Readability pass: keep compact UI text legible without changing the game’s visual language. */
+html body .brand-subtitle,html body .topbar-right,html body .sidebar-label,html body .version-label,html body .eyebrow,html body .page-count,html body .panel-subtitle,html body .panel-kicker,html body .tag,html body .fork-name,html body .fork-index,html body .branch-label,html body .phase-badge,html body .swap-hint,html body .stat span,html body .forecast-picker label,html body .forecast-picker select,html body .metadata-code,html body .btn,html body .btn.small,html body .preview-fork strong,html body .role-banner p,html body .forecast-row strong,html body .symbol-button .symbol-name,html body .message-slot span:first-child,html body .route-node-label,html body .route-badge-label,html body .route-map-legend,html body .move-stat span,html body .branch-choice span:first-child,html body .branch-choice .phase-badge,html body .replay-step,html body .replay-index,html body .event-item,html body .empty-state,html body .footer-note,html body .undertow-notice{font-size:clamp(11px,.78em,13px)}
+html body .info-card p,html body .forecast-picker p,html body .note-box,html body .role-banner p,html body .move-help,html body .result-banner p,html body .empty-state{font-size:clamp(12px,.82em,14px)}@media(max-width:600px){
+  .topbar{height:auto;min-height:64px;gap:12px;flex-wrap:wrap;padding-block:8px}
+  .topbar-right{flex-wrap:wrap;justify-content:flex-end;gap:6px;min-width:0}
+  .workspace,.main-area,.stack,.panel,.panel-head,.panel-body{min-width:0}
+  .stack{grid-template-columns:minmax(0,1fr)}
+  .panel-head{flex-wrap:wrap}
+}
+@media(max-width:400px){.stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-width:0;overflow-wrap:anywhere}}
+
+/* Keep interactive hit areas at or above the 44 CSS px target size. */
+.app-shell .collection-return a { min-height: 44px; }
+.brand { min-height: 44px; }
+.side-link { min-width: 44px; min-height: 44px; }
+.forecast-picker select { min-height: 44px; }
+.btn, .btn.small { min-height: 44px; }

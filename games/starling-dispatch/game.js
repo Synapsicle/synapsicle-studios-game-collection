@@ -82,7 +82,7 @@
     undoButton.disabled = stageComplete || history.length === 0;
     const progress = hasParcel ? 100 : (moves > 0 ? 25 : 0);
     document.getElementById('progress-fill').style.width = `${progress}%`;
-    document.getElementById('progress-label').textContent = hasParcel ? 'PARCEL ON BOARD' : moves ? 'ON THE WAY' : 'NOT STARTED';
+    document.getElementById('progress-label').textContent = hasParcel ? 'PICKUP COMPLETE — DELIVERY STILL REQUIRED' : moves ? 'ON THE WAY' : 'NOT STARTED';
     document.getElementById('pickup-stop').classList.toggle('done', hasParcel);
     document.getElementById('drop-stop').classList.toggle('done', hasParcel);
 

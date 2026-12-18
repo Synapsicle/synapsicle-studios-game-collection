@@ -6,10 +6,14 @@
   <meta name="theme-color" content="#070b18">
   <title>Neon Salvage — Deep Space Recovery</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../collection-nav.css">
   <script src="game.js" defer></script>
 </head>
 <body>
   <main class="shell">
+    <nav class="collection-return" aria-label="Collection navigation">
+      <a href="../../index.html">← Back to collection</a>
+    </nav>
     <header class="masthead">
       <div class="brand-lockup"><span class="brand-mark" aria-hidden="true">✦</span><div><p class="eyebrow">DEEP SPACE RECOVERY DIVISION</p><h1>NEON <span>SALVAGE</span></h1></div></div>
       <div class="mission-chip"><span class="live-dot" aria-hidden="true"></span> MISSION 07 <b>·</b> ACTIVE</div>
@@ -26,7 +30,7 @@
 
         <div class="game-frame">
           <canvas id="game" width="900" height="560" aria-label="Space salvage playfield. Collect 12 glowing shards and avoid the moving asteroids." role="img"></canvas>
-          <div class="screen-reader-only" id="game-status" aria-live="polite">Mission active. Collect 12 shards and avoid hazards.</div>
+          <div class="screen-reader-only" id="game-status" aria-live="polite">Mission active. Recover all 12 shards to win. Each asteroid hit costs 1 hull; 3 hits end the mission.</div>
           <div class="canvas-hint" aria-hidden="true"><span>SECTOR 04—B</span><span>◉ SCAN ONLINE</span></div>
         </div>
         <div class="mobile-pad" aria-label="Touch flight controls">
@@ -43,7 +47,7 @@
       <aside class="mission-panel">
         <div class="panel-top"><span class="section-tag">// FLIGHT BRIEF</span><span class="signal-bars" aria-label="Signal strong"><i></i><i></i><i></i><i></i></span></div>
         <h2>Bring the<br><em>good stuff</em><br>home.</h2>
-        <p class="brief-copy">Sweep the wreckage field for <strong>12 energy shards.</strong> The debris is unstable—keep your distance and protect your hull.</p>
+        <p class="brief-copy">Recover all <strong>12 energy shards</strong> to win. Each asteroid hit costs <strong>1 hull</strong>; <strong>3 hits end the mission.</strong> Use the keyboard on wider screens or the touch pad on narrow screens (≤520px).</p>
         <div class="divider"></div>
         <h3>FLIGHT CONTROLS</h3>
         <ul class="control-list">
@@ -52,7 +56,7 @@
           <li><span class="key-set"><kbd>P</kbd></span><span>Pause / resume</span></li>
           <li><span class="key-set"><kbd>R</kbd></span><span>Restart mission</span></li>
         </ul>
-        <div class="tip"><span class="tip-icon" aria-hidden="true">✧</span><p><strong>Salvage tip</strong><br>Momentum carries you. Tap the controls for fine steering around the rocks.</p></div>
+        <div class="tip"><span class="tip-icon" aria-hidden="true">✧</span><p><strong>Salvage tip</strong><br>Hold a direction to thrust; release to coast. Short taps are for fine steering.</p></div>
         <button class="restart-button" id="restart-button" type="button"><span aria-hidden="true">↻</span> RESTART MISSION</button>
       </aside>
     </section>

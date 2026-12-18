@@ -6,10 +6,14 @@
   <meta name="theme-color" content="#f4f5e9">
   <title>Tiny Tidal Kitchen</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../collection-nav.css">
   <script src="game.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
+    <nav class="collection-return" aria-label="Collection navigation">
+      <a href="../../index.html">← Back to collection</a>
+    </nav>
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Tiny Tidal Kitchen home">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -70,13 +74,13 @@
             <button id="clearBtn" class="button button-outline" type="button" disabled>Clear plate</button>
             <button id="serveBtn" class="button button-serve" type="button" disabled>Serve this order <span aria-hidden="true">→</span></button>
           </div>
-          <div class="keyboard-note"><span aria-hidden="true">⌨</span> Click ingredients or press <kbd>1</kbd>–<kbd>8</kbd>. <kbd>Enter</kbd> serves · <kbd>P</kbd> pauses.</div>
+          <div class="keyboard-note"><span aria-hidden="true">⌨</span> Click ingredients or press <kbd>1</kbd>–<kbd>8</kbd>. <kbd>Enter</kbd> serves only when focus is off a button; if a button has focus, Enter activates that button. <kbd>P</kbd> pauses.</div>
         </section>
       </div>
 
       <section class="howto" aria-label="How to play">
         <div class="howto-icon" aria-hidden="true">☼</div>
-        <div><strong>How to play</strong><p>Match the recipe from left to right, then serve before your guest’s patience or the lunch rush runs out. A perfect order keeps your combo going!</p></div>
+        <div><strong>How to play</strong><p>Match the recipe from left to right, then serve before your guest’s patience runs out. Entering a wrong ingredient clears the plate and resets your combo. At 0 patience, the order is missed, your combo resets, and the next guest arrives; when the rush timer reaches 0, the shift ends. A perfect order keeps your combo going!</p></div>
         <button id="startBtn" class="button button-start" type="button">Start the rush <span aria-hidden="true">→</span></button>
       </section>
       <footer><span>SMALL KITCHEN, BIG HEART</span><span>Made by the water <span aria-hidden="true">·</span> 1–8 to pick <span aria-hidden="true">·</span> No rush… well, a little rush.</span></footer>

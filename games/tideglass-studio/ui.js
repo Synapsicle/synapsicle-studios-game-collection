@@ -143,10 +143,6 @@
   }
 
   function showStudio() {
-    if (screen !== 'studio') {
-      const reset = engine.resetRun(state);
-      if (reset && !reset.error) state = reset.state;
-    }
     screen = 'studio';
     selectedBadges = { F1: null, F2: null };
     runNotice = '';

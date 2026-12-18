@@ -4,7 +4,7 @@ A self-contained, turn-based tactical card duel made with vanilla HTML, CSS, and
 
 ## Play
 
-Open `index.html` in a modern browser. Read the current telegraph and choose one of the three action cards; click a card or use **1** (Strike), **2** (Guard), and **3** (Feint). The keys work when the page is focused outside an input. Defeat all five increasingly durable automatons before your 42 hull is depleted. Each win restores up to 6 hull and 1 focus. Restart is available after a win or loss, and the footer restart also works mid-duel.
+Open `index.html` in a modern browser. Read the current telegraph and choose one of the three action cards; click a card or use **1** (Strike), **2** (Guard), and **3** (Feint). The keys work when the page is focused outside an input. Defeat all five increasingly durable automatons before your 42 hull is depleted. Each intermediate win restores up to 6 hull and 1 focus; the final win ends the circuit without recovery. Restart is available after a win or loss, and the footer restart also works mid-duel.
 
 ## Tactical rules
 

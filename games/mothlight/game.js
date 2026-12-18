@@ -115,11 +115,13 @@
         let content = '';
         if (type === 'S' && !isPlayer) content += '<span class="start-mark" aria-hidden="true">◇</span>';
         if (type === '+' && !state.collectedGlow.has(`${row},${col}`)) content += '<span class="glow-mark" aria-hidden="true">✧</span>';
+        if (type === '!') content += '<span class="thorn-mark" aria-hidden="true">✣</span>';
         if (type === 'F') content += '<span class="flower-mark" aria-hidden="true">✿</span>';
         if (isOwl) content += '<span class="owl" aria-hidden="true">◉</span>';
         if (isPlayer) content += '<span class="moth" aria-hidden="true">✦</span>';
         const occupied = isPlayer ? ', moth here' : '';
-        cells.push(`<div class="${classes.join(' ')}" role="gridcell" aria-label="${names[type]}${occupied}">${content}</div>`);
+        const hazard = type === '!' ? ', costs two extra sparks' : '';
+        cells.push(`<div class="${classes.join(' ')}" role="gridcell" aria-label="${names[type]}${hazard}${occupied}">${content}</div>`);
       }
     });
     board.innerHTML = cells.join('');

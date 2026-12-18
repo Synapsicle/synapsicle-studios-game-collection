@@ -32,7 +32,7 @@
       shards.push(p);
     }
     stars = Array.from({length:95},()=>({x:rand(0,W),y:rand(0,H),r:rand(.5,1.7),a:rand(.15,.7),tw:rand(0,6.28)}));
-    updateHud(); updateButtons(); announce('Mission active. Collect 12 shards and avoid hazards.');
+    updateHud(); updateButtons(); announce('Mission active. Recover all 12 shards to win. Each asteroid hit costs 1 hull; 3 hits end the mission.');
   }
   function updateHud(){
     scoreEl.textContent=String(score).padStart(2,'0');
@@ -86,7 +86,7 @@
     if(player.y<35){player.y=35;player.vy=Math.abs(player.vy)*.5;}if(player.y>H-22){player.y=H-22;player.vy=-Math.abs(player.vy)*.5;}
     for(const h of hazards){h.x+=h.vx*dt;h.y+=h.vy*dt;h.phase+=dt*1.6;if(h.x<h.r+10||h.x>W-h.r-10)h.vx*=-1;if(h.y<h.r+32||h.y>H-h.r-10)h.vy*=-1;}
     for(let i=shards.length-1;i>=0;i--){const s=shards[i];if(Math.hypot(player.x-s.x,player.y-s.y)<player.radius+12){shards.splice(i,1);score++;makeBurst(s.x,s.y,'#58fff0',15);updateHud();if(score===TARGET){state='won';held.clear();announce('Mission complete! All 12 shards recovered. Press R to fly again.');updateButtons();return;}}}
-    if(invulnerable<=0){for(const h of hazards){if(Math.hypot(player.x-h.x,player.y-h.y)<player.radius+h.r*.78){lives--;invulnerable=1.45;makeBurst(player.x,player.y,'#ff70bd',22);player.vx=-Math.cos(player.angle-Math.PI/2)*140;player.vy=-Math.sin(player.angle-Math.PI/2)*140;updateHud();if(lives<=0){state='lost';held.clear();announce('Hull lost. Mission failed. Press R or Restart Mission to try again.');updateButtons();}else announce(`Impact! ${lives} ${lives===1?'life':'lives'} remaining.`);break;}}}
+    if(invulnerable<=0){for(const h of hazards){if(Math.hypot(player.x-h.x,player.y-h.y)<player.radius+h.r*.78){lives--;invulnerable=1.45;makeBurst(player.x,player.y,'#ff70bd',22);player.vx=-Math.cos(player.angle-Math.PI/2)*140;player.vy=-Math.sin(player.angle-Math.PI/2)*140;updateHud();if(lives<=0){state='lost';held.clear();announce('Three asteroid hits. Hull depleted; mission failed. Press R or Restart Mission to try again.');updateButtons();}else announce(`Asteroid hit: 1 hull lost. ${lives} ${lives===1?'life':'lives'} remaining.`);break;}}}
     for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.985;p.vy*=.985;p.life-=dt;if(p.life<=0)particles.splice(i,1);}
     updateHud();
   }

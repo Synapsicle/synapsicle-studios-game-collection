@@ -6,10 +6,14 @@
   <meta name="theme-color" content="#f5efe3">
   <title>Velvet Market — A six-day merchant game</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../collection-nav.css">
   <script src="game.js" defer></script>
 </head>
 <body>
   <main class="page-shell">
+    <nav class="collection-return" aria-label="Collection navigation">
+      <a href="../../index.html">← Back to collection</a>
+    </nav>
     <header class="masthead">
       <div class="brand-mark" aria-hidden="true">VM</div>
       <div>
@@ -101,7 +105,7 @@
         </div>
         <div class="rules-note">
           <h3>A small shop rule</h3>
-          <p>A customer buys only their preferred item, and only at or below the price in their clue. Matching their exact limit earns a kind word (+1 reputation); a miss costs one reputation.</p>
+          <p>A customer buys only their preferred item, and only at or below the price in their clue. A sale below their limit earns coins but no reputation; matching their exact limit earns +1 reputation. A missed sale costs 1 reputation. Net profit subtracts stock costs when bought and adds the sale price; unsold stock stays on your shelves.</p>
         </div>
         <div class="history-section">
           <h3>Market notes</h3>

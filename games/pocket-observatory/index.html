@@ -6,11 +6,15 @@
   <meta name="theme-color" content="#101d32">
   <title>Pocket Observatory — connect the stars</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../collection-nav.css">
   <script src="game.js" defer></script>
 </head>
 <body>
   <div class="sky-grain" aria-hidden="true"></div>
   <main class="app-shell">
+    <nav class="collection-return" aria-label="Collection navigation">
+      <a href="../../index.html">← Back to collection</a>
+    </nav>
     <header class="topbar">
       <a class="wordmark" href="#top" aria-label="Pocket Observatory home"><span class="wordmark-mark" aria-hidden="true">✳</span> POCKET <span>OBSERVATORY</span></a>
       <div class="session-note"><span class="live-dot" aria-hidden="true"></span> FIELD NOTES <span class="session-number">NO. 03</span></div>
@@ -64,7 +68,7 @@
           <button class="control-button secondary" id="reset-button" type="button" title="Reset this chart (R)"><span aria-hidden="true">⟲</span> Reset <kbd>R</kbd></button>
         </div>
         <button class="control-button primary" id="next-button" type="button" hidden>Next chart <span aria-hidden="true">→</span></button>
-        <p class="keyboard-note"><kbd>Tab</kbd> to a star, <kbd>Enter</kbd> to connect. <kbd>U</kbd> undo · <kbd>R</kbd> reset.</p>
+        <p class="keyboard-note"><kbd>Tab</kbd> to a star, <kbd>Enter</kbd> to connect. <kbd>U</kbd> undo · <kbd>R</kbd> reset. Selecting any chart—including this one—clears its current line. Use Reset to start over intentionally.</p>
       </aside>
     </section>
 

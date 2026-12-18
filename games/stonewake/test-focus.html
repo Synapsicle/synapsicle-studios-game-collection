@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stonewake selector focus regression</title>
+</head>
+<body>
+  <div id="board"></div>
+  <p id="game-status"></p>
+  <span id="peg-count"></span>
+  <span id="board-name"></span>
+  <span id="board-kicker"></span>
+  <button id="undo-button" type="button"></button>
+  <button id="restart-button" type="button"></button>
+  <button id="next-button" type="button"></button>
+  <button id="help-button" type="button"></button>
+  <nav><div id="board-choices"></div></nav>
+  <dialog id="start-dialog"><button id="start-button" type="button">Start</button><button id="start-help-button" type="button">Help</button></dialog>
+  <dialog id="help-dialog"><button id="close-help" type="button">Close</button><button id="close-help-action" type="button">Close</button></dialog>
+
+  <script src="game.js"></script>
+  <script>
+    (() => {
+      const check = (condition, message) => {
+        if (!condition) throw new Error(message);
+      };
+      try {
+        document.getElementById('start-button').click();
+
+        // Native Enter and Space activation on a focused button dispatches a click
+        // event with detail 0. HTMLButtonElement.click() exercises that same click
+        // activation path while keeping this test self-contained in headless Chromium.
+        for (const [index, key] of [[1, 'Enter'], [2, ' '], [0, 'Enter']]) {
+          const button = document.querySelectorAll('#board-choices button')[index];
+          button.focus();
+          button.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+          if (key === ' ') button.dispatchEvent(new KeyboardEvent('keyup', { key, bubbles: true, cancelable: true }));
+          button.click();
+
+          const selected = document.querySelector('#board-choices button[aria-current="step"]');
+          check(selected, `No selected board button after ${key === ' ' ? 'Space' : key} activation`);
+          check(selected.textContent === `0${index + 1}`, 'The selected board button does not match the activated board');
+          check(document.activeElement === selected, `Focus was lost after ${key === ' ' ? 'Space' : key} activation`);
+        }
+
+        document.body.dataset.testResult = 'passed';
+        document.body.dataset.testMessage = 'Enter/Space selector focus restored to selected button';
+      } catch (error) {
+        document.body.dataset.testResult = 'failed';
+        document.body.dataset.testMessage = error.message;
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -53,6 +53,25 @@
   function currentMap() { return maps[mapIndex]; }
   function starFor(name) { return currentMap().stars.find((star) => star.name === name); }
 
+  function updateStarHitTargets() {
+    const rect = dom.svg.getBoundingClientRect();
+    const viewBox = dom.svg.viewBox.baseVal;
+    if (!rect.width || !rect.height || !viewBox.width || !viewBox.height) return;
+    const scale = Math.min(rect.width / viewBox.width, rect.height / viewBox.height);
+    const hitRadius = 22 / scale;
+    const labelSize = Math.max(11, 12 / scale);
+    const labelOffsetX = 12 / scale;
+    const labelOffsetY = 10 / scale;
+    dom.stars.querySelectorAll('.star-hit-area').forEach((hit) => hit.setAttribute('r', String(hitRadius)));
+    dom.stars.querySelectorAll('.star-label').forEach((label) => {
+      const node = label.parentElement;
+      const star = starFor(node.dataset.star);
+      label.style.fontSize = `${labelSize}px`;
+      label.setAttribute('x', String(star.x + labelOffsetX));
+      label.setAttribute('y', String(star.y - labelOffsetY));
+    });
+  }
+
   function renderMap() {
     const map = currentMap();
     path = [];
@@ -77,6 +96,7 @@
         class: 'star-node', tabindex: '0', role: 'button', 'data-star': star.name,
         'aria-label': `${star.name}, star ${map.order.indexOf(star.name) + 1} of ${map.order.length}`
       });
+      group.append(svgElement('circle', { class: 'star-hit-area', cx: star.x, cy: star.y, r: 22, 'aria-hidden': 'true' }));
       group.append(svgElement('circle', { class: 'star-halo', cx: star.x, cy: star.y, r: 12 }));
       group.append(svgElement('circle', { class: 'star-core', cx: star.x, cy: star.y, r: 4.5 }));
       group.append(svgElement('circle', { class: 'star-glint', cx: star.x - 1.2, cy: star.y - 1.5, r: 1.1 }));
@@ -85,6 +105,7 @@
       group.append(label);
       dom.stars.append(group);
     });
+    updateStarHitTargets();
     dom.tabs.forEach((tab, index) => {
       tab.classList.toggle('is-active', index === mapIndex);
       tab.classList.toggle('is-complete', completed.has(index));
@@ -197,7 +218,25 @@
 
   dom.stars.addEventListener('click', (event) => {
     const node = event.target.closest('.star-node');
-    if (node) chooseStar(node.dataset.star);
+    if (!node) return;
+    // On very narrow screens two 44px hit circles can overlap. Resolve a
+    // pointer in that overlap to the nearest star, rather than the last SVG
+    // element painted. Keyboard and assistive-technology clicks keep their
+    // explicitly focused target.
+    if (event.detail > 0) {
+      const matrix = dom.svg.getScreenCTM();
+      if (matrix) {
+        let nearest = null;
+        let nearestDistance = Infinity;
+        for (const star of currentMap().stars) {
+          const point = new DOMPoint(star.x, star.y).matrixTransform(matrix);
+          const distance = Math.hypot(event.clientX - point.x, event.clientY - point.y);
+          if (distance < nearestDistance) { nearest = star; nearestDistance = distance; }
+        }
+        if (nearest && nearestDistance <= 22) return chooseStar(nearest.name);
+      }
+    }
+    chooseStar(node.dataset.star);
   });
   dom.stars.addEventListener('keydown', (event) => {
     const node = event.target.closest('.star-node');
@@ -228,6 +267,7 @@
     renderMap();
     dom.svg.focus();
   });
+  window.addEventListener('resize', updateStarHitTargets);
   document.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key.toLowerCase() === 'u' && !event.repeat) {

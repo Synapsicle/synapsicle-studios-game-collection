@@ -229,7 +229,7 @@
       setFeedback(`The sequence answers. Case decoded in ${state.guesses.length} ${state.guesses.length === 1 ? "transmission" : "transmissions"}.`, "good");
     } else if (state.guesses.length >= MAX_GUESSES) {
       state.status = "exhausted";
-      setFeedback(`The signal fades. The code was ${codeText(CASES[activeCase].code)}. Restart the case to try again.`, "alert");
+      setFeedback(`The signal fades after eight incorrect guesses. The code was ${codeText(CASES[activeCase].code)}, and this case is now closed. Restart this case to clear its guesses, hints, and result and try again.`, "alert");
     } else {
       setFeedback(`${result.exact} exact position${result.exact === 1 ? "" : "s"} · ${result.misplaced} misplaced. The archive returns only what it knows.`, "");
     }
@@ -290,7 +290,7 @@
     }
     const chosen = candidates[Math.floor(Math.random() * candidates.length)];
     state.hints.push(chosen.index);
-    setFeedback(`A whisper from the stacks: ${symbol(chosen.id).name} belongs in position ${chosen.index + 1}.`, "hint");
+    setFeedback(`A whisper from the stacks: ${symbol(chosen.id).name} belongs in position ${chosen.index + 1}. This reveals one correct symbol and position without using a guess.`, "hint");
     updateButtons();
   }
 
@@ -348,7 +348,7 @@
   function restartCurrent() {
     states[activeCase] = { guesses: [], status: "open", hints: [], draft: [null, null, null, null] };
     activeSlot = 0;
-    setFeedback("A clean page. Select a slot and build your first transmission.", "");
+    setFeedback("This case's guesses, hints, and result are cleared. A clean page. Select a slot and build your first transmission.", "");
     render();
   }
 
@@ -358,7 +358,7 @@
     }
     activeCase = 0;
     activeSlot = 0;
-    setFeedback("Select a slot and build your first transmission.", "");
+    setFeedback("All three cases' guesses, hints, and results are reset. Select a slot and build your first transmission.", "");
     render();
     $("main").scrollIntoView({ behavior: "smooth", block: "start" });
   }

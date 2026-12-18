@@ -23,6 +23,9 @@ class FakeElement {
   dispatch(type, target = { closest: () => null }) {
     for (const handler of this.listeners[type] || []) handler({ target });
   }
+  querySelector(selector) {
+    return this.innerHTML.includes(selector.slice(1, -1)) ? { focus() {} } : null;
+  }
 }
 
 const ids = [

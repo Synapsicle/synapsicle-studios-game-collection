@@ -6,10 +6,14 @@
   <meta name="theme-color" content="#f7f2e7">
   <title>Starling Dispatch — A tiny city delivery puzzle</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../collection-nav.css">
   <script src="game.js" defer></script>
 </head>
 <body>
   <main class="app-shell">
+    <nav class="collection-return" aria-label="Collection navigation">
+      <a href="../../index.html">← Back to collection</a>
+    </nav>
     <header class="masthead">
       <a class="brand" href="#top" aria-label="Starling Dispatch home">
         <span class="brand-mark" aria-hidden="true">✦</span>
@@ -62,7 +66,7 @@
           <p class="section-label">YOUR MAP KEY</p>
           <div class="legend-item"><span class="legend-token courier-token" aria-hidden="true">●</span><span><b>You</b><small>Starling the courier</small></span></div>
           <div class="legend-item"><span class="legend-token parcel-token" aria-hidden="true">✦</span><span><b>Parcel</b><small>Pick it up on the way</small></span></div>
-          <div class="legend-item"><span class="legend-token doorstep-token" aria-hidden="true">⌂</span><span><b>Doorstep</b><small>Deliver after pickup</small></span></div>
+          <div class="legend-item"><span class="legend-token doorstep-token" aria-hidden="true">⌂</span><span><b>Doorstep</b><small>Route completes here after pickup</small></span></div>
           <div class="legend-item"><span class="legend-token arrow-token" aria-hidden="true">↑</span><span><b>One-way street</b><small>Arrow shows your exit</small></span></div>
         </div>
         <div class="route-progress" aria-live="polite">
@@ -72,7 +76,7 @@
         </div>
         <div class="controls-note">
           <p class="section-label">HOW TO GET THERE</p>
-          <p>Tap or click a neighboring street, or use your <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> keys. Follow one-way arrows. You can undo any step.</p>
+          <p>Tap or click a neighboring street, or use your <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> keys. Follow one-way arrows. You can undo any step. Pickup is complete once collected, but delivery is still required: a route completes at the doorstep. Routes unlock in order—deliver Route 01 to unlock Route 02.</p>
         </div>
         <div class="stage-nav-wrap"><div class="section-label">ROUTE BOOK</div><nav id="stage-nav" class="stage-nav" aria-label="Available routes"></nav></div>
         <div class="panel-footer"><span>TAKE THE SCENIC ROUTE</span><span>♥</span></div>

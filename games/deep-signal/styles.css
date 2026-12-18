@@ -5,3 +5,49 @@
 .primary-button[hidden]{display:none}
 .primary-button:disabled{opacity:.45;cursor:not-allowed}
 .primary-button:disabled:hover{background:var(--mint);transform:none}
+
+/* Readability pass: keep compact UI text legible without changing the game’s visual language. */
+html body .topbar,html body .eyebrow,html body .readout-label,html body .readout-unit,html body .panel-heading,html body .stage-item,html body .stage-length,html body .score-block small,html body .console-topline .eyebrow,html body .round-counter span,html body .round-counter i,html body .echo-label,html body .echo-readout,html body .signal-name,html body .signal-button kbd,html body .footer,html body .footer-mark,html body .session-tag,html body .brand{font-size:clamp(11px,.78em,13px)}
+html body .utility-button,html body .restart-button,html body .hint-cost,html body .primary-button,html body .side-note,html body .status-line{font-size:clamp(12px,.82em,14px)}
+
+
+/* Reduced-motion support: keep signal feedback and focus cues while stopping scan/pulse/flash motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .signal-button:hover:not(:disabled), .signal-button:focus-visible,
+  .signal-button:active:not(:disabled), .primary-button:hover { transform: none !important; }
+}
+
+
+/* Preserve full signal labels in the compact two-column landscape layout. */
+@media (min-width: 641px) and (max-width: 830px) {
+  .signal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Keep visible touch targets at least 44 CSS px without changing their visual treatment. */
+.brand {
+  min-height: 44px;
+}
+
+html body .collection-return a {
+  min-height: 44px;
+}
+
+.utility-button,
+.restart-button {
+  min-height: 44px;
+}
+
+.primary-button {
+  min-height: 44px;
+  height: 44px;
+}
+
+@media (max-width: 370px) {
+  .signal-name { letter-spacing: .04em; }
+}

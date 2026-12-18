@@ -87,8 +87,8 @@
       profit += revenue;
       if (priceBand.id === customer.maxPrice) reputationChange = 1;
       reason = priceBand.id === customer.maxPrice
-        ? 'A perfect match: the customer bought it at their ideal limit and praised your stall.'
-        : 'The customer bought it at your lower price. A kind sale, though not quite their ideal.';
+        ? 'A perfect match: the customer bought it at their ideal limit, and you earned +1 reputation.'
+        : 'The customer bought it at your lower price, earning coins but no reputation.';
     } else {
       reputationChange = -1;
       if (!unitsSold) reason = 'You had no unit of that item to offer. The customer left disappointed.';
@@ -275,6 +275,7 @@
     REPUTATION_TARGET,
     createGameState,
     currentCustomer,
-    resolveMarketAction
+    resolveMarketAction,
+    mount
   };
 });

@@ -4,3 +4,19 @@
 @media(max-width:650px){.app-shell{width:calc(100% - 28px);padding-top:17px}.session-note{font-size:8px}.intro{padding:33px 0 21px}.intro h1{font-size:38px}.intro-note{font-size:12px;margin-right:1%;}.map-tabs{height:45px;gap:1px}.map-tab{padding:0 6px 11px;gap:6px;justify-content:center}.tab-index{font-size:8px}.tab-name{font-size:10px}.tab-state{display:none}.game-card{grid-template-columns:1fr;border-radius:0 0 10px 10px}.board-column{padding:20px 13px 11px}.board-topline h2{font-size:21px}.sky-board{height:clamp(270px,68vw,400px);margin-top:10px}.board-footer{gap:13px;height:32px}.footer-coordinate{font-size:7px}.side-panel{border-left:0;border-top:1px solid rgba(174,205,225,.14);padding:19px 17px 19px}.side-panel h3{font-size:21px;margin:12px 0 6px}.goal-copy{margin-bottom:12px}.route-box{padding:11px}.route-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 5px}.route-list li{font-size:9px;gap:4px}.feedback{min-height:20px;margin:10px 0}.keyboard-note{margin-top:10px}.page-footer{font-size:7px;letter-spacing:.08em;padding-top:14px}.page-footer span:nth-child(2){display:none}}
 @media(max-width:390px){.intro-note{font-size:11px}.intro h1{font-size:34px}.board-column{padding-left:10px;padding-right:10px}.sky-board{height:270px}.board-footer{font-size:8px;gap:9px}.footer-coordinate{letter-spacing:0}.route-list{grid-template-columns:repeat(3,minmax(0,1fr))}.map-tab{gap:4px}.tab-name{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Accessibility sizing: keep the chart's coordinates and visible stars unchanged. */
+.star-hit-area{fill:transparent;pointer-events:all}.star-node .star-label{font-size:11px}
+.eyebrow,.session-note,.board-kicker,.progress-label,.sky-corner,.board-footer,.route-heading,.route-list li,.route-number,.feedback,.control-button,.keyboard-note,.control-button kbd,.keyboard-note kbd,.page-footer,.footer-coordinate{font-size:11px}
+@media(max-width:650px){.star-node .star-label{font-size:13px}.sky-corner,.board-kicker,.progress-label,.board-footer,.route-heading,.route-list li,.route-number,.feedback,.control-button,.keyboard-note,.control-button kbd,.keyboard-note kbd,.page-footer,.footer-coordinate{font-size:10px}.route-list li{font-size:11px}.keyboard-note{font-size:11px}}
+@media(max-width:390px){.star-node .star-label{font-size:13px}.footer-coordinate{font-size:9px}}
+
+/* Readability pass: keep compact UI text legible without changing the game’s visual language. */
+html body .wordmark,html body .session-note,html body .eyebrow,html body .tab-index,html body .board-kicker,html body .progress-label,html body .sky-corner,html body .board-footer,html body .route-heading,html body .route-list li,html body .route-number,html body .control-button,html body .control-button kbd,html body .keyboard-note,html body .keyboard-note kbd,html body .page-footer,html body .footer-coordinate{font-size:clamp(11px,.78em,13px)}
+html body .goal-copy,html body .board-hint,html body .feedback,html body .control-button.primary,html body .keyboard-note{font-size:clamp(12px,.82em,14px)}html body .side-head .eyebrow,html body .tab-name{font-size:11px}
+.control-button.secondary,.control-button.primary{min-height:44px;height:auto;padding-block:8px}
+@media(max-width:650px){.map-tabs{height:auto;min-height:52px}.map-tab{min-height:52px;align-items:center;padding-block:6px 10px}.tab-name{line-height:1.2}}
+@media(max-width:390px){.topbar{height:auto;min-height:30px;gap:8px}.wordmark{flex-wrap:wrap;gap:4px}.session-note{flex-shrink:0;gap:5px;letter-spacing:.06em}}
+
+/* Header links are actionable targets; keep their full hit boxes at least 44px high. */
+.topbar{height:auto;min-height:44px}.wordmark{min-height:44px}html body .collection-return a{min-height:44px}

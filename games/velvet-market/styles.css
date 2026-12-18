@@ -120,3 +120,22 @@ form { margin-top: 23px; }
   .price-tile { align-items: flex-start; flex-direction: column; gap: 2px; padding: 9px; }
   .price-name { font-size: 13px; }
 }
+
+/* Readability pass: keep compact UI text legible without changing the game’s visual language. */
+html body .eyebrow,html body .product-stock,html body .recap-pill{font-size:clamp(11px,.78em,13px)}
+html body .product-desc{font-size:clamp(12px,.82em,14px)}
+
+
+/* Reduced-motion support: keep choice states, but remove press movement and long transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .primary-button:active { transform: none !important; }
+}
+
+/* Ensure the shared collection-return link meets the 44px touch-target minimum. */
+.page-shell .collection-return a { min-height: 44px; }

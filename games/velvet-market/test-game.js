@@ -1,6 +1,9 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const api = require('./game.js');
 const {
   CUSTOMER_DECK,
   PRODUCTS,
@@ -123,6 +126,53 @@ function play(state, productId, priceBand, buyStock = false) {
   assert.equal(outcome.state, undefined);
   assert.equal(start.dayIndex, 0);
   assert.equal(start.coins, 1);
+}
+
+// Loading the browser script must call the exported mount entrypoint and render both control groups.
+{
+  assert.equal(typeof api.mount, 'function');
+  const elements = new Map();
+  function getElement(id) {
+    if (elements.has(id)) return elements.get(id);
+    const element = {
+      id,
+      textContent: '',
+      innerHTML: '',
+      hidden: id === 'daily-recap' || id === 'game-over',
+      checked: false,
+      value: '',
+      addEventListener() {},
+      querySelector() { return null; },
+      querySelectorAll() { return []; },
+      scrollIntoView() {},
+      focus() {}
+    };
+    if (id === 'market-form') {
+      element.querySelector = (selector) => selector.includes('priceBand')
+        ? { value: 'fair' }
+        : { value: 'tea' };
+    } else if (id === 'product-options') {
+      element.querySelector = () => ({
+        nextElementSibling: { querySelector: () => ({ textContent: '' }) }
+      });
+    } else if (id === 'price-options') {
+      element.querySelectorAll = () => ['bargain', 'fair', 'premium'].map((band) => {
+        const tag = { textContent: '' };
+        return {
+          querySelector(selector) {
+            return selector === 'input' ? { value: band } : tag;
+          }
+        };
+      });
+    }
+    elements.set(id, element);
+    return element;
+  }
+  const document = { getElementById: getElement };
+  const browserContext = { window: {}, document };
+  vm.runInNewContext(fs.readFileSync(require.resolve('./game.js'), 'utf8'), browserContext);
+  assert.match(getElement('product-options').innerHTML, /name="product" value="tea" checked/);
+  assert.match(getElement('price-options').innerHTML, /name="priceBand" value="fair" checked/);
 }
 
 console.log('Velvet Market tests passed.');

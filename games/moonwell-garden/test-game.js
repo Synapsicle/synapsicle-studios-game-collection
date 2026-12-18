@@ -31,6 +31,14 @@ class FakeElement {
   dispatch(type, event = {}) {
     for (const handler of this.listeners[type] || []) handler({ target: event.target || { closest: () => null } });
   }
+  querySelector(selector) {
+    const match = selector.match(/^\[data-(plot|flower|gather)="([^"]+)"\]$/);
+    if (!match || !this.innerHTML.includes(selector.slice(1, -1))) return null;
+    const control = new FakeElement('rendered-control');
+    control.dataset = { [match[1]]: match[2] };
+    control.focus = () => { document.activeElement = control; };
+    return control;
+  }
 }
 
 const ids = [
@@ -49,7 +57,8 @@ const actionTabs = new FakeElement('action-tabs');
 const document = {
   getElementById: id => elements[id],
   querySelector: selector => selector === '.action-tabs' ? actionTabs : null,
-  querySelectorAll: selector => selector === '.action-tab' ? actionButtons : []
+  querySelectorAll: selector => selector === '.action-tab' ? actionButtons : [],
+  activeElement: null
 };
 const window = { scrollTo() {} };
 
@@ -85,12 +94,16 @@ assert.equal(plantedCount(), 0, 'fresh garden begins empty');
 
 // Day 1: the exact reported path—select a flower, select an empty plot, settle the night.
 chooseFlower('mooncup');
+assert.equal(document.activeElement.dataset.flower, 'mooncup', 'flower selection restores focus to its newly rendered choice');
 choosePlot(0);
+assert.equal(document.activeElement.dataset.plot, '0', 'valid plot selection restores focus to the newly rendered plot');
 const firstNightSeeds = number(elements['seed-value']);
 settleNight();
 assert.equal(number(elements['seed-value']), firstNightSeeds - 1, 'day 1 planting spends one seed');
 assert.equal(number(elements['bloom-value']), 1, 'day 1 planting creates a flower in the garden');
 assert.equal(plantedCount(), 1, 'day 1 plot is visibly planted after night resolution');
+assert.match(elements['garden-grid'].innerHTML, /class="soil-status moist" aria-hidden="true">WET</, 'moist soil has a visible non-color cue');
+assert.match(elements['garden-grid'].innerHTML, /aria-label="Plot 1: Mooncup, .*moist soil,/, 'screenreader plot label still reports moist soil');
 assert.match(elements['day-label'].innerHTML, /DAY 2/, 'the first night advances to day 2');
 
 // Day 2: plant a second Mooncup and verify the next seed decrement and plot count.
@@ -122,11 +135,13 @@ for (let day = 4, plot = 2; day <= 7; day++, plot++) {
   assert.equal(number(elements['seed-value']), before - 1, `day ${day} planting spends one seed`);
   assert.equal(number(elements['bloom-value']), plot + 1, `day ${day} increases the visible flower count`);
   assert.equal(plantedCount(), plot + 1, `day ${day} leaves the selected bed planted`);
+  if (day === 5) assert.match(elements['garden-grid'].innerHTML, /class="soil-status dry" aria-hidden="true">DRY</, 'dry soil has a distinct visible cue');
 }
 
 // Day 8: gather seeds and finish the complete garden, validating results and final score.
 chooseAction('gather');
 chooseGather('seeds');
+assert.equal(document.activeElement.dataset.gather, 'seeds', 'gather selection restores focus to its newly rendered choice');
 const seedsBeforeGather = number(elements['seed-value']);
 settleNight();
 assert.equal(number(elements['seed-value']), seedsBeforeGather + 2, 'gathering commits two seed packets');
@@ -135,6 +150,11 @@ assert.equal(elements['results-panel'].hidden, false, 'day 8 opens the final res
 assert.match(elements['results-copy'].textContent, /Garden score: \d+\./, 'final score is present');
 assert.match(elements['results-stats'].innerHTML, /IN BLOOM/, 'final garden stats are rendered');
 assert.match(elements['day-label'].innerHTML, /DAY 8/, 'final results show the eighth day');
+const finalFormula = 'Score = sum across planted flowers of (3 × growth points [0–3] + vitality [0–3]), plus 2 points per distinct flower kind.';
+const html = fs.readFileSync(`${__dirname}/index.html`, 'utf8');
+const source = fs.readFileSync(`${__dirname}/game.js`, 'utf8');
+assert.ok(html.includes(`<p class="results-formula">${finalFormula}</p>`), 'final results explain the score formula, including growth, vitality, and flower-kind weights');
+assert.match(source, /plants\.reduce\(\(sum, plant\) => sum \+ plant\.growth \* 3 \+ plant\.health, 0\) \+ diversity \* 2/, 'displayed score formula matches the implemented 3×growth + vitality + 2×diversity calculation');
 
 const finalScore = elements['results-copy'].textContent.match(/Garden score: (\d+)\./)[1];
 console.log(`Moonwell Garden full play-through passed: 8 days, 6 flowers planted with 6 seed deductions, water action spent, seed gathering committed, final score ${finalScore}, results rendered.`);

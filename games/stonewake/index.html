@@ -7,10 +7,14 @@
   <meta name="description" content="A quiet, tactile game of peg solitaire. Clear three handcrafted boards and leave one stone at the heart.">
   <title>Stonewake — a peg-solitaire study</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../collection-nav.css">
   <script src="game.js" defer></script>
 </head>
 <body>
   <div class="page-shell">
+    <nav class="collection-return" aria-label="Collection navigation">
+      <a href="../../index.html">← Back to collection</a>
+    </nav>
     <header class="topbar">
       <a class="wordmark" href="#top" aria-label="Stonewake home"><span class="mark" aria-hidden="true">✳</span> stonewake</a>
       <button class="quiet-button help-trigger" id="help-button" type="button"><span aria-hidden="true">?</span> How to play</button>
@@ -76,8 +80,8 @@
     <p class="eyebrow">The gentle rules</p>
     <h2 id="help-title">How to play</h2>
     <p class="dialog-copy">Choose a stone, then an empty hole exactly two spaces away in a straight line. Diagonal jumps are not allowed; the hole between must hold a stone.</p>
-    <div class="help-tip"><strong>One stone left</strong><span>Clearing a board unlocks the next study. The center is the ideal final landing.</span></div>
-    <div class="help-tip"><strong>Need a do-over?</strong><span>Undo retraces one move. Restart restores the current board; you can also choose any study below the board.</span></div>
+    <div class="help-tip"><strong>One stone left</strong><span>Clearing a board reveals Next board. All three studies are selectable anytime; the center is the ideal final landing.</span></div>
+    <div class="help-tip"><strong>Need a do-over?</strong><span>Undo retraces one move. Restart restores the current board. Choosing another study starts it fresh and discards your current board progress.</span></div>
     <button class="primary-button" id="close-help-action" type="button">Back to the board <span aria-hidden="true">→</span></button>
   </dialog>
 </body>

@@ -6,10 +6,14 @@
   <meta name="theme-color" content="#f5f2e8">
   <title>Last Leaf — a ten-day plant survival game</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../collection-nav.css">
   <script src="game.js" defer></script>
 </head>
 <body>
   <main class="shell">
+    <nav class="collection-return" aria-label="Collection navigation">
+      <a href="../../index.html">← Back to collection</a>
+    </nav>
     <header class="masthead">
       <a class="wordmark" href="#top" aria-label="Last Leaf home"><span class="wordmark-mark" aria-hidden="true">✳</span> LAST LEAF</a>
       <span class="edition">A TEN-DAY GARDEN GAME</span>
@@ -66,16 +70,16 @@
             <div class="meter" data-meter="health"><div class="meter-label"><span><i class="meter-icon health-icon" aria-hidden="true">♡</i> Vitality</span><strong id="health-value">80</strong></div><div class="meter-track" role="progressbar" id="health-bar" aria-label="Plant vitality" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span id="health-fill"></span></div></div>
             <div class="meter" data-meter="stress"><div class="meter-label"><span><i class="meter-icon stress-icon" aria-hidden="true">〰</i> Stress</span><strong id="stress-value">12</strong></div><div class="meter-track" role="progressbar" id="stress-bar" aria-label="Plant stress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"><span id="stress-fill"></span></div></div>
           </div>
-          <p class="meter-note">Keep moisture and nutrients above the low mark. Stress is safest when low; vitality must stay above zero.</p>
+          <p class="meter-note">Below 20 moisture or 18 nutrients causes damage. Each day uses 4 nutrients; vitality must stay above zero.</p>
         </section>
 
         <section class="card action-card" aria-labelledby="action-title">
           <div class="section-heading action-heading"><div><p class="eyebrow">ONE CHOICE EACH DAY</p><h2 id="action-title">How will you help?</h2></div><span class="key-hint">KEYS 1–4</span></div>
           <div class="action-list">
-            <button class="action-button" data-action="water" type="button"><span class="action-icon water-action" aria-hidden="true">滴</span><span class="action-text"><strong>Water</strong><small>Restore soil moisture</small></span><kbd>1</kbd></button>
-            <button class="action-button" data-action="feed" type="button"><span class="action-icon feed-action" aria-hidden="true">✳</span><span class="action-text"><strong>Feed</strong><small>Replenish nutrients</small></span><kbd>2</kbd></button>
-            <button class="action-button" data-action="prune" type="button"><span class="action-icon prune-action" aria-hidden="true">✂</span><span class="action-text"><strong>Prune</strong><small>Ease stress, mend vitality</small></span><kbd>3</kbd></button>
-            <button class="action-button" data-action="protect" type="button"><span class="action-icon protect-action" aria-hidden="true">⌂</span><span class="action-text"><strong>Protect</strong><small>Soften today's weather</small></span><kbd>4</kbd></button>
+            <button class="action-button" data-action="water" type="button"><span class="action-icon water-action" aria-hidden="true">滴</span><span class="action-text"><strong>Water</strong><small>+36 moisture, −2 nutrients</small></span><kbd>1</kbd></button>
+            <button class="action-button" data-action="feed" type="button"><span class="action-icon feed-action" aria-hidden="true">✳</span><span class="action-text"><strong>Feed</strong><small>+36 nutrients, −5 moisture</small></span><kbd>2</kbd></button>
+            <button class="action-button" data-action="prune" type="button"><span class="action-icon prune-action" aria-hidden="true">✂</span><span class="action-text"><strong>Prune</strong><small>−24 stress, +6 vitality, −2 bloom</small></span><kbd>3</kbd></button>
+            <button class="action-button" data-action="protect" type="button"><span class="action-icon protect-action" aria-hidden="true">⌂</span><span class="action-text"><strong>Protect</strong><small>−8 stress; reduces forecast moisture change by 55%, stress change by 60%, and blocks weather vitality damage</small></span><kbd>4</kbd></button>
           </div>
           <p class="action-tip" id="action-tip">Choose with care — the weather acts after your choice.</p>
         </section>
@@ -91,9 +95,9 @@
       <summary>How to play &amp; what the numbers mean</summary>
       <div class="rules-grid">
         <p><strong>Goal</strong>Reach 65% bloom progress by the end of Day 10 while keeping vitality above zero. Bloom and you win; vitality reaching zero means the plant withers.</p>
-        <p><strong>Moisture &amp; nutrients</strong>Both are soil reserves (0–100). Water and Feed restore one reserve, but not the other. Either running too low harms the plant and stalls growth.</p>
+        <p><strong>Moisture &amp; nutrients</strong>Both are soil reserves (0–100); each day uses 4 nutrients. Below 20 moisture or 18 nutrients causes damage. With vitality at least 20, you still gain 3 bloom if moisture is 20–88 or nutrients are at least 18. Gain 8 bloom only when both reserves are in range and vitality is at least 35.</p>
         <p><strong>Vitality &amp; stress</strong>Vitality is the plant's health. Stress rises with rough weather and neglected needs; Pruning reduces it and restores a little vitality. High stress is harmful.</p>
-        <p><strong>Weather &amp; growth</strong>Each day's forecast is fixed, but its effects happen after your action. Protect softens that day's weather. Growth rewards a healthy balance; too much water can also harm the roots.</p>
+        <p><strong>Weather &amp; growth</strong>Each day's forecast is fixed, but its effects happen after your action. Protect reduces the forecast's moisture change by 55% and stress change by 60%, and blocks weather vitality damage. Too much moisture can also harm the roots.</p>
       </div>
       <p class="rules-foot">All weather follows the same ten-day sequence on every run. Keyboard: press <kbd>1</kbd> Water, <kbd>2</kbd> Feed, <kbd>3</kbd> Prune, <kbd>4</kbd> Protect. Press <kbd>R</kbd> to restart.</p>
     </details>

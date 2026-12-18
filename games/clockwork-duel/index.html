@@ -7,10 +7,14 @@
   <meta name="description" content="Read the automaton's telegraph, choose your move, and survive five tactical duels.">
   <title>Clockwork Duel — Synapsicle Studios</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../collection-nav.css">
   <script src="game.js" defer></script>
 </head>
 <body>
   <main class="shell">
+    <nav class="collection-return" aria-label="Collection navigation">
+      <a href="../../index.html">← Back to collection</a>
+    </nav>
     <header class="masthead">
       <a class="wordmark" href="#arena" aria-label="Clockwork Duel home"><span class="wordmark-mark" aria-hidden="true">✳</span> SYNAPSICLE <span>STUDIOS</span></a>
       <p class="edition">THE BRASS CIRCUIT <span>·</span> TACTICAL SERIES 01</p>
@@ -86,7 +90,7 @@
         <p><strong>Guard</strong> adds 8 shield (up to 12) and 1 focus. Incoming damage consumes shield first; unused guard carries over.</p>
         <p><strong>Feint</strong> deals 3 damage and gains 1 focus. It evades <em>Lunge</em> for a 3-damage riposte; against <em>Brace</em>, it bypasses the armor for 8 damage and gains 2 focus.</p>
       </div>
-      <p class="notes-foot">Telegraphs and enemy patterns are deterministic. Each victory restores 6 hull and 1 focus. Reduce the core to zero before your own hull runs out.</p>
+      <p class="notes-foot">Telegraphs and enemy patterns are deterministic. Each intermediate victory restores up to 6 hull and 1 focus; the final victory ends the circuit without recovery. Reduce the core to zero before your own hull runs out.</p>
     </details>
     <footer><span>MADE FOR THE MOMENT BETWEEN MOVES.</span><button type="button" class="footer-restart" id="footer-restart">RESTART DUEL</button></footer>
   </main>

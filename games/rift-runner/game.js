@@ -22,6 +22,7 @@
   const W = 960;
   const H = 600;
   const RUN_LENGTH = 60;
+  const RUN_TIME_EPSILON = 1e-9;
   const laneBottom = [325, 480, 635];
   const laneTop = [423, 480, 537];
   const state = {
@@ -34,6 +35,21 @@
     }))
   };
 
+  const reducedMotionQuery = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReducedMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+  function applyMotionPreference(event) {
+    prefersReducedMotion = Boolean(event.matches);
+    if (prefersReducedMotion) {
+      state.particles.length = 0;
+      state.shake = 0;
+    }
+  }
+  if (reducedMotionQuery) {
+    if (typeof reducedMotionQuery.addEventListener === 'function') reducedMotionQuery.addEventListener('change', applyMotionPreference);
+    else if (typeof reducedMotionQuery.addListener === 'function') reducedMotionQuery.addListener(applyMotionPreference);
+  }
+
   function loadBest() {
     try { return Math.max(0, Number(localStorage.getItem('riftRunnerBest')) || 0); }
     catch (_) { return 0; }
@@ -42,6 +58,7 @@
     try { localStorage.setItem('riftRunnerBest', String(value)); } catch (_) { /* Local file storage may be disabled. */ }
   }
   function formatScore(value) { return String(Math.floor(value)).padStart(6, '0'); }
+  function cacheSummary(count) { return `${count} energy ${count === 1 ? 'cache' : 'caches'}`; }
   function updateHud() {
     scoreEl.textContent = formatScore(state.score);
     bestEl.textContent = formatScore(state.best);
@@ -106,11 +123,11 @@
     pauseButton.setAttribute('aria-label', 'Pause run');
     setOverlay(cleared ? {
       kicker: 'SIGNAL ACQUIRED', title: 'You made it<br><em>through.</em>',
-      copy: `Rift crossed. You collected ${state.cachesCollected} energy caches and scored ${formatScore(state.score)}. Ready for one more?`,
+      copy: `Rift crossed. You collected ${cacheSummary(state.cachesCollected)} and scored ${formatScore(state.score)}. Ready for one more?`,
       button: 'RUN AGAIN', hint: 'Press R to jump straight back in'
     } : {
       kicker: 'RUN OVER', title: 'The rift<br><em>closed in.</em>',
-      copy: `Three impacts. You scored ${formatScore(state.score)} and collected ${state.cachesCollected} energy caches. The signal is still out there.`,
+      copy: `Three impacts. You scored ${formatScore(state.score)} and collected ${cacheSummary(state.cachesCollected)}. The signal is still out there.`,
       button: 'TRY AGAIN', hint: 'Press R to jump straight back in'
     });
   }
@@ -137,10 +154,13 @@
     if (['arrowleft', 'arrowright', ' ', 'arrowup', 'arrowdown'].includes(key)) event.preventDefault();
     if (key === 'arrowleft' || key === 'a') changeLane(-1);
     else if (key === 'arrowright' || key === 'd') changeLane(1);
-    else if (key === ' ' || key === 'escape') {
+    else if (key === ' ') {
       if (state.mode === 'playing') pauseRun();
       else if (state.mode === 'paused') resumeRun();
       else if (state.mode === 'ready') beginRun();
+    } else if (key === 'escape') {
+      if (state.mode === 'playing') pauseRun();
+      else if (state.mode === 'paused') resumeRun();
     } else if (key === 'r') beginRun();
   });
   document.addEventListener('visibilitychange', () => {
@@ -157,6 +177,7 @@
     state.objects.push({ lane, type, z: 0, checked: false, spin: Math.random() * Math.PI * 2 });
   }
   function burst(x, y, color, amount = 12) {
+    if (prefersReducedMotion) return;
     for (let i = 0; i < amount; i++) {
       const angle = Math.random() * Math.PI * 2;
       const speed = 35 + Math.random() * 155;
@@ -164,12 +185,12 @@
     }
   }
   function update(dt) {
-    state.ambient += dt;
+    if (!prefersReducedMotion) state.ambient += dt;
     if (state.mode !== 'playing') return;
     state.elapsed += dt;
     state.score += dt * 8;
     state.invulnerable = Math.max(0, state.invulnerable - dt);
-    state.shake = Math.max(0, state.shake - dt * 18);
+    state.shake = prefersReducedMotion ? 0 : Math.max(0, state.shake - dt * 18);
     state.playerX += (laneBottom[state.lane] - state.playerX) * Math.min(1, dt * 13);
 
     const difficulty = Math.min(1, state.elapsed / RUN_LENGTH);
@@ -192,7 +213,7 @@
           } else if (state.invulnerable <= 0) {
             state.integrity -= 1;
             state.invulnerable = 1.1;
-            state.shake = 8;
+            state.shake = prefersReducedMotion ? 0 : 8;
             burst(point.x, 500, '#ff557c', 18);
           }
         }
@@ -208,7 +229,11 @@
     }
     state.particles = state.particles.filter(p => p.life > 0);
     if (state.integrity <= 0) endRun(false);
-    else if (state.elapsed >= RUN_LENGTH) { state.elapsed = RUN_LENGTH; endRun(true); }
+    else if (state.elapsed >= RUN_LENGTH - RUN_TIME_EPSILON) {
+      state.score += (RUN_LENGTH - state.elapsed) * 8;
+      state.elapsed = RUN_LENGTH;
+      endRun(true);
+    }
     updateHud();
   }
 
@@ -295,9 +320,9 @@
     ctx.restore();
   }
   function drawPlayer() {
-    const blink = state.invulnerable > 0 && Math.floor(state.ambient * 18) % 2 === 0;
+    const blink = !prefersReducedMotion && state.invulnerable > 0 && Math.floor(state.ambient * 18) % 2 === 0;
     if (blink) return;
-    const x = state.playerX, y = 501 + Math.sin(state.ambient * 8) * 2;
+    const x = state.playerX, y = 501 + (prefersReducedMotion ? 0 : Math.sin(state.ambient * 8) * 2);
     ctx.save(); ctx.translate(x, y);
     ctx.globalAlpha = .45; ctx.fillStyle = '#55f0e0'; ctx.beginPath(); ctx.ellipse(0, 22, 32, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
     ctx.shadowColor = '#55f0e0'; ctx.shadowBlur = 22;
@@ -308,6 +333,7 @@
     ctx.restore();
   }
   function drawParticles() {
+    if (prefersReducedMotion) return;
     for (const p of state.particles) {
       ctx.globalAlpha = Math.max(0, p.life / p.max);
       ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = 9;
@@ -318,7 +344,7 @@
   function render() {
     ctx.clearRect(0, 0, W, H);
     ctx.save();
-    if (state.shake > 0) ctx.translate((Math.random() - .5) * state.shake, (Math.random() - .5) * state.shake);
+    if (!prefersReducedMotion && state.shake > 0) ctx.translate((Math.random() - .5) * state.shake, (Math.random() - .5) * state.shake);
     drawBackground(); drawTrack();
     const sorted = [...state.objects].sort((a, b) => a.z - b.z);
     for (const item of sorted) {
@@ -338,8 +364,8 @@
   updateHud();
   setOverlay({
     kicker: 'A 60-SECOND RUN', title: 'Ready to<br><em>cross over?</em>',
-    copy: 'Dodge the rift shards, catch the energy, and stay in motion. Three impacts end your run.',
-    button: 'START RUN', hint: 'Use ← → or A / D to switch lanes'
+    copy: 'Survive all 60 seconds to cross the rift. Three shard hits end your run. Score +8 per second and +125 per energy orb/cache.',
+    button: 'START RUN', hint: '← → or A / D: switch lanes · Space: start, pause, resume · Esc: pause, resume'
   });
   requestAnimationFrame(frame);
 })();

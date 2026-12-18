@@ -1,0 +1,37 @@
+/* Shared return path from every game to the collection launcher. */
+.collection-return {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 0 12px;
+}
+
+.collection-return a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 0.4em;
+  padding: 8px 13px;
+  border: 1px solid rgba(142, 164, 175, 0.5);
+  border-radius: 999px;
+  background: #18232b;
+  color: #f4f7f8;
+  font: 600 13px/1.25 system-ui, sans-serif;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.collection-return a:hover {
+  background: #273742;
+  border-color: #9fb6c0;
+}
+
+.collection-return a:focus-visible {
+  outline: 3px solid #42b9ca;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-return a {
+    transition: none;
+  }
+}

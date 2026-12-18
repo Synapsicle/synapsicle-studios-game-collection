@@ -55,7 +55,26 @@ if (chromium) {
             if (!text || getComputedStyle(text).display !== 'none') throw new Error('sidebar text was not hidden at the narrow breakpoint');
             if (button.querySelector('.side-icon').getAttribute('aria-hidden') !== 'true') throw new Error('icon should remain decorative');
           });
-          document.getElementById('late-game-browser-result').textContent = 'PASS';
+
+          document.querySelector('[data-action="start-tutorial"]').click();
+          document.querySelector('[data-action="send-symbol"]').click();
+          var sentSymbol = document.querySelector('.message-slot .slot-symbol').textContent.trim();
+          if (!sentSymbol || sentSymbol === '·') throw new Error('test did not create active run progress');
+          document.querySelector('.side-link[data-action="show-studio"]').click();
+          document.querySelector('[data-action="select-badge"][data-fork="F1"][data-branch="upper"]').click();
+          document.querySelector('[data-action="select-badge"][data-fork="F1"][data-branch="middle"]').click();
+          var editNotice = document.getElementById('toast').textContent;
+          if (!/before the first message/i.test(editNotice)) {
+            throw new Error('Studio navigation discarded active run progress; badge edit result was: ' + editNotice);
+          }
+
+          document.querySelector('[data-action="start-tutorial"]').click();
+          var emptySlots = Array.from(document.querySelectorAll('.message-slot .slot-symbol'));
+          if (emptySlots.length !== 2 || emptySlots.some(function (slot) { return slot.textContent.trim() !== '·'; }) ||
+              !document.querySelector('.page-count').textContent.includes('1 OF 2 SIGNALS')) {
+            throw new Error('explicit tutorial start did not reset the previous run');
+          }
+          document.getElementById('late-game-browser-result').textContent = 'PASS: Studio navigation preserves active run progress; explicit tutorial start resets it';
         } catch (error) {
           document.getElementById('late-game-browser-result').textContent = 'FAIL: ' + error.message;
         }
@@ -70,8 +89,9 @@ if (chromium) {
     ], { encoding: 'utf8', timeout: 30000, maxBuffer: 4 * 1024 * 1024 });
     assert.equal(run.error, undefined, run.error && run.error.message);
     assert.equal(run.status, 0, `Chromium exited unsuccessfully: ${run.stderr}`);
-    assert.match(run.stdout, /<pre id="late-game-browser-result">PASS<\/pre>/, 'narrow viewport DOM/style regression');
+    assert.match(run.stdout, /<pre id="late-game-browser-result">PASS: Studio navigation preserves active run progress; explicit tutorial start resets it<\/pre>/, 'responsive DOM/style and run-state navigation regression');
     console.log(`PASS Chromium responsive DOM/style check at 800px (${browserPath})`);
+    console.log('PASS Studio navigation preserves active run progress; explicit tutorial start resets it');
   } finally {
     fs.rmSync(tempHtml, { force: true });
   }

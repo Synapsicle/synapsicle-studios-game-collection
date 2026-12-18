@@ -5,3 +5,19 @@
 @media(max-width:650px){.app-shell{padding:0 18px}.topbar{height:63px}.top-note{font-size:9px}.intro{margin:34px 0 28px}.intro h1{font-size:51px}.intro-copy{font-size:13px}.game-layout{grid-template-columns:1fr;gap:14px}.case-rail{padding:12px}.rail-heading{padding-bottom:10px}.case-list{grid-template-columns:repeat(3,1fr);gap:5px;padding-top:8px}.case-choice{grid-template-columns:22px 1fr;gap:4px;padding:8px 5px;min-height:55px}.case-choice-title{font-size:10px}.case-choice-state{font-size:8px}.case-choice-done{display:none}.rail-foot{display:none}.case-panel{padding:20px 16px}.case-panel h2{font-size:30px;margin-top:13px}.case-description{font-size:12px}.clue-list{grid-template-columns:1fr}.clue-card{min-height:45px}.evidence-block{margin-top:22px}.code-section{margin-top:23px}.guess-slots{gap:8px}.slot{width:min(16vw,58px);height:min(16vw,58px)}.symbol-palette{gap:6px}.symbol-button{min-height:54px}.action-row{gap:7px}.button{padding:10px 11px;font-size:10px}.reveal-button{margin-left:0}.feedback-box{margin-top:13px}.summary-panel{padding:26px 17px}.summary-results{grid-template-columns:1fr}.page-footer{margin-top:29px;font-size:9px;gap:10px;flex-wrap:wrap}.page-footer span:nth-child(2){margin-left:0}.page-footer button{margin-left:auto}}
 @media(max-width:370px){.intro h1{font-size:45px}.case-choice-title{font-size:9px}.case-choice{grid-template-columns:18px 1fr}.symbol-name{font-size:7px}.section-label{font-size:9px;gap:7px}.fragment-count,.section-hint{font-size:8px}.history-row{grid-template-columns:22px 1fr auto;gap:5px;padding:6px}.history-result{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Readability pass: keep compact UI text legible without changing the game’s visual language. */
+html body .top-note,html body .eyebrow,html body .rail-heading,html body .case-number,html body .case-status,html body .section-label,html body .palette-heading,html body .page-footer,html body .guess-counter,html body .rail-count,html body .section-hint,html body .fragment-count,html body .case-choice-state,html body .slot-number,html body .symbol-name,html body .history-result,html body .summary-card span,html body .summary-card em,html body .page-footer span:nth-child(2),html body .case-choice-title{font-size:clamp(11px,.78em,13px)}
+html body .rail-foot p,html body .clue-card p,html body .button,html body .feedback-box p,html body .history-turn,html body .history-empty{font-size:clamp(12px,.82em,14px)}@media(max-width:650px){
+  .game-layout,.case-rail,.case-content{min-width:0}
+  .case-choice-list{grid-template-columns:1fr}
+  .case-choice{width:100%;grid-template-columns:28px minmax(0,1fr);min-height:44px}
+  .case-choice-title,.case-choice-state{display:block;overflow-wrap:anywhere}
+}
+@media(max-width:650px){.game-layout{grid-template-columns:minmax(0,1fr)}.case-list{grid-template-columns:minmax(0,1fr)}.case-panel{min-width:0}}
+
+/* Touch target audit: preserve the existing visual treatment while meeting 44px targets. */
+.wordmark,.collection-return a{min-height:44px;display:inline-flex;align-items:center}
+.button{min-height:44px}
+.page-footer button{min-height:44px;padding:8px 4px;display:inline-flex;align-items:center}
+.app-shell .collection-return a{min-height:44px}

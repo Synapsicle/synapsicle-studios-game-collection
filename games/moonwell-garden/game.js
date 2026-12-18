@@ -71,6 +71,11 @@
     updateInstruction();
   }
 
+  function focusNewControl(container, selector) {
+    const control = container.querySelector(selector);
+    if (control) control.focus();
+  }
+
   function drawGrid() {
     els.grid.innerHTML = state.plots.map((plant, i) => {
       const selected = state.selectedPlot === i;
@@ -82,7 +87,7 @@
         const stage = plant.growth >= 3 ? 'Bloom' : `Stage ${plant.growth + 1} of 3`;
         const moisture = plant.moisture > 0 ? 'moist' : 'dry';
         label = `Plot ${i + 1}: ${flower.name}, ${stage}, ${moisture} soil, ${plant.health} of 3 vitality`;
-        contents = `<i class="plot-moisture ${plant.moisture ? '' : 'dry-dot'}" aria-hidden="true"></i><span class="plot-plant" aria-hidden="true">${flower.emoji}</span><span class="plot-name">${flower.name}</span><span class="plot-meta">${plant.growth >= 3 ? '✦ BLOOM' : `${stage} · ${plant.health}♥`}</span>`;
+        contents = `<i class="plot-moisture ${plant.moisture ? '' : 'dry-dot'}" aria-hidden="true"></i><span class="soil-status ${moisture}" aria-hidden="true">${moisture === 'moist' ? 'WET' : 'DRY'}</span><span class="plot-plant" aria-hidden="true">${flower.emoji}</span><span class="plot-name">${flower.name}</span><span class="plot-meta">${plant.growth >= 3 ? '✦ BLOOM' : `${stage} · ${plant.health}♥`}</span>`;
       } else {
         label = `Plot ${i + 1}: empty`;
         contents = `<span class="plot-plant" aria-hidden="true">·</span><span class="plot-name">Open soil</span><span class="plot-meta">EMPTY BED</span>`;
@@ -153,6 +158,7 @@
     state.ready = state.action === 'plant' ? state.seeds >= FLOWERS[state.flower].cost : true;
     say(state.action === 'plant' ? `A lovely spot. ${FLOWERS[state.flower].name} is ready to take root.` : `${FLOWERS[plant.type].name} is ready for a drink.`);
     render();
+    focusNewControl(els.grid, `[data-plot="${index}"]`);
   }
 
   function commitAction() {
@@ -286,11 +292,13 @@
       state.ready = false;
       say(`${FLOWERS[state.flower].name} selected. Find an open bed for it.`);
       render();
+      focusNewControl(els.actionContent, `[data-flower="${state.flower}"]`);
     } else if (gather && !gather.disabled && !state.finished) {
       state.gather = gather.dataset.gather;
       state.ready = true;
       say(state.gather === 'water' ? 'A small refill from the moonwell. Ready to gather.' : 'Two more seed packets for the garden. Ready to gather.');
       render();
+      focusNewControl(els.actionContent, `[data-gather="${state.gather}"]`);
     }
   });
   els.endDay.addEventListener('click', () => state.ready && !state.finished && resolveNight());
