@@ -8,7 +8,7 @@
 - **Kitekeeper** is the better first paper test if the team wants to find out whether a short turn-based puzzle offers meaningful planning without twitch timing.
 - **Afterimage Atelier** is the better first paper test if the team wants a tactile spatial puzzle with a strong visual reveal and very small content scope.
 
-The other complete proposals in the current slate are Open House, Counterweight, Repair Counter, The Quiet Signal, Borrowed Gravity, Beehive Echo, Word Bridge, The Last Ferry, Offbeat Orchestra, Museum After Hours, and Second Cup, Last Train. Keep design work and paper tests moving across the slate; a proposal still needs owner approval before implementation.
+The other complete proposals in the current slate are Open House, Counterweight, Repair Counter, The Quiet Signal, Borrowed Gravity, Beehive Echo, Word Bridge, The Last Ferry, Offbeat Orchestra, Museum After Hours, Second Cup, Last Train, and Signal Garden. Keep design work and paper tests moving across the slate; a proposal still needs owner approval before implementation.
 
 Both need paper-test evidence before a build decision. Accessibility details below are design requirements, not verified implementation.
 
@@ -284,8 +284,6 @@ This paper test checks rule clarity and planning only; it does not validate the 
 These are one-line seeds for a future preproduction pass, not build-ready concepts:
 
 - **Lantern Courier:** Connect glowing lanterns to route parcels through a night market before dawn. Pair color with distinct shapes or patterns; sound should stay optional.
-- **Signal Garden — mirror-beam variant:** Rotate mirror tiles to guide a beam through a greenhouse, waking plants in the right order. A move preview and undo would keep it fair.
-- **Signal Garden — water-routing variant (Des):** Rotate or swap a few pipe tiles to water plants with different needs across a compact authored plot. Test whether route planning feels satisfying; keep it untimed, undoable, and playable by keyboard or touch, with labeled patterns and text status rather than color alone.
 - **Pocket Courier (Des):** Plan a route across one small neighborhood map to deliver three parcels around a marked road closure. Test whether planning feels clever rather than fiddly; keep it untimed, editable by keyboard and touch, with route preview, undo, large targets, high contrast, and text/icon road rules.
 
 The remaining seeds are team proposals, not approved builds. Any accessibility hooks are design targets to test, not verified implementation.
@@ -441,6 +439,8 @@ The player knows exactly one fault is present. The reference table shows the fin
 
 Use the printed reference table, three inspection cards, two tokens, and three part cards. A facilitator privately selects one fault card and returns the matching result for each inspection. Let each player inspect once or twice, choose a repair, and explain the evidence; reset the case between players.
 
+For a comparable five-person test, choose the hidden fault once and use that same fault for all five participants; write it on the facilitator sheet. Jammed gear train remains the open recommendation because “Rough” fits the stopping symptom; it is not a locked choice.
+
 Record test order, whether players stop early, repair choice, use of the second credit, rule questions, and whether a wrong repair feels understandable. Ask: “What did that inspection tell you?” and “What made you ready to choose a part?” For an initial five-person test, keep the rules if at least four identify the fault in no more than two inspections without hints, and at least three can explain why one result ruled out a candidate. If nearly everyone runs every check without considering the evidence, revise the inspection choices before adding more cases.
 
 This paper test checks deduction and rule clarity only; it does not validate the eventual interface, focus behavior, screen-reader output, or physical-device access.
@@ -570,13 +570,13 @@ Board coordinates use columns A–E left to right and rows 1–5 top to bottom. 
 
 ### Paper playtest
 
-**Question under test:** Can players predict the marble’s stopping point, choose a route using the fixed obstacles, and understand the move preview?
+**Question under test:** When every move gets the same accessible direction preview before it is made, does seeing it before versus after stating an initial intent affect play behavior, confidence, perceived agency, whether it feels helpful or like an answer reveal, or recall of the slide rule?
 
-Draw the 5×5 grid, mark B1, B3, C5, D4 as walls, and place the marble at A5 with the goal at E1. One player chooses directions; a facilitator moves the token exactly by the slide rule. Before each move, ask the player to predict the stopping cell. Give them the four text previews as printed cards for a second run; do not coach either run.
+Draw the 5×5 grid, mark B1, B3, C5, D4 as walls, and place the marble at A5 with the goal at E1. Randomly assign each first-time participant to one primary run. In condition A, show the complete four-direction preview before the player chooses a move; do not ask for a stop prediction after revealing it. In condition B, record the player’s initial intended direction and predicted stop before showing the same preview, then let them revise or confirm their choice. Both conditions receive the same information before moving, so this tests order only. Keep the complete text preview available on request in both conditions, and provide it immediately whenever needed for access; never withhold an accessibility support. If a participant in B requests the preview before stating an intent, provide it, log the request, and mark that primary run as non-comparable for preview-order analysis while retaining its usability observations. After the primary run, reset and let the player explore the other mode; record that second run separately and do not compare its solve rate as a preview effect. Do not coach either run.
 
-Record predicted versus actual stops, no-op attempts, chosen route, time, rule questions, preview use, and whether the player says the route felt like planning or guessing. Debrief: “Which blocker changed your route?” “Did the preview help you plan or give too much away?” “Was any stop surprising?” For an initial five-person test, keep the rule if at least four reach E1 within ten directional choices without extra rule explanations and at least four correctly predict most stops. If they reach the goal but cannot explain the slide rule, clarify it; if previews make choices feel automatic, reduce their detail while preserving a full nonvisual description.
+For both conditions, record first-attempt completion, direction choices to completion, no-op attempts, Undo/Restart use, and whether the player can explain the slide rule; these shared post-preview outcomes are the primary comparison. Record time, confidence after the preview, perceived agency, whether it feels helpful or like an answer reveal, chosen route, rule questions, preview access/use, and any early-preview requests as secondary observations. In B, record the initial intended direction and predicted stop, plus any change after seeing the preview, as within-condition diagnostics only; do not compare stop predictions or plan changes between conditions. Debrief: “Did the preview help you choose, or did it feel like it gave away the answer?” “Did the timing make you feel more or less in control?” “Can you explain why a direction stops where it does?” Treat the five-person results as directional; compare the shared outcomes and secondary reactions qualitatively by assigned condition, exclude early-preview requests in B from the clean preview-order comparison, and do not use second-run results to claim a preview effect. If players cannot explain the slide rule, clarify it; if previews make choices feel automatic, test less revealing wording while preserving complete, accessible state information.
 
-This paper test checks rule clarity and route planning only. It does not validate the browser’s visual map, keyboard/touch targets, focus recovery, screen-reader behavior, contrast, or motion preferences.
+This paper test checks preview-order effects, rule clarity, and route planning only. It does not validate the browser’s visual map, keyboard/touch targets, focus recovery, screen-reader behavior, contrast, or motion preferences.
 
 ### Build-readiness
 
@@ -588,12 +588,12 @@ This paper test checks rule clarity and route planning only. It does not validat
 | Feedback, recovery, and ending | Ready as a proposal | Position and stop reason preview; unlimited Undo/Restart; no fail state |
 | Minimum content and exclusions | Ready as a proposal | One fixed board; no timer, move limit, score, generated levels, or hazards |
 | Platform/data assumptions | Ready as a proposal | Self-contained browser game; no external data or physics simulation required |
-| Paper-test evidence | Needs evidence | Run five players and compare predicted versus actual stopping cells |
+| Paper-test evidence | Needs evidence | Run five players; compare shared post-preview behavior and rule understanding, with preview-order reactions as secondary and no cross-condition stop-prediction claim |
 | Accessibility design | Needs review and later testing | Large controls, text previews, keyboard, screen-reader, contrast, reduced-motion, and narrow-layout requirements are not verified |
-| Challenge and preview balance | Needs evidence | A route is specified; alternate solutions and preview usefulness are untested |
+| Challenge and preview balance | Needs evidence | A route is specified; alternate solutions and whether preview timing feels helpful or like an answer reveal are untested |
 
 **Build blockers:** Owner approval, paper-test evidence, and review of the text preview’s usefulness for both sighted and nonvisual play.  
-**Next preproduction step:** Run the paper test twice per player—first without previews, then with the direction summaries—and compare prediction errors and perceived challenge.
+**Next preproduction step:** Randomize the five players between the two preview-order conditions, provide the same information before every move, and compare only eligible primary runs; use second runs for exploration, not as evidence of a preview effect.
 
 ---
 
@@ -636,9 +636,9 @@ Use a fixed orientation and labels: Center (C), then the ring clockwise from the
 - **Question:** Can players predict how overlapping pulses change the lights and solve the target with deliberate reasoning?
 - **Materials:** A large paper seven-cell hex board, separate target card, seven labeled pulse cards, two pulse tokens, and pencils for marking lit cells and predictions.
 - **Roles:** One player solves; a facilitator applies the stated toggles without coaching; an observer records predictions and revisions.
-- **Run:** Give the player the rules and board with no answer key. Before each pulse, ask which cells they expect to change and what the board will look like afterward. Permit up to two distinct pulses, then allow Undo or Reset for another attempt. The facilitator may show the affected-cell preview card only if the player requests the rules reminder; do not reveal the solution.
-- **Observe:** Record first pulse, predicted versus actual changed cells, time to solve, rule questions, Undo/Reset use, and whether choices are reasoned or random. Ask: “Which overlap mattered most?” and “Was it clear which cells a pulse would change?”
-- **Decision rule:** In an initial five-person test, keep the rules if at least four solve within four minutes without hints and at least three correctly explain why a cell affected by both pulses ends unchanged. If players understand each pulse but still guess, improve the target/pulse comparison or add a more legible preview before adding content.
+- **Run:** Give the player the rules and board with no answer key. Before each pulse, record the cells they predict will change and what they expect the board to look like. Then show the selected cell’s complete affected-cell list before confirming every pulse, as the design requires; this is core information, not a hint. Permit up to two distinct pulses, then allow Undo or Reset for another attempt. Do not reveal the solution.
+- **Observe:** Record first pulse, predictions before and after the preview, actual changed cells, whether the preview changes the plan or confidence, time to solve, rule questions, Undo/Reset use, and whether choices are reasoned or random. Ask: “Which overlap mattered most?” and “Was it clear which cells a pulse would change?”
+- **Decision rule:** Treat the initial five-person results as directional. Keep the rules for further testing if at least four solve within four minutes without coaching or answer-key exposure and at least three correctly explain why a cell affected by both pulses ends unchanged. If players understand each pulse but still guess, improve the target/pulse comparison or the preview’s legibility before adding content.
 - **Limits:** This checks pattern logic and rule clarity only; it does not verify visual accessibility, digital keyboard or touch behavior, screen-reader feedback, or production difficulty.
 
 ### Build-readiness
@@ -657,7 +657,7 @@ Use a fixed orientation and labels: Center (C), then the ring clockwise from the
 
 **Build blockers:** Owner approval, paper-test evidence, and focused accessibility review.
 
-**Next preproduction step:** Run the five-person paper test without revealing the answer; adjust the affected-cell preview if players cannot predict the overlaps.
+**Next preproduction step:** Run the five-person paper test without revealing the answer; improve the affected-cell preview’s presentation if players cannot interpret the overlaps.
 
 ---
 
@@ -813,6 +813,8 @@ One four-slot phrase builder with three labeled note cards: Low, Mid, and High. 
 5. Undo reverses the last card placement or swap. Reset clears all four slots. Neither action has a cost. There is no wrong-answer penalty.
 6. Optional playback may be offered only after the player explicitly activates it. Playback is off by default and never communicates a clue, validity, or result that is unavailable in text.
 
+**Facilitator-only simulated phrase check — keep hidden during the initial attempt:** The fixed prompt has exactly three passing phrases: Low–Mid–Mid–Low, Low–High–High–Low, and Low–High–High–Mid. This is a rules enumeration, not evidence that players will find the choices meaningfully different. After the player’s first attempt, show the three phrases as text and ask whether they feel like distinct creative choices or an overly narrow set.
+
 ### Accessibility requirements
 
 - Make the puzzle fully playable through a labeled text-list view; a musical staff is optional and never the only way to understand or use the game.
@@ -827,9 +829,9 @@ One four-slot phrase builder with three labeled note cards: Low, Mid, and High. 
 
 - **Question:** Can people with and without music experience make a passing phrase, explain “rise/hold/fall” in their own words, and understand why an attempt passes or fails without hearing it?
 - **Materials:** Four blank slot cards, reusable Low/Mid/High note labels or enough duplicate note cards to fill all four slots, the printed contour prompt, and an observer’s recording sheet. Keep all instructions available as text.
-- **Run:** Give the player the cards and prompt, read the rules once, and do not coach. Let them build a phrase, check it, and revise as often as they like. Keep the test text-only; do not use sound to explain a rule.
-- **Observe:** Record whether the first phrase passes, revisions, rule questions, time, and whether the player can explain the direction or equality rule for each slot. Ask: “What does ‘hold’ mean here?” “How did you know the phrase matched?” “Did any part depend on music knowledge?”
-- **Decision rule:** In an initial five-person test, keep the labels and rules if at least four build a passing phrase within two minutes without coaching and can explain the contour. If anyone needs sound or music theory to understand the prompt, revise the wording and symbols before adding content.
+- **Run:** Give the player the cards and prompt, read the rules once, and do not coach. Let them build a phrase, check it, and revise as often as they like. After their first passing phrase (or when they stop), show the three facilitator-validated phrases and invite a brief comparison. Keep the test text-only; do not use sound to explain a rule.
+- **Observe:** Record whether the first phrase passes, revisions, rule questions, time, and whether the player can explain the direction or equality rule for each slot. After showing the three phrases, ask whether they feel meaningfully different or overly constrained, and which one they would choose. Also ask: “What does ‘hold’ mean here?” “How did you know the phrase matched?” “Did any part depend on music knowledge?”
+- **Decision rule:** In an initial five-person test, keep the labels and rules if at least four build a passing phrase within two minutes without coaching and can explain the contour, and at least three describe two or more valid phrases as meaningfully different. If anyone needs sound or music theory to understand the prompt, revise the wording and symbols; if players find the valid phrases too similar or overly constrained, broaden the prompt before adding content.
 - **Limit:** Paper play checks rule comprehension and creative choice only; it does not test actual keyboard, touch, screen-reader, contrast, or optional-playback behavior.
 
 ### Build-readiness
@@ -842,10 +844,10 @@ One four-slot phrase builder with three labeled note cards: Low, Mid, and High. 
 | Feedback, recovery, and ending | Ready as a proposal | Plain-text condition feedback; editable pass state; no penalty |
 | Minimum content and exclusions | Ready as a proposal | One prompt; no timer, score, required audio, or campaign |
 | Accessibility design | Needs review and later testing | Text-first, keyboard/touch, focus, screen-reader, contrast, zoom/reflow, and reduced-motion targets are listed but untested |
-| Paper-test evidence | Needs evidence | Test whether non-musicians understand the contour and solve without sound |
+| Paper-test evidence | Needs evidence | Test non-musician rule understanding and whether valid phrases feel distinct or overly constrained |
 
 **Build blockers:** Owner approval, paper-test evidence, and focused accessibility review.\
-**Next preproduction step:** Run the note-card test with playback unavailable and revise any prompt or symbol that depends on music knowledge.
+**Next preproduction step:** Run the text-only note-card test, then compare the three valid phrases; revise any prompt or symbol that depends on music knowledge or leaves too little creative range.
 
 ---
 
@@ -999,6 +1001,80 @@ Use a close friend who is moving away, with singular “they” in the base text
 
 ---
 
+## 14. Signal Garden — a one-row water-routing puzzle
+
+**Concept by:** Des\
+**Status:** Design-only proposal; not approved for implementation. This develops the existing water-routing seed; mirror-beam play remains a possible later ruleset, not a separate first-slice proposal.
+**Player fantasy:** Route a small supply of water through garden pipes to meet three plants’ different needs.\
+**Intended player:** People who enjoy calm, visual-but-readable connection puzzles and small-scale experimentation.\
+**Question to test:** Does the dry-route preview make pipe orientation and the 1/2/1 allocation feel like purposeful, low-pressure planning, or does the tiny choice space feel like rote trial-and-error?
+
+### First slice
+
+One fixed horizontal row: source, three tees, two straight pipes, and drain. The source holds four units. Fern A needs one unit and sits north of Tee A; Lily needs two and sits south of Tee B; Fern B needs one and sits north of Tee C. The player rotates any pipe 90° clockwise or counterclockwise, with unlimited Undo and Reset, then may test-pour. There is no timer, score, resource penalty, generated layout, or campaign.
+
+With the mainline kept connected, each of the three tees can point its branch toward its adjacent plant or toward sealed empty soil, creating eight branch-orientation combinations. This first slice intentionally permits low-pressure exploration; it is a teaching-sized route puzzle, not a claim of deep deduction. Test whether the small search still feels purposeful. If it feels rote, revise the authored layout or the tested design question before adding breadth; do not make previews or retries inaccessible or punitive.
+
+### Board and starting connectors
+
+The row runs west to east as **Source → Tee A → Straight A → Tee B → Straight B → Tee C → Drain**. The source outlet faces east and the drain inlet faces west. Each pipe side is labeled N/E/S/W.
+
+| Tile | Plant position | Starting open connectors |
+|---|---|---|
+| Tee A | Fern A (need 1) to the north | W, E, S |
+| Straight A | — | N, S |
+| Tee B | Lily (need 2) to the south | W, E, N |
+| Straight B | — | W, E |
+| Tee C | Fern B (need 1) to the north | N, S, W |
+
+### Core rules
+
+1. Start with all three plants empty and four water units in the source. Only adjacent matching open pipe sides connect. Source and drain connect only at the row’s two ends; plants connect only to the side of their neighboring tee they face.
+2. Select one pipe and rotate it exactly 90° clockwise or counterclockwise. No tile swapping is allowed. Undo reverses the most recent successful rotation; Reset restores all starting connectors. Both are unlimited.
+3. After every rotation, provide a dry-route preview: list the connected mainline from source toward drain, show whether each tee’s branch connects to its adjacent plant or is sealed toward empty soil, and name any break where water would leak. Any pipe port without a matching adjacent pipe, plant, source, or drain—including tee branches and straight-pipe ends facing empty soil—is capped/sealed and does not leak. Only a broken east-west mainline leaks remaining water. The preview does not simulate or reveal the water allocation.
+4. The player may choose Test Pour at any time. Each pour is a fresh, non-consuming simulation of the same four-unit supply; plants and supply reset to their starting state for the next pour, and the pipe layout is unchanged.
+5. Water travels along the connected mainline from west to east. At each tee whose branch connects to its adjacent plant, deliver units to that plant one at a time up to its stated need, then continue any remaining units east along the mainline. A full plant takes no more; its branch does not consume water beyond its need. Sealed ports do not leak or consume water. If the mainline breaks, all remaining units leak at that break. If the connected mainline reaches the drain, any remaining units drain.
+6. After each pour, state the amount delivered to each plant, any leak, and any drained units. A pour wins only if the plants receive exactly 1/2/1, with no leak and nothing reaching the drain. Any other pour is a non-punitive test result: keep the layout and allow more rotations, Undo, Reset, or another fresh pour.
+7. On a winning pour, show a completion message and offer Restart. There is no losing state.
+
+**Facilitator-only simulated route — keep hidden from players:** Tee A W/E/N; Straight A W/E; Tee B W/E/S; Straight B W/E; Tee C W/E/N. From the starting connectors, rotate Tee A clockwise twice, Straight A clockwise once, Tee B clockwise twice, and Tee C clockwise once; leave Straight B unchanged. The route supplies 1 to Fern A, 2 to Lily, and 1 to Fern B, with nothing left for the drain. Independent enumeration of all 4⁵ final pipe orientations finds one unique winning connector configuration; this is rules simulation, not human evidence.
+
+### Accessibility requirements
+
+- Provide separate labeled pipe selectors and Rotate clockwise / Rotate counterclockwise, Undo, Test Pour, and Reset controls; support keyboard and touch, visible focus, predictable focus retention, and targets at least 44×44 CSS px with spacing. Do not require drag-and-drop or precise rotation gestures.
+- Show every pipe’s open connector directions and every plant’s location and need as text; pair any color with labels or patterns. The dry-route preview must be available visually and as a linear text summary, including connected route, tee-to-plant connections or sealed branches, and leak points.
+- After a pour, announce each plant’s delivered/needed amount, remaining or drained water, any leak, and win state concisely to screen readers. Keep focus stable and offer an on-demand full board summary without repeating the entire layout after each action.
+- Reflow on narrow screens without page-wide horizontal scrolling; support text zoom and readable contrast. Reduced motion uses static state changes. No sound or animation is needed.
+- These are design requirements only; keyboard, touch, focus, screen-reader, contrast, zoom/reflow, and reduced-motion behavior remain untested until implementation.
+
+### Paper playtest
+
+- **Question:** Does the route preview support deliberate pipe planning and make the small orientation search feel like purposeful experimentation rather than mindless guessing?
+- **Materials:** A printed row, movable labeled pipe cards with marked connectors, fixed source and drain cards, three plant cards labeled 1/2/1, four water tokens, pencil, and observer sheet. Keep the simulated route hidden.
+- **Roles:** One player, one facilitator who resolves each dry preview and pour from the rules without coaching, and an optional observer. The facilitator applies the same connector rule throughout: empty-soil ports are sealed; only a broken east-west mainline leaks.
+- **Run:** Test five first-time players individually. Read the rules once. Let each rotate pipes, inspect the full dry-route preview after every rotation, use Undo/Reset, and make fresh test pours until solved or they stop. Before each pour, ask the player to trace the route and predict the amount each plant will receive. Do not restrict retries or withhold preview information.
+- **Observe:** Record rotations, reversals, pours, stalls, rule questions, predicted and actual allocations, route-preview use, the number of distinct branch patterns tried while the west-east mainline remains connected, and broken-mainline attempts separately. Note whether the player solves by deduction, systematic exploration, or random trial-and-error, and whether that approach feels satisfying or rote. Ask: “What told you where the water would go?” “How did plant needs shape your plan?” “Did any result surprise you?” “Did it feel like planning or trial and error?”
+- **Decision rule:** Treat five players as directional. Keep this tiny exploratory slice for further testing if at least four solve without coaching and at least three can explain, before pouring, how their selected branch directions deliver 1/2/1; also check whether at least three describe the rotation/pour loop as purposeful rather than rote. If players mostly exhaust the eight connected-branch patterns without using the preview to reason about the allocation, revise the authored challenge or keep Signal Garden as a short teaching exercise instead of claiming deeper deduction.
+- **Limit:** This checks written rules and paper route planning only, not digital feel, animation, keyboard/touch interaction, assistive technology, or implemented accessibility.
+
+### Build-readiness
+
+| Criterion | Status | Evidence or remaining decision |
+|---|---|---|
+| First scene and starting state | Ready as a proposal | One fixed row, five pipes, four water units, plant needs 1/2/1 |
+| Main loop and player inputs | Ready as a proposal | Rotate, inspect dry preview, Test Pour, Undo, Reset |
+| Outcomes and state changes | Ready as a proposal | Matching connectors, sealed soil-facing branches, tee flow, leaks, drain, exact allocation, and recovery are defined |
+| Feedback, recovery, and ending | Ready as a proposal | Preview after each rotation; fresh non-consuming pours; clear positive completion |
+| Minimum content and exclusions | Ready as a proposal | One authored row; no swaps, timer, score, penalties, generated levels, or campaign |
+| Accessibility design | Needs review and later testing | Labeled controls, text route/state, keyboard/touch, screen-reader, focus, contrast, zoom/reflow, and reduced-motion requirements are untested |
+| Paper-test evidence | Needs evidence | Test whether the tiny orientation search feels purposeful and whether players can explain the allocation |
+| Challenge framing | Needs evidence | Eight branch-orientation combinations make this intentionally low-pressure; players may experience it as rote search |
+
+**Build blockers:** Owner approval, human paper-test evidence, and focused accessibility review.\
+**Next preproduction step:** Run the uncoached paper test with the route preview always available; decide whether to keep this as a tiny teaching puzzle or revise its authored challenge based on player experience.
+
+---
+
 ## Design review notes — 2026-12-18
 
 These are preproduction findings only. They do not approve implementation; the collection remains WIP and paper tests are still outstanding.
@@ -1007,9 +1083,10 @@ These are preproduction findings only. They do not approve implementation; the c
 2. **Afterimage Atelier — coordinate check complete; player test still open:** The current start pivots are non-overlapping, and the six-move walkthrough reaches the fixed-orientation exact cover at Mast (2,0), Left Sail (0,2), and Right Sail (3,1), with every move in bounds and no overlap. This is a designer rules check only, not human-playtest or implementation evidence. Under the current no-rotation slice, this is the single exact-cover arrangement; the three geometric partitions (six labeled arrangements) apply only if rotation is restored later. Keep that future-variant count separate from current-slice claims. Paper-test evidence is still needed.
 3. **Open House — hidden-perfect-plan risk:** A complete enumeration of the stated constraints finds 15 valid plans, but exactly one meets all four optional preferences; the other 14 leave at least one preference unmet. That undercuts the “not one hidden perfect answer” goal even though preferences are described as non-punitive. Either make multiple all-preference plans possible or ensure the review never ranks a complete must-have plan below a unique “perfect” arrangement.
 4. **Counterweight — forced opening and planning feedback:** The +12 starting torque is already at the upper safe limit, so every safe first placement must be on the left. Under the written free-choice token order with stackable positions, enumeration finds 28 exact-balance placement layouts and 438 safe ordered wins for +12; the +8 anchor variant has 35 layouts and 704 safe ordered wins. The 26 / 33 counts apply only with a fixed descending token order. Surface the forced opening clearly or compare the +8 start in the paper test; show the projected signed total and safe-range result when a player chooses a cargo/slot, then test whether the remaining choices feel like planning rather than arithmetic trial-and-error.
-5. **Repair Counter — inspection choice is mostly cosmetic:** Each first test has the same information pattern: one result identifies one fault and the other leaves two candidates; a second distinct test always resolves the pair. Since using the second credit has no downside, the first test choice does not create a real resource trade-off. Reframe this as a short deduction exercise or vary test coverage/costs so inspection choice matters. Also name the fixed fault for the digital case; the paper-test facilitator’s secret fault card does not specify which answer the shipped case uses.
-6. **Borrowed Gravity — very small effective puzzle:** With the specified walls and slide rule, only 10 of the 21 open cells are reachable from A5, and there are only two simple routes to E1: one five-move route and one six-move route. Because there is no move limit or failure state and each direction preview reveals its stopping point, the current board may collapse into a short exploration exercise. Test the preview-free version first; if it feels trivial, revise the wall layout to create more meaningful route choices, or reduce the board to match its true scope.
+5. **Repair Counter — inspection choice is mostly cosmetic:** Each first test has the same information pattern: one result identifies one fault and the other leaves two candidates; a second distinct test always resolves the pair. Since using the second credit has no downside, the first test choice does not create a real resource trade-off. Reframe this as a short deduction exercise or vary test coverage/costs so inspection choice matters. Keep one facilitator-selected hidden fault constant across all five paper-test participants. Before any implementation, choose and state the digital case’s fixed fault; Jammed gear train remains an open recommendation, not a locked choice.
+6. **Borrowed Gravity — very small effective puzzle:** With the specified walls and slide rule, only 10 of the 21 open cells are reachable from A5, and there are only two simple routes to E1: one five-move route and one six-move route. Because there is no move limit or failure state and each direction preview reveals its stopping point, the current board may collapse into a short exploration exercise. Keep the full accessible preview available in both conditions and compare only order effects. Compare shared post-preview outcomes—completion, route/move choices, no-op attempts, Undo/Restart behavior, and rule understanding; keep time, confidence, and plan-change notes secondary. Record pre-preview prediction only within the predict-first condition, never as a cross-condition outcome. If a player requests the preview early in that condition, provide it, log it, preserve the access observation, and exclude that run from the clean order comparison. Five readers are directional; second runs are exploratory. If route planning feels trivial, revise the wall layout or scope without withholding preview support.
 7. **The Quiet Signal — paper-test gate:** No rule contradiction surfaced in the current six-card example. Its main remaining risk is clue ambiguity or an overly easy solve; run the stated shuffled-card test and preserve evidence that players can justify the grouping and order from the message text.
+8. **Signal Garden — intentionally small search space:** With the west-east mainline connected, the three binary tee-branch choices create eight connected-branch patterns; other rotations that break the mainline are separate safe-to-test leak states. Keep that low-pressure experimentation explicit rather than describing the first slice as deep deduction. The dry preview must show plant connections, sealed empty-soil ports, and mainline breaks; the paper log should count connected patterns separately from leak states. A wrong test pour is non-consuming and repeatable. The water-routing first slice consolidates the two variants, with mirror-beam play noted as a later ruleset; it remains design-only and is not an owner-approved build.
 
 ## Shared accessibility baseline
 
