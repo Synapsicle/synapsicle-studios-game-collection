@@ -14,12 +14,23 @@ Tend your garden for eight days. Each day, choose exactly one action:
 - **Water:** choose a planted plot and spend 1 water to add two moisture and restore a little vitality.
 - **Gather:** collect 3 water from the moonwell or 2 seed packets from the old tin.
 
-Choose a plot with a mouse, touch, or keyboard. The plot grid and all actions are real buttons; use **Tab** to move between controls and **Enter** or **Space** to activate one. After your action is ready, select **Settle in for the night**. Rain and mist moisten the beds, dry wind takes moisture away, and clear nights give the stillwell an extra refill. Overnight, flowers with moist soil grow; flowers left dry lose vitality. Mature flowers and a mix of flower kinds contribute to your garden's final results.
+Choose a plot with a mouse, touch, or keyboard. The plot grid and all actions are real buttons; use **Tab** to move between controls and **Enter** or **Space** to activate one. After your action is ready, select **Settle in for the night**. That button commits the selected action first—planting spends seeds and adds a flower, watering spends water, and gathering adds the chosen resource—then resolves weather and overnight growth. Rain and mist moisten the beds, dry wind takes moisture away, and clear nights give the stillwell an extra refill. Overnight, flowers with moist soil grow; flowers left dry lose vitality. Mature flowers and a mix of flower kinds contribute to your garden's final results.
 
 Your resource meters show water, seed packets, and planted blooms. The journal shares a short note after each choice and night. Use **Restart** at any time to begin a fresh garden; the results panel also offers another play-through.
+
+## Play-through test
+
+With Node.js installed, run:
+
+```sh
+node test-game.js
+```
+
+The test drives the actual click-handler flow through all eight days and verifies planting/seed deductions, watering/water spend, seed gathering, plot counts, day progression, and the final score/results panel.
 
 ## Files
 
 - `index.html` — accessible game structure and local asset references
 - `styles.css` — responsive visual design and garden states
-- `game.js` — game state, turn logic, weather, growth, and results
+- `game.js` — game state, daily action transactions, weather, growth, and results
+- `test-game.js` — repeatable eight-day play-through smoke test

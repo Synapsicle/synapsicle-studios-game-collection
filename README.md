@@ -1,5 +1,7 @@
 # Indie Game Collection
 
+> **QA COMPLETE — ready to play locally.** All 11 games passed simulated full-loop checks, and Moonwell Garden's repaired end-of-night flow passed an eight-day play-through. See [STATUS.md](STATUS.md) for the QA summary.
+
 A private collection of 11 independent browser games: the existing **Tideglass Studio** prototype plus ten new, self-contained games.
 
 ## Play locally
@@ -25,6 +27,7 @@ Open `index.html` in a modern browser and choose a game. Each game also runs dir
 ## Project layout
 
 - `index.html` and `collection.css` — collection launcher
+- `STATUS.md` — current release/QA status
 - `games/` — one standalone folder per game
 - `games/tideglass-studio/` — copied from the existing Tideglass Studio project, including its engine smoke test
 

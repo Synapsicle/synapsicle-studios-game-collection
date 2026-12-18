@@ -156,16 +156,16 @@
   }
 
   function commitAction() {
-    if (!state.ready || state.finished) return;
+    if (!state.ready || state.finished) return false;
     if (state.action === 'plant') {
       const flower = FLOWERS[state.flower];
-      if (state.plots[state.selectedPlot] || state.seeds < flower.cost) return;
+      if (state.plots[state.selectedPlot] || state.seeds < flower.cost) return false;
       state.seeds -= flower.cost;
       state.plots[state.selectedPlot] = { type: state.flower, growth: 0, moisture: state.flower === 'nightfern' ? 3 : 2, health: 3 };
       say(`${flower.name} settles into the soil. May the moon be kind tonight.`);
     } else if (state.action === 'water') {
       const plant = state.plots[state.selectedPlot];
-      if (!plant || state.water < 1) return;
+      if (!plant || state.water < 1) return false;
       state.water -= 1;
       plant.moisture = Math.min(3, plant.moisture + 2);
       plant.health = Math.min(3, plant.health + 1);
@@ -180,9 +180,11 @@
     }
     state.ready = false;
     render();
+    return true;
   }
 
   function resolveNight() {
+    if (!commitAction()) return;
     const today = DAYS[state.day - 1];
     const newlyPlanted = state.journal.includes('settles into the soil');
     if (today.weather === 'rain' || today.weather === 'mist') {

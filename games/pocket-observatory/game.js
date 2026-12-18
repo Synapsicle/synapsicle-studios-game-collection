@@ -177,6 +177,7 @@
     if (path.length === map.order.length) {
       finished = true;
       completed.add(mapIndex);
+      dom.tabs[mapIndex].classList.add('is-complete');
       dom.feedback.classList.add('is-success');
       if (mapIndex === maps.length - 1 && completed.size === maps.length) {
         dom.feedback.textContent = 'All three charts are yours. The quiet sky looks different now.';

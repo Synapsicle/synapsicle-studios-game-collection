@@ -75,7 +75,7 @@
     hintButton.disabled = !canInput || hintUsed;
     startButton.hidden = state === 'input' || state === 'playing' || state === 'transition' || state === 'complete';
     startButton.disabled = state === 'playing' || state === 'transition';
-    startButton.querySelector('span:first-child').textContent = state === 'ready' ? 'Begin dive' : 'Enter next depth';
+    startButton.querySelector('span:first-child').textContent = stageIndex === 0 ? 'Begin dive' : 'Enter next depth';
   }
 
   function setState(nextState) {
