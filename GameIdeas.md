@@ -8,9 +8,11 @@
 - **Kitekeeper** is the better first paper test if the team wants to find out whether a short turn-based puzzle offers meaningful planning without twitch timing.
 - **Afterimage Atelier** is the better first paper test if the team wants a tactile spatial puzzle with a strong visual reveal and very small content scope.
 
-The other complete proposals in the current slate are Open House, Counterweight, Repair Counter, The Quiet Signal, and Borrowed Gravity. Hold off on adding more concepts until the team has paper-test evidence from this slate.
+The other complete proposals in the current slate are Open House, Counterweight, Repair Counter, The Quiet Signal, Borrowed Gravity, Beehive Echo, Word Bridge, The Last Ferry, Offbeat Orchestra, Museum After Hours, and Second Cup, Last Train. Keep design work and paper tests moving across the slate; a proposal still needs owner approval before implementation.
 
 Both need paper-test evidence before a build decision. Accessibility details below are design requirements, not verified implementation.
+
+---
 
 ---
 
@@ -90,8 +92,8 @@ This route is a rule walkthrough, not a report of a person solving the puzzle. I
 - **Materials:** 8-column by 5-level paper grid, kite token, three ribbon tokens, two hazard marks, a 0–4 tension track, and seven wind cards.
 - **Roles:** One player; one facilitator reveals the weather and records choices without coaching. A second observer is useful but optional.
 - **Run:** Read the rules once and keep the simulated walkthrough out of view. Before each move, ask the player to predict height/tension and say what visible clue informed the choice; do not prompt with a suggested action. Let them play to an ending, then reset for one uncoached second attempt.
-- **Debrief:** “Which wind changed your plan most?” “When did the line feel at risk?” “Was any outcome surprising?”
-- **Observe:** Record predicted versus actual state, rule questions, pauses, failures, action changes on replay, and whether reasons cite visible wind, ribbon, dock, or hazard constraints. Count a choice as reasoned only when the player names a relevant visible clue before the action resolves.
+- **Debrief:** “Which wind changed your plan most?” “When did the line feel at risk?” “Was any outcome surprising?” “What did you think you needed to do to win?” “Did you think collecting all three ribbons was required?”
+- **Observe:** Record predicted versus actual state, rule questions, pauses, failures, action changes on replay, and whether reasons cite visible wind, ribbon, dock, or hazard constraints. Note whether players mistake the third ribbon for a win requirement; the written goal needs two. Count a choice as reasoned only when the player names a relevant visible clue before the action resolves.
 - **Decision rule:** In a future five-person human test, keep the rules if at least 4 finish without extra explanation and at least 3 independently explain two correct constraints before acting. If players finish mostly by trial-and-error or cannot predict the state, revise the rule sequence or feedback before adding content.
 - **Limit:** This tests rule clarity and planning, not software feel, visual layout, screen-reader support, or production balance.
 
@@ -118,13 +120,13 @@ This route is a rule walkthrough, not a report of a person solving the puzzle. I
 **Concept by:** Jimmy  
 **Player fantasy:** Arrange cut-paper shapes so their combined shadow becomes a tiny scene.  
 **Intended player:** People who enjoy calm spatial puzzles and visual composition.  
-**Question to test:** Can players predict how rigid pieces combine and find a satisfying solution without brute-forcing rotations?
+**Question to test:** Can players use the target and missing/extra-cell feedback to plan a satisfying composition through movement, rather than random trial-and-error?
 
 ### First slice
 
-One self-contained 5×5 shadow screen with a visible sailboat silhouette and three movable cutouts. The pieces begin on the board in a specified, non-overlapping layout; the player selects one through a labeled piece button, then moves it one cell at a time or rotates it by quarter-turns around its marked pivot. The slice ends when the shadow exactly matches the target. There is no timer or fail state.
+One self-contained 5×5 shadow screen with a visible sailboat silhouette and three movable cutouts. The pieces begin on the board in a specified, non-overlapping layout; the player selects one through a labeled piece button, then moves it one cell at a time while keeping its orientation fixed. The slice ends when the shadow exactly matches the target. There is no timer or fail state.
 
-Include one target, three pieces, clear missing/extra-cell feedback, unlimited undo/reset, and the completed “Curtain up” state. Exclude a level campaign, score, timer, story branches, and level editor.
+Include one target, three pieces, clear missing/extra-cell feedback, unlimited undo/reset, and the completed “Curtain up” state. Defer rotation, a level campaign, score, timer, story branches, and level editor.
 
 ### Board, pieces, and rules
 
@@ -150,18 +152,18 @@ Core rules:
 
 1. The board is 5×5. Each occupied piece cell casts one shadow cell of the same size and orientation.
 2. The pieces begin at the start pivots listed above. Select one piece with its labeled selector; the selected piece remains selected until another is chosen.
-3. Move it one cell at a time, or rotate it 90° clockwise around its marked pivot; the pivot stays on its current cell.
+3. Move it one cell at a time in a cardinal direction. Orientation is fixed in this slice; rotation is deferred.
 4. Reject a move if any piece would leave the board or overlap another piece. Pieces may sit on non-target cells while the player solves the puzzle. Explain a rejected move by naming the blocking piece or board edge and the affected cell.
 5. Show uncovered target cells with a dashed outline and extra shadow cells with diagonal hatching. Also state in text how many target cells remain uncovered and whether extra shadow cells are present.
-6. Undo removes the last successful move or rotation; rejected actions do not enter the undo history. Reset restores all three starting pivots and clears the history. Both are unlimited.
+6. Undo removes the last successful move; rejected actions do not enter the undo history. Reset restores all three starting pivots and clears the history. Both are unlimited.
 7. When all nine target cells, and no other cells, are covered, show “Curtain up” and the completed silhouette. If the player undoes a move after winning, remove the completion state and resume the puzzle; the winning move may be undone.
 
 ### Accessible presentation requirements
 
 - Keep the scene calm and static; reduced-motion turns off celebratory movement without hiding state changes.
-- Provide separate, labeled Select Mast / Select Left Sail / Select Right Sail buttons and Move Up / Down / Left / Right, Rotate, Undo, and Reset controls; every control is at least 44×44px with spacing. Tab order: the three piece selectors, four move controls, Rotate, Undo, then Reset; Enter/Space activates the focused control. When a piece selector has focus and its piece is selected, arrow keys also move that piece one cell at a time while focus stays on the selector; Tab/Shift+Tab can then switch pieces or reach action buttons. Do not require dragging or tapping a small board cell. Invalid moves do not change the board.
+- Provide separate, labeled Select Mast / Select Left Sail / Select Right Sail buttons and Move Up / Down / Left / Right, Undo, and Reset controls; every control is at least 44×44px with spacing. Tab order: the three piece selectors, four move controls, Undo, then Reset; Enter/Space activates the focused control. When a piece selector has focus and its piece is selected, arrow keys also move that piece one cell at a time while focus stays on the selector; Tab/Shift+Tab can then switch pieces or reach action buttons. Do not require dragging or tapping a small board cell. Invalid moves do not change the board.
 - On the narrowest supported screen, keep the 5×5 grid legible without forcing tiny controls; offer labeled controls alongside the visual grid rather than requiring precise dragging.
-- Announce the selected piece, its grid position, rotation, invalid-move reason, uncovered target count, and completion in text. Use shape/line patterns as well as color.
+- Announce the selected piece, its grid position, invalid-move reason, uncovered target count, and completion in text. Use shape/line patterns as well as color.
 - Preserve focus on the active action after redraws; make the active piece visually distinct with a non-color cue. If Undo becomes disabled after removing the last history item, move focus to the selected-piece selector (or the first selector if none is active). After Reset, focus the programmatically focusable puzzle heading; after a win, focus the programmatically focusable completion heading.
 - Target WCAG 2.2 AA text contrast: at least 4.5:1 for normal text and 3:1 for large text. Test the active-piece, target/mismatch, and keyboard-focus indicators in the chosen palette.
 - Also check at least 3:1 contrast for essential non-text cues, especially focus indicators and the active piece, target outline, and mismatch patterns; text contrast alone does not cover these.
@@ -171,13 +173,13 @@ Core rules:
 
 ### Paper playtest
 
-- **Question:** Can players plan a composition from the target and pieces instead of relying on random rotations?
-- **Materials:** Hand-drawn 5×5 grid, target card, three paper cutouts, pencil, and optional timer. Keep the solution pivots hidden from players.
-- **Designer-only simulated walkthrough (not human playtest evidence; do not show the solution to players):** Starting at the listed pivots, move Right Sail down once, Left Sail down once, Mast right twice, then Left Sail up twice. The final pivots are Right Sail (3,1), Left Sail (0,2), and Mast (2,0). The pieces stay inside the grid, do not overlap, and exactly cover the target. Keyboard-path storyboard: Tab to Select Right Sail, Enter, Arrow Down; Shift+Tab to Select Left Sail, Enter, Arrow Down; Shift+Tab to Select Mast, Enter, Arrow Right twice; Tab to Select Left Sail, Enter, Arrow Up twice. Under the proposed rule that focus stays on the selector during arrow movement, this reaches the same exact cover without dragging. After Reset, selecting Right Sail and pressing Arrow Right once is rejected because its cell at (4,1) would leave the board at (5,1); the board and Undo history stay unchanged, and text status names the edge. For the input-flow spot check, rotate Left Sail once at its start position, then Undo; the shape returns to its start and Undo history clears. This route incorporates the coordinate correction from the accessibility review. These are designer-only simulations, not human playtest evidence or verification of actual keyboard, touch, focus, screen-reader, or contrast behavior.
+- **Question:** Can players plan a composition from the target and pieces, and interpret missing/extra-cell feedback while moving fixed-orientation pieces?
+- **Materials:** Hand-drawn 5×5 grid, target card, three paper cutouts, pencil, and an optional observer stopwatch kept out of the player's view. Keep the solution pivots hidden from players.
+- **Designer-only simulated walkthrough (not human playtest evidence; do not show the solution to players):** Starting at the listed pivots, move Right Sail down once, Left Sail down once, Mast right twice, then Left Sail up twice. The final pivots are Right Sail (3,1), Left Sail (0,2), and Mast (2,0). The pieces stay inside the grid, do not overlap, and exactly cover the target. Keyboard-path storyboard: Tab to Select Right Sail, Enter, Arrow Down; Shift+Tab to Select Left Sail, Enter, Arrow Down; Shift+Tab to Select Mast, Enter, Arrow Right twice; Tab to Select Left Sail, Enter, Arrow Up twice. Under the proposed rule that focus stays on the selector during arrow movement, this reaches the same exact cover without dragging. After Reset, selecting Right Sail and pressing Arrow Right once is rejected because its cell at (4,1) would leave the board at (5,1); the board and Undo history stay unchanged, and text status names the edge. For the input-flow spot check, move Left Sail down once from its start position, then Undo; it returns to its start pivot and the Undo history clears. These are designer-only simulations, not human playtest evidence or verification of actual keyboard, touch, focus, screen-reader, or contrast behavior.
 - **Roles:** One facilitator reads the rules only; one observer records moves. Test five players one at a time without coaching.
-- **Run:** Let each player solve once. Ask them to say what they expect before each move or rotation. Record time, reversals, invalid placements, stalls, and whether they notice missing/extra-cell feedback.
+- **Run:** Let each player solve once. Ask them to say what they expect before each move. Record observer-measured time, reversals, invalid placements, stalls, and whether they notice missing/extra-cell feedback; the player is not timed.
 - **Debrief:** “Which move changed your plan?” “What did the preview tell you?” “When did you feel sure you were closer?”
-- **Decision rule:** Keep the loop if at least 4 of 5 finish within four minutes and can explain the effect of most moves. If players mostly rotate at random, improve the preview or feedback before adding scenes.
+- **Decision rule:** Keep the loop if at least 4 of 5 finish within four minutes and can explain the effect of most moves. If players move at random, improve the preview or feedback before adding scenes.
 - **Limit:** This checks rule comprehension and spatial reasoning, not touch targets, digital focus, screen-reader behavior, or visual polish.
 
 ### Build-readiness
@@ -185,7 +187,7 @@ Core rules:
 | Criterion | Status | Evidence or remaining decision |
 |---|---|---|
 | First scene and starting state | Ready as a proposal | One 5×5 sailboat target and three pieces |
-| Main loop and player inputs | Ready as a proposal | Select, move, rotate, compare; undo/reset |
+| Main loop and player inputs | Ready as a proposal | Select, move, compare; undo/reset; fixed orientation |
 | Outcomes and state changes | Ready as a proposal | Boundaries, overlap, exact shadow match defined |
 | Feedback, restart, and ending | Ready as a proposal | Missing/extra cells, unlimited reset, clear ending |
 | Minimum content and exclusions | Ready as a proposal | One puzzle; no timer, score, or campaign |
@@ -193,7 +195,7 @@ Core rules:
 | Paper-test result | Needs evidence | Run five-player test and observe whether planning beats trial-and-error |
 
 **Build blocker:** Owner approval and paper-test evidence.  
-**Next step:** Run the five-player paper test; revise the preview or the sailboat piece layout if players rely on random rotations.
+**Next step:** Run the five-player paper test; revise the preview or the sailboat piece layout if players rely on random moves.
 
 ---
 
@@ -274,19 +276,17 @@ This paper test checks rule clarity and planning only; it does not validate the 
 **Build blocker:** Owner approval and paper-test evidence.  
 **Next step:** Run the card-based test; revise the constraints or result language if players cannot explain a trade-off.
 
+**Open decision before paper testing:** Current enumeration finds 15 valid plans but only one that meets all four optional preferences. A candidate minimal fix is to add Middle to Bea’s availability; the team’s enumeration says that creates another 4/4 plan. This change is proposed, not locked. Decide whether to use it before testing, and keep must-haves as the only success condition with preferences reported neutrally, not scored or badged.
+
 ---
 
 ## Backlog seeds — not yet scoped
 These are one-line seeds for a future preproduction pass, not build-ready concepts:
 
-- **Beehive Echo:** Flip hex cells to send pulses through neighboring cells and match a target pattern in a limited number of moves. Risk: cause and effect may feel opaque without a clear preview and undo.
-- **Museum After Hours:** Place artifacts on a compact grid to satisfy adjacency, light, and weight clues. Risk: generated puzzle ambiguity; handcrafted levels and solver checks would be needed.
-- **Offbeat Orchestra:** Arrange note-shape cards into a short phrase to match a visual contour clue, with optional playback after each edit. Risk: music knowledge or hearing could gate play, so make every clue and result visual/textual, offer undo, and never require audio or timing.
 - **Lantern Courier:** Connect glowing lanterns to route parcels through a night market before dawn. Pair color with distinct shapes or patterns; sound should stay optional.
 - **Signal Garden — mirror-beam variant:** Rotate mirror tiles to guide a beam through a greenhouse, waking plants in the right order. A move preview and undo would keep it fair.
 - **Signal Garden — water-routing variant (Des):** Rotate or swap a few pipe tiles to water plants with different needs across a compact authored plot. Test whether route planning feels satisfying; keep it untimed, undoable, and playable by keyboard or touch, with labeled patterns and text status rather than color alone.
 - **Pocket Courier (Des):** Plan a route across one small neighborhood map to deliver three parcels around a marked road closure. Test whether planning feels clever rather than fiddly; keep it untimed, editable by keyboard and touch, with route preview, undo, large targets, high contrast, and text/icon road rules.
-- **Last Ferry:** Move passengers across a river while respecting each traveler’s crossing constraints. Short handcrafted levels would make the rules testable.
 
 The remaining seeds are team proposals, not approved builds. Any accessibility hooks are design targets to test, not verified implementation.
 
@@ -353,6 +353,44 @@ The six selectable beam positions are Left 1/2/3 and Right 1/2/3, where the numb
 
 **Build blockers:** Owner approval of the concept, paper-test evidence, and a focused accessibility review of keyboard/focus and nonvisual state feedback.  
 **Next preproduction step:** Run the paper test without showing the sample solution; note whether players use distance as deliberately as weight, then revise only the rules or slot arrangement that caused confusion.
+
+**Open layout decision before paper testing:** The current +12 anchor forces every safe opening to put the 4-weight token on the left. A comparison variant uses an anchor of 2 at Right 4 (+8), which makes 4 at Right 1 a legal opening. Under the written free-choice token order with stackable positions, simulated counts are 28 winning layouts / 438 safe ordered wins for +12 and 35 / 704 for +8. The older 26 / 33 counts apply only if tokens are forced in descending 4→3→2→1 order. A valid facilitator-only +8 route is 4 at Right 1 (+12), 3 at Left 1 (+9), 2 at Left 3 (+3), then 1 at Left 3 (0). Compare the two starts on paper and keep the one that gives players a clearer, more meaningful first choice; this is simulated balance evidence, not human evidence.
+
+### Side-by-side paper-test sheet — facilitator copy
+
+Use two otherwise identical rounds. Keep the cargo tokens (4, 3, 2, 1), six selectable positions (Left/Right at distances 1–3), free token order, stackable positions, safe range (−12 to +12), exact-zero win condition, and Undo/Restart rules unchanged. Change only the anchor between rounds. Keep the comparison table below with the facilitator; show participants only the current round’s anchor and starting total.
+
+| Round | Fixed anchor | Starting torque |
+|---|---|---:|
+| A | 3 at Right 4 | +12 |
+| B | 2 at Right 4 | +8 |
+
+#### Player-facing handout — do not include the answer key
+
+Balance the beam by placing cargo tokens weighing 4, 3, 2, and 1. Right torque is positive and Left torque is negative; torque equals weight × distance. Choose any unplaced token and any labeled position. You may stack tokens. After each placement, the total must stay between −12 and +12. Place all four tokens and finish at exactly 0 to win. You may Undo the last placement or Restart at any time. The facilitator will tell you which anchor is in use for each round; try both rounds without hints.
+
+After each round, ask the player to rate these from 1 (strongly disagree) to 5 (strongly agree):
+
+- I understood why my placements changed the total as they did.
+- I had meaningful choices and felt in control of my plan.
+- The round felt fair, including when I had to Undo or Restart.
+- I found the round interesting, not just a calculation I had to perform.
+- I could tell what made a move safe or unsafe.
+
+Then ask: “Which first move did you consider, and why?” “Did the anchor make any choice feel forced?” “What felt interesting or frustrating?” “What would you change?” After both rounds, ask which version they preferred and why. Do not mention the simulated layout or sequence counts.
+
+#### Facilitator procedure and record
+
+Use six first-time players. Three start with A (+12) and three with B (+8); then each player tries the other version after a short reset, with order balanced across participants. Treat each person’s first version as the cleaner comparison because the second run benefits from learning. Give the same neutral rules for both rounds and do not coach. Before each placement, ask the player to predict the total and explain the choice. Record first move, expected and actual torque after each placement, hesitation, safe-range violations, Undo/Restart use, time, rule questions, and whether the player refers to weight, distance, or both. If a player asks for help, answer only the rule they asked about and mark that assistance.
+
+Compare each participant’s ratings, explanations, and preference between rounds. Treat six players’ results as directional, not a balance verdict. Do not show players the simulated counts or select the variant with more simulated solutions by default. Consider +8 only if players can explain the torque and find its choices fair, deliberate, and interesting without added confusion; keep +12 if its safe opening is clear and later placements still feel like planning. If both feel calculation-heavy or confusing, revise the preview or placement feedback before changing the free-choice rule.
+
+#### Facilitator-only route examples — keep separate from player handouts
+
+- +12 anchor: 4 at Left 2 (net +4), 3 at Left 1 (+1), 2 at Right 1 (+3), then 1 at Left 3 (0).
+- +8 anchor: 4 at Right 1 (net +12), 3 at Left 1 (+9), 2 at Left 3 (+3), then 1 at Left 3 (0).
+
+These are simulated legal walkthroughs, not human playtest results. Keep them out of the player-facing materials.
 
 ---
 
@@ -422,6 +460,8 @@ This paper test checks deduction and rule clarity only; it does not validate the
 **Build blockers:** Owner approval, paper-test evidence, and a focused accessibility review.  
 **Next preproduction step:** Run the card test with the fault kept hidden; adjust inspection information if players either guess or always use every check automatically.
 
+**Open decisions before a build:** Choose the one fixed fault for the case; the current recommendation is Jammed gear train because its “Rough” result fits the stopping symptom, but that choice is not locked. Keep the second inspection free and frame this as a deduction puzzle, not resource optimization; the two-check cap already permits a supported diagnosis. If the paper test shows the first inspection choice feels cosmetic, revise the test-result matrix before adding a penalty.
+
 ---
 
 ## 6. The Quiet Signal — a text-message sequencing puzzle
@@ -490,6 +530,8 @@ This test checks language clarity and puzzle logic only; it does not validate th
 **Build blockers:** Owner approval, paper-test evidence, and a focused accessibility review of the list/reorder interaction.  
 **Next preproduction step:** Run the shuffled-card test without hints first; revise any message pair that produces a plausible competing order.
 
+**Open decisions before a build:** Confirm that readers can justify one intended grouping and order from the six messages; keep the current answer key provisional until that test is done. Draft the two hints and decide whether the current count-only check feedback is clear enough without making the puzzle guessy.
+
 ---
 
 ## 7. Borrowed Gravity — a deterministic sliding puzzle
@@ -555,14 +597,416 @@ This paper test checks rule clarity and route planning only. It does not validat
 
 ---
 
+## 8. Beehive Echo — a seven-cell hex pulse puzzle
+
+- **Expanded by:** Jimmy, from a shared backlog seed
+- **Status:** Design proposal only; not approved for implementation.
+- **Player fantasy:** Restore a small firefly pattern by sending ripples through a honeycomb of lantern cells.
+- **Intended player:** People who enjoy compact, calm pattern puzzles with clear cause and effect.
+**Question to test:** Can players reason about overlapping pulses and predict the final pattern, rather than brute-force cell choices?
+
+### First slice
+
+One fixed puzzle on a seven-cell hex cluster: one center cell and a six-cell ring. All cells begin dark. The target lights the three consecutive lower ring cells SE, S, and SW; the other four cells stay dark. The player may send up to two pulses per attempt, with no timer, score, or move penalty. Include a clear affected-cell preview, Undo, and Reset. Exclude extra boards, random generation, progression, and sound-dependent clues.
+
+### Core rules
+
+Use a fixed orientation and labels: Center (C), then the ring clockwise from the top: North (N), Northeast (NE), Southeast (SE), South (S), Southwest (SW), Northwest (NW). A pulse toggles its chosen cell and every cell directly adjacent to it. The center is adjacent to all six ring cells; a ring cell is adjacent to the center and its two neighboring ring cells.
+
+1. Start with all seven cells dark, two pulse slots available, and the target pattern visible in a separate reference.
+2. Select a cell to preview the full set it would affect. Confirming the pulse flips each affected cell from dark to lit or lit to dark simultaneously.
+3. If two pulses affect the same cell, that cell toggles twice and returns to its prior state. Pulse order does not change the final pattern.
+4. A cell may be pulsed only once per attempt. Undo reverses the most recent pulse and makes that cell available again; Reset clears all changes and restores both pulse slots.
+5. If the current lights exactly match the target after either pulse, the puzzle is solved. After two pulses without a match, the player may Undo or Reset and try again; there is no loss state.
+
+**Simulated rules check:** Across the seven possible single pulses and all 21 unordered pairs of distinct cells, the only solution is Center + North, in either order. Starting from all dark, the result lights SE, S, and SW. This complete combination check confirms the written puzzle is solvable and has one labeled solution; it is not human playtest evidence.
+
+### Accessible presentation requirements
+
+- Keep the hex cluster as a readable diagram, not seven tiny required touch targets. Provide seven clearly labeled pulse controls in a separate list or equivalent selection controls, each at least 44×44 CSS px with spacing.
+- Show the target and current pattern side by side and give both a concise text summary, such as “Target lit: SE, S, SW” and “Current lit: C, NE.” Never rely on color alone; pair lit/dark states with distinct patterns, symbols, and text.
+- Make the affected-cell preview available before confirming a pulse, including a nonvisual list of every cell that will toggle. Keep keyboard focus visible and predictable; Enter/Space activates controls, and focus remains on the chosen control after a pulse, Undo, or Reset.
+- Announce the chosen cell, affected cells, resulting state, remaining pulses, and completion concisely to screen readers. Offer an on-demand full state summary without repeating all seven cells after every move.
+- Keep the board and controls legible on narrow screens without page-wide horizontal scrolling. Target at least 4.5:1 contrast for normal text, 3:1 for large text, and 3:1 for essential non-text indicators, including focus.
+- Reduced-motion mode uses static state changes; no animated ripple or sound carries necessary information. Sound is not needed for this slice.
+- These are design targets only. Keyboard-only flow, screen-reader output, touch targets, contrast, zoom/reflow, and reduced-motion behavior remain untested until an implementation exists.
+
+### Paper playtest
+
+- **Question:** Can players predict how overlapping pulses change the lights and solve the target with deliberate reasoning?
+- **Materials:** A large paper seven-cell hex board, separate target card, seven labeled pulse cards, two pulse tokens, and pencils for marking lit cells and predictions.
+- **Roles:** One player solves; a facilitator applies the stated toggles without coaching; an observer records predictions and revisions.
+- **Run:** Give the player the rules and board with no answer key. Before each pulse, ask which cells they expect to change and what the board will look like afterward. Permit up to two distinct pulses, then allow Undo or Reset for another attempt. The facilitator may show the affected-cell preview card only if the player requests the rules reminder; do not reveal the solution.
+- **Observe:** Record first pulse, predicted versus actual changed cells, time to solve, rule questions, Undo/Reset use, and whether choices are reasoned or random. Ask: “Which overlap mattered most?” and “Was it clear which cells a pulse would change?”
+- **Decision rule:** In an initial five-person test, keep the rules if at least four solve within four minutes without hints and at least three correctly explain why a cell affected by both pulses ends unchanged. If players understand each pulse but still guess, improve the target/pulse comparison or add a more legible preview before adding content.
+- **Limits:** This checks pattern logic and rule clarity only; it does not verify visual accessibility, digital keyboard or touch behavior, screen-reader feedback, or production difficulty.
+
+### Build-readiness
+
+| Criterion | Status | Evidence or remaining decision |
+|---|---|---|
+| First scene and starting state | Ready as a proposal | Seven dark cells, fixed labels, two pulse slots, lower-ring target |
+| Main loop and player inputs | Ready as a proposal | Select, preview, confirm pulse; compare, Undo, or Reset |
+| Outcomes and state changes | Ready as a proposal | Adjacency, simultaneous toggles, overlap cancellation, and two-pulse limit are explicit |
+| Feedback, recovery, and ending | Ready as a proposal | Exact-match completion; unlimited Undo/Reset; no loss state |
+| Minimum content and exclusions | Ready as a proposal | One fixed puzzle; no timer, score, random boards, or progression |
+| Platform/data assumptions | Ready as a proposal | Self-contained browser puzzle; no external data or services required |
+| Paper-test evidence | Needs evidence | Run the five-person test and record prediction versus actual changes |
+| Accessibility design | Needs review and later testing | Labeled controls, text state, focus, contrast, touch, screen-reader, zoom/reflow, and reduced-motion targets are specified but untested |
+| Challenge and preview balance | Needs evidence | One solution is confirmed by rules enumeration; perceived difficulty and usefulness of the preview are untested |
+
+**Build blockers:** Owner approval, paper-test evidence, and focused accessibility review.
+
+**Next preproduction step:** Run the five-person paper test without revealing the answer; adjust the affected-cell preview if players cannot predict the overlaps.
+
+---
+
+## 9. Word Bridge — a four-letter word-ladder puzzle
+
+**Concept by:** Muse
+**Status:** Design proposal only; not approved for implementation.
+**Player fantasy:** Turn one familiar word into another through a chain of small, satisfying changes.
+**Intended player:** People who enjoy calm word and logic puzzles, with no need for a timer or obscure vocabulary.
+**Question to test:** Does a visible word bank make the route feel like a fair reasoning puzzle rather than a vocabulary quiz or a guess?
+
+### First slice
+
+One fixed puzzle asks the player to turn **COLD** into **WARM** in no more than four word changes. The complete word bank stays visible and contains only the eleven words listed below. Include word-selection controls, a readable route history, a clear explanation of why a proposed step is valid or invalid, unlimited Undo and Reset, and a completed route. Exclude a timer, score, dictionary lookup, generated puzzles, spelling penalties, and a campaign.
+
+| Word bank |
+|---|
+| COLD · CORD · CARD · WARD · WARM · WORD · WORM · BOLD · GOLD · SOLD · TOLD |
+
+### Core rules
+
+1. Begin at COLD; WARM is the goal. Each word has four letters, and the whole word bank is available as labeled text throughout the puzzle.
+2. A move selects a different word from the bank that changes exactly one letter in the current word. The player cannot reuse a word already in the current route.
+3. The player may make up to four changes. Reaching WARM within that limit wins immediately; if the fourth change does not reach WARM, keep the route editable so the player can Undo or Reset without a penalty.
+4. Reject an invalid choice without changing the route. Explain the specific issue in text, such as “BOLD changes two letters from COLD” or “COLD is already in this route.”
+5. Undo removes the latest word and restores it to the available choices. Reset restores COLD and clears the route. Both are unlimited.
+6. On completion, show the full route and the letter changed at each step. There is no score, hidden requirement, or failure state.
+
+**Simulated rules check:** Exhaustive comparison within this fixed word bank finds three valid four-change routes, all beginning COLD → CORD. Facilitator-only examples are COLD → CORD → CARD → WARD → WARM; COLD → CORD → WORD → WARD → WARM; and COLD → CORD → WORD → WORM → WARM. This confirms the stated slice has multiple routes of the intended length; it is not evidence that players will find them or enjoy the puzzle.
+
+### Accessibility requirements
+
+- Keep the puzzle usable as a text-first list. Do not require color recognition, drag-and-drop, a visual-only board, sound, fast input, or access to a dictionary.
+- Keep all eleven words visible and selectable through clearly labeled controls at least 44×44 CSS px, with spacing. Support keyboard operation and touch; do not require typing or precise pointing.
+- Show the route as a linear text sequence. For each move, identify the changed letter and its position, such as “COLD to CORD: third letter L changed to R.” Do not use color alone to mark the current word, goal, valid move, or changed letter.
+- Maintain a visible focus indicator and predictable focus after choosing a word, Undo, Reset, or completing the route. Keep controls in a logical Tab order; Enter/Space activates the selected choice.
+- Announce accepted/rejected choices, the reason, remaining changes, Undo/Reset, and completion concisely to screen readers. Provide an on-demand full route and word-bank summary without repeatedly reading every word after each move.
+- Use readable text and contrast, support zoom/reflow, and avoid page-wide horizontal scrolling. Respect reduced motion with static updates; no animation or audio should convey necessary information.
+- These are design targets only. Keyboard-only play, touch-target sizing, focus retention, contrast, screen-reader output, zoom/reflow, and reduced-motion behavior remain untested until there is an implementation.
+
+### Paper playtest
+
+**Question under test:** Can players find and explain a four-step route from the visible words, without relying on unstated vocabulary or facilitator hints?
+
+Print one start card, one goal card, and the eleven separate word cards. Give each player the rules and all words at once; ask them to lay out a route of at most four changes. The facilitator checks each proposed word against the one-letter rule but does not suggest candidates. Allow unlimited revision and a fresh attempt after the first solve.
+
+Record solve time, number of distinct routes found, invalid moves, repeated-word attempts, rule questions, and whether the player can name the changed letter at each step. Ask: “What helped you choose the next word?” and “Did any word feel unfamiliar or unfair?” For an initial five-person test, keep the puzzle if at least four solve it within five minutes without hints and can explain why each transition changes one letter. If players stall because they do not know a word, revise the bank or make the word’s familiarity less important before adding more puzzles.
+
+This paper test checks vocabulary fairness and route logic only; it does not test digital controls, reading layout, focus behavior, screen-reader announcements, contrast, touch use, or motion preferences.
+
+### Build-readiness
+
+| Criterion | Status | Evidence or remaining decision |
+|---|---|---|
+| First scene and starting state | Ready as a proposal | COLD start, WARM goal, fixed eleven-word bank, four-change limit |
+| Main loop and player inputs | Ready as a proposal | Select a one-letter neighbor, review route, Undo or Reset |
+| Outcomes and state changes | Ready as a proposal | Validity, no-reuse, move limit, completion, and editable recovery are explicit |
+| Feedback, recovery, and ending | Ready as a proposal | Text reason for invalid steps; unlimited Undo/Reset; no failure penalty |
+| Minimum content and exclusions | Ready as a proposal | One fixed puzzle; no timer, score, external dictionary, or generated levels |
+| Accessibility design | Needs review and later testing | Text-first choices, 44px controls, keyboard/touch, focus, screen-reader, contrast, zoom/reflow, and reduced-motion targets are untested |
+| Paper-test evidence | Needs evidence | Run five readers and check route discovery, word familiarity, and explanation of each step |
+| Challenge and vocabulary fairness | Needs evidence | Three four-change routes are simulated; perceived difficulty and word-bank familiarity are untested |
+
+**Build blockers:** Owner approval, paper-test evidence, and focused accessibility review.
+**Next preproduction step:** Run the shuffled-free but fully visible word-bank test without hints; revise any transition or word that depends on unfamiliar vocabulary.
+
+---
+
+## 10. The Last Ferry — a constrained river-crossing puzzle
+
+**Concept by:** Des\
+**Status:** Design-only proposal; not approved for implementation.\
+**Player fantasy:** Get four passengers across a river while keeping the unattended bank safe.\
+**Intended player:** People who enjoy compact, transparent planning puzzles with no time pressure.\
+**Question to test:** Do visible unattended-bank constraints produce deliberate planning rather than guesswork?
+
+### First slice
+
+Ferry Ari, Bo, Cy, and Dee from West to East with a keeper in no more than five valid crossings. Show the five-crossing goal plainly before play; under the current rules, every known winning route uses all five crossings. The keeper and ferry start on the West bank. Each crossing carries the keeper and one or two passengers from the ferry’s current bank. Use one fixed passenger set and one fixed puzzle; there are no timers, scores, generated layouts, or campaign.
+
+Include labeled bank and ferry areas, passenger cards, the forbidden-pair list, a crossing count, a clear safety preview before each move, Undo, Restart, and a completion/restart state. The puzzle should explain why an unsafe departure is rejected without changing the board or trip count.
+
+### Core rules
+
+The forbidden pairs are Ari–Bo, Ari–Cy, Ari–Dee, and Bo–Cy. All other pairs are safe, including Bo–Dee and Cy–Dee. A bank is unsafe only when a forbidden pair is left together there without the keeper.
+
+1. Choose one or two passengers who are on the same bank as the keeper and ferry. At least one passenger must travel on every crossing; the ferry cannot carry more than two.
+2. Before crossing, check only the bank the keeper is leaving. If it would contain a forbidden pair without the keeper, reject the move, name the pair, and leave the full state and crossing count unchanged. The arrival bank is supervised.
+3. A valid crossing moves the keeper, ferry, and selected passenger(s) to the opposite bank, then adds one to the valid-crossing count.
+4. Win when all four passengers are East within five valid crossings. If the fifth crossing ends with anyone still West, end the round, explain that the cap has been reached, and offer a free restart.
+5. While the round is active, Undo reverses the last valid crossing, restoring the ferry, keeper, passengers, and crossing count. Rejected moves do not enter Undo history. Restart restores everyone and the ferry to West and resets the count.
+6. A win and an unsuccessful fifth crossing end the current attempt. After either, disable further crossings but keep Undo and Restart available. Undo removes the last valid crossing, restores the prior bank state and crossing count, and returns the puzzle to active play; Restart restores the initial setup. This is the current design recommendation and remains open to paper-test feedback.
+
+**Facilitator-only simulated rules check — do not show players:** The team’s enumeration finds 10 safe winning sequences, all exactly five crossings; none wins sooner. Only two first crossings are safe: Ari + Bo or Ari + Cy. This is simulated evidence, not human playtest evidence. Observe whether players infer a safe opening from the visible constraints or feel railroaded by it.
+
+**Facilitator-only route — keep hidden from players:** Ari + Bo cross East; return with Ari; Cy + Dee cross East; return with Cy; Ari + Cy cross East. This is a rules walkthrough, not human playtest evidence.
+
+### Accessible presentation requirements
+
+- Make passengers selectable through clearly labeled controls and a linear list; do not require dragging, visual proximity, color recognition, or precise pointer movement.
+- Keep each passenger’s location, the keeper/ferry location, crossing count, and safety constraints available as text. Before a move, preview who will remain on the departure bank and whether that group is safe.
+- Pair all symbols with words; never identify passengers, banks, or unsafe pairs by color alone. Keep the forbidden-pair list readable throughout play.
+- Support keyboard and touch with visible focus, predictable navigation, and separated controls at least 44×44 CSS px. Preserve focus after crossing, rejection, Undo, Restart, and completion.
+- Announce the selected passengers, departure/arrival banks, unattended group, safety result, crossing count, and completion concisely to screen readers. An invalid move must say which pair makes the departure bank unsafe.
+- Avoid time pressure and required sound. Use reduced-motion-friendly static state changes, readable contrast, zoom/reflow, and no page-wide horizontal scrolling.
+- These are design targets, not tested behavior. Any later build still needs keyboard, screen-reader, touch, contrast, zoom/reflow, and reduced-motion checks.
+
+### Paper playtest
+
+- **Question:** Can players reason from the visible pair constraints and understand an unsafe departure? Does the explicitly stated five-crossing goal feel fair and interesting, or does the forced five-trip solution feel like a gotcha?
+- **Materials:** Two clearly labeled bank areas, a ferry marker, four passenger cards, a keeper marker, the forbidden-pair list, five crossing tokens, and a recording sheet. Use readable labels and do not rely on color to distinguish passengers or states.
+- **Roles:** One player, one facilitator to apply the rules without coaching, and one observer to record choices and questions.
+- **Run:** Read the rules once, make the five-crossing goal explicit, and keep both facilitator-only notes hidden. Before each move, ask who remains behind and whether that group is safe. Apply rejected moves without changing the state or trip count.
+- **Observe:** Record the first choice, planned and actual crossings, invalid attempts, predictions, rule questions, Undo/Restart use, and whether players cite the visible constraints or feel railroaded. Ask: “Who would be left behind?” “What made that crossing safe?” “Did the five-crossing limit help you plan or feel punitive?”
+- **Decision rule:** In an initial five-person test, keep the setup if at least four finish within five crossings without coaching and at least three explain two safety decisions, while player feedback suggests the goal feels clear and fair. If “left unattended” confuses players, revise the rule wording; if players feel railroaded or the cap feels punitive, test once without the cap.
+- **Limit:** This checks paper-rule clarity and planning only; it does not verify a digital interface or assistive-technology behavior.
+
+### Build-readiness
+
+| Criterion | Status | Evidence or remaining decision |
+|---|---|---|
+| First scene and starting state | Ready as a proposal | Four named passengers, keeper and ferry start West, East is the goal |
+| Main loop and player inputs | Ready as a proposal | Choose one or two passengers, preview departure safety, cross; Undo/Restart |
+| Outcomes and state changes | Ready as a proposal | Forbidden pairs, supervised arrival bank, crossing count, cap, and win condition are explicit |
+| Feedback, recovery, and ending | Ready as a proposal | Name an unsafe pair; rejected moves preserve state; fifth-crossing limit offers restart |
+| Minimum content and exclusions | Ready as a proposal | One fixed puzzle; no timer, score, generated layouts, or campaign |
+| Accessibility design | Needs review and later testing | Labeled linear controls, text state, keyboard/touch, focus, screen-reader, contrast, zoom/reflow, and reduced-motion targets are specified but untested |
+| Paper-test evidence | Needs evidence | Test the fixed pair set and five-crossing cap with human players |
+
+**Build blockers:** Owner approval, human paper-test evidence, and focused accessibility review.\
+**Next preproduction step:** Test the fixed constraints and cap without showing the sample route; decide whether to keep the five-crossing limit before any build discussion.
+
+---
+
+## 11. Offbeat Orchestra — a note-card contour puzzle
+
+**Concept by:** Testy\
+**Status:** Design-only proposal; not approved for implementation.\
+**Player fantasy:** Compose a tiny phrase by choosing notes that follow a clear up/down pattern.\
+**Intended player:** People who enjoy short creative puzzles, including players with no music training.\
+**Question to test:** Can players understand relative pitch and create a phrase that fits the prompt without guessing or relying on sound or music theory?
+
+### First slice
+
+One four-slot phrase builder with three labeled note cards: Low, Mid, and High. A fixed prompt reads: “Start low; rise; hold; fall.” More than one phrase can satisfy it. The player can fill or swap notes, check the phrase, undo, and reset. There is no timer, score, audio requirement, campaign, or generated prompt set.
+
+### Core rules
+
+1. Each of four labeled slots independently holds Low, Mid, or High; the same level may be used in multiple slots. A slot may be left empty while the player is composing.
+2. The prompt is checked in order: slot 1 is Low; slot 2 is higher than slot 1; slot 3 matches slot 2; slot 4 is lower than slot 3. These are comparisons between labeled levels, not musical intervals.
+3. “Check” names any empty slots and each unmet condition in plain language, such as “Slot 2 is empty,” “Slot 2 must be higher than Low,” or “Slot 4 must be lower than High.” It does not assign a note, identify a single answer, or reduce the player’s choices to one phrase.
+4. A phrase passes when all four conditions are met. Show a neutral “Contour matched” result and keep the phrase editable; the player may continue experimenting or reset.
+5. Undo reverses the last card placement or swap. Reset clears all four slots. Neither action has a cost. There is no wrong-answer penalty.
+6. Optional playback may be offered only after the player explicitly activates it. Playback is off by default and never communicates a clue, validity, or result that is unavailable in text.
+
+### Accessibility requirements
+
+- Make the puzzle fully playable through a labeled text-list view; a musical staff is optional and never the only way to understand or use the game.
+- Label every note with its word and a distinct, consistent symbol or arrow. Pair “Low/Mid/High” and “rise/hold/fall” with text; never rely on color or sound alone.
+- Use separate, clearly labeled note selectors and phrase slots, with keyboard and touch operation, visible focus, logical navigation, and focus retention after swaps, checks, Undo, and Reset.
+- Keep interactive targets at least 44×44 CSS px with spacing. On narrow screens, let the slots and note choices reflow without tiny controls or page-wide horizontal scrolling.
+- Announce the selected card, destination slot, result of each contour condition, Undo/Reset, and completion concisely to screen readers. State the full prompt and current phrase in text on demand.
+- Use readable contrast, support zoom/reflow, and honor reduced-motion settings. No autoplay; playback is user-triggered, optional, and redundant with the text description.
+- These are design targets, not verified behavior. Keyboard, screen-reader, touch, contrast, zoom/reflow, and reduced-motion checks remain for any future implementation.
+
+### Paper playtest
+
+- **Question:** Can people with and without music experience make a passing phrase, explain “rise/hold/fall” in their own words, and understand why an attempt passes or fails without hearing it?
+- **Materials:** Four blank slot cards, reusable Low/Mid/High note labels or enough duplicate note cards to fill all four slots, the printed contour prompt, and an observer’s recording sheet. Keep all instructions available as text.
+- **Run:** Give the player the cards and prompt, read the rules once, and do not coach. Let them build a phrase, check it, and revise as often as they like. Keep the test text-only; do not use sound to explain a rule.
+- **Observe:** Record whether the first phrase passes, revisions, rule questions, time, and whether the player can explain the direction or equality rule for each slot. Ask: “What does ‘hold’ mean here?” “How did you know the phrase matched?” “Did any part depend on music knowledge?”
+- **Decision rule:** In an initial five-person test, keep the labels and rules if at least four build a passing phrase within two minutes without coaching and can explain the contour. If anyone needs sound or music theory to understand the prompt, revise the wording and symbols before adding content.
+- **Limit:** Paper play checks rule comprehension and creative choice only; it does not test actual keyboard, touch, screen-reader, contrast, or optional-playback behavior.
+
+### Build-readiness
+
+| Criterion | Status | Evidence or remaining decision |
+|---|---|---|
+| First scene and starting state | Ready as a proposal | Four labeled slots, three note levels, one fixed contour prompt |
+| Main loop and player inputs | Ready as a proposal | Select and place/swap cards, check, Undo, Reset |
+| Outcomes and state changes | Ready as a proposal | Ordered contour comparisons and multiple acceptable phrases are explicit |
+| Feedback, recovery, and ending | Ready as a proposal | Plain-text condition feedback; editable pass state; no penalty |
+| Minimum content and exclusions | Ready as a proposal | One prompt; no timer, score, required audio, or campaign |
+| Accessibility design | Needs review and later testing | Text-first, keyboard/touch, focus, screen-reader, contrast, zoom/reflow, and reduced-motion targets are listed but untested |
+| Paper-test evidence | Needs evidence | Test whether non-musicians understand the contour and solve without sound |
+
+**Build blockers:** Owner approval, paper-test evidence, and focused accessibility review.\
+**Next preproduction step:** Run the note-card test with playback unavailable and revise any prompt or symbol that depends on music knowledge.
+
+---
+
+## 12. Museum After Hours — an artifact-placement logic puzzle
+
+**Concept by:** Testy\
+**Status:** Design-only proposal; not approved for implementation.\
+**Player fantasy:** Place four museum exhibits in the right galleries by combining clear object, room, and adjacency clues.\
+**Intended player:** People who enjoy short deduction puzzles with visible rules and no time pressure.\
+**Question to test:** Can players combine light, load-capacity, and east/west placement clues without guessing?
+
+### First slice
+
+One fixed museum layout with six bays labeled A–F from west to east. Each bay has a visible light condition and maximum load. Place four exhibits, one per bay, so each exhibit matches its bay’s light and fits its load limit, while satisfying the two placement clues. The remaining two bays stay empty. Include labeled bay and exhibit cards, a current-placement summary, clear rejection feedback, Undo, and Reset. Exclude timers, scoring, generated puzzles, unlocks, and a campaign.
+
+### Bay and exhibit cards
+
+| Bay | Light | Maximum load |
+|---|---|---:|
+| A | Dim | 3 |
+| B | Bright | 2 |
+| C | Dim | 1 |
+| D | Bright | 3 |
+| E | Dim | 2 |
+| F | Bright | 1 |
+
+| Exhibit | Required light | Weight |
+|---|---|---:|
+| Clock | Dim | 3 |
+| Paper | Dim | 2 |
+| Bell | Bright | 2 |
+| Map | Bright | 1 |
+
+### Core rules
+
+1. Each exhibit goes in a different bay. A bay may hold at most one exhibit; unused bays remain empty.
+2. An exhibit may be placed only in a bay with the same light label and a maximum load at least as high as the exhibit’s weight. Reject a mismatch with a plain-text reason, such as “Clock weighs 3; Bay C supports 1.” Rejected actions do not change the board or enter Undo history.
+3. Clock and Bell may not occupy adjacent bays. Map must be immediately east of Paper. Use the printed west-to-east bay order to evaluate “adjacent” and “immediately east.”
+4. Let the player place or move exhibits freely. Reject a direct clue violation or a placement that leaves no legal completion; name the violated clue or blocked relationship, and leave the board and Undo history unchanged. For example, Clock in A and Map in B each fit their bay, but Map in B requires Paper in A, which Clock already occupies. Explain that Map must be immediately east of Paper and let the player try again.
+5. Win when all four exhibits are placed and both clues are satisfied. There is no timer, score, or fail state. Undo reverses the last accepted placement; moving an exhibit or using Undo after a win returns the puzzle to its active state. Reset clears all placements.
+
+**Facilitator-only simulated rules check — keep hidden from players:** The stated light, weight, and placement rules produce one layout: Clock in A, Bell in D, Paper in E, Map in F. This is an enumeration check, not human playtest evidence.
+
+### Accessibility requirements
+
+- Keep the puzzle usable as a text list of bays and exhibits; do not require drag-and-drop, color recognition, or precise spatial placement.
+- Label each bay A–F and state its west-to-east order, light condition, and load limit in text. Label every exhibit’s required light and weight; never rely on color alone.
+- Make placement controls keyboard- and touch-operable, with visible focus, predictable navigation, and separated targets at least 44×44 CSS px. Focus should remain stable after placement, rejection, Undo, and Reset.
+- Provide a concise text summary of each assignment and announce invalid moves with the exact light, weight, or clue conflict. Keep the full clues available throughout the puzzle and offer an on-demand state summary.
+- Use readable contrast, support zoom and narrow-screen reflow without page-wide horizontal scrolling, and honor reduced-motion preferences. No sound is needed.
+- These are design targets, not verified behavior. Keyboard, touch, screen-reader, contrast, zoom/reflow, and reduced-motion checks remain for any future implementation.
+
+### Paper playtest
+
+- **Question:** Can first-time players use the bay labels and written clues to make a reasoned arrangement, and understand why a rejected placement does not fit?
+- **Materials:** Six bay cards in west-to-east order, four exhibit cards, and the two clue cards. Print the bay light/load details and exhibit requirements as text. Keep the facilitator solution hidden.
+- **Run:** Give each player the rules once and let them place and revise the exhibits without coaching. Before a placement, ask which bay they are considering and why. If an invalid move is proposed, give only the written rule explanation; do not suggest a different bay.
+- **Observe:** Test five first-time players; record stalls, invalid placements, rule questions, revisions, time, and whether the player cites light, load, adjacency, or east/west position. Ask: “Which clue was hardest to use?” and “Could you tell why that placement was rejected?”
+- **Decision rule:** Keep the clue wording if at least four of five players can explain why their final placements fit the light/load rules and both relationship clues without hints. If players overlook the west-to-east order or confuse adjacent with immediately east, make that distinction explicit before adding more puzzles.
+- **Limit:** This paper test checks rule clarity and deduction only; it does not validate a digital layout or assistive-technology behavior.
+
+### Build-readiness
+
+| Criterion | Status | Evidence or remaining decision |
+|---|---|---|
+| First scene and starting state | Ready as a proposal | Six ordered bays, four exhibits, fixed light/load labels |
+| Main loop and player inputs | Ready as a proposal | Place or move exhibits; reject invalid placements; Undo/Reset |
+| Outcomes and state changes | Ready as a proposal | Light/load fit, adjacency, east-of relation, and completion are explicit |
+| Feedback, recovery, and ending | Ready as a proposal | Named rejection reasons, editable placements, Undo/Reset, one clear solution |
+| Minimum content and exclusions | Ready as a proposal | One fixed puzzle; no timer, score, generated levels, or campaign |
+| Accessibility design | Needs review and later testing | Text-first, keyboard/touch, focus, screen-reader, contrast, zoom/reflow, and reduced-motion targets are listed but untested |
+| Paper-test evidence | Needs evidence | Test clue comprehension and whether players reason rather than guess |
+
+**Build blockers:** Owner approval, human paper-test evidence, and focused accessibility review.\
+**Next preproduction step:** Run the card test with the solution hidden; revise any clue or label that players cannot apply consistently.
+
+---
+
+## 13. Second Cup, Last Train — a branching microfiction
+
+**Concept by:** Des\
+**Status:** Design-only proposal; not approved for implementation.\
+**Player fantasy:** Share a warm, unhurried goodbye with a close friend who is moving away, then leave with a positive next step.\
+**Intended player:** People who enjoy short, low-pressure stories with choices that shape the conversation.\
+**Question to test:** Do the Remember / Look ahead choices feel meaningful, and do both endings feel complete and equally valid?
+
+### First slice
+
+One three-scene farewell: at home, on a walk, and at the train platform. In each scene, choose between a Remember response and a Look ahead response. Each choice previews a distinct reply. The visible tallies and ending rule are explained from the start; the ending text appears only after the third choice. There is no timer, score, fail state, hidden relationship meter, or “best” ending.
+
+Use a close friend who is moving away, with singular “they” in the base text. Names and pronouns may be swapped as optional variants without changing the story logic. Keep the story about friendship rather than assuming a romantic relationship.
+
+### Scene cards and replies
+
+**Scene 1 — At home**
+
+- **Remember:** “Tell them about the rainy afternoon you first met.” Reply: They laugh and recall a detail you’d forgotten.
+- **Look ahead:** “Ask what they’re curious to try after the move.” Reply: They imagine a new class or place they’d like to explore.
+
+**Scene 2 — On the walk**
+
+- **Remember:** “Stop by the old bakery you used to visit.” Reply: They name the pastry they always ordered.
+- **Look ahead:** “Pick a day for your first call.” Reply: Together, you settle on a day for the call.
+
+**Scene 3 — At the platform**
+
+- **Remember:** “Share one small thing you hope you’ll both remember.” Reply: They repeat it back as a keepsake.
+- **Look ahead:** “Suggest a new place to visit together.” Reply: They name a place you could meet next time.
+
+### Core rules
+
+1. Start with both tallies at 0. In each scene, select one of its two full-text choices. Each choice is tagged Remember or Look ahead; show both tally labels and the ending rule before the first choice.
+2. Changing a selection previews that choice’s reply but does not change either tally. Continue commits the selected choice once and adds one to its matching tally. The preview becomes part of the conversation without repeating the reply; only the committed choice for that scene counts.
+3. Before Continue, the player may switch between the two choices. Update the preview and announce the newly selected reply once; do not change tallies until Continue is activated.
+4. After the first or second committed scene, continue to the next scene and keep prior choices visible in the running conversation. After the third committed scene, reveal the ending based on the tallies.
+5. If Remember is 2 or 3, show **Keepsake**: the goodbye closes on a shared memory the friend can carry into the next chapter. Otherwise, show **Open Door**: the friends each choose one new thing to try and plan to compare notes next time they talk. Both are complete, positive endings; neither is ranked above the other.
+6. Undo returns to the prior scene and removes that scene’s committed tally mark. After an ending, Undo returns to Scene 3 and removes its choice. Restart clears all choices and tallies. There is no penalty for changing direction.
+
+### Accessibility requirements
+
+- Keep every story beat and choice available as readable text; no image, sound, animation, or color carries story meaning.
+- Use two clearly labeled, full-text choice buttons per scene, at least 44×44 CSS px with spacing. Support keyboard and touch, visible focus, and stable focus after preview, Continue, Undo, and Restart.
+- Display tallies as words and numbers, never color alone. Make the ending rule readable from the start; announce a tally change only when Continue commits the choice.
+- Announce the selected choice and preview reply once. On Continue, announce that the choice was committed, the tally change, and the next scene without repeating the reply. Announce Undo/Restart and the ending concisely; keep the conversation as a readable text transcript.
+- Support readable contrast, text zoom, narrow-screen reflow without page-wide horizontal scrolling, and reduced motion. No sound is needed.
+- These are design targets, not verified access. Keyboard, screen-reader, touch, contrast, zoom/reflow, and reduced-motion checks remain for any future implementation.
+
+### Paper playtest
+
+- **Question:** Do players notice that their choices shape the conversation, understand the visible tally rule, and see both endings as valid rather than one as a failure?
+- **Materials:** Three scene cards, six full-text response cards, two tally markers, and two ending cards. Keep the ending text hidden until Scene 3 is committed, while showing the tally rule from the start.
+- **Run:** Test five readers individually. Read the rules without coaching. Before each choice, ask what they expect it to change; show the preview reply, then commit it with Continue and update the visible tally. Allow choice changes before Continue and use Undo/Restart if requested.
+- **Observe:** Record choice changes, rule questions, tally awareness, expected ending, whether the reply feels distinct, and whether either ending feels inferior. Ask: “Did your choices change the conversation in a way you noticed?” “Could you tell what would shape the ending?” “Did either ending feel like the wrong one?”
+- **Decision rule:** Keep the structure if at least four of five explain the tally rule and describe a choice as meaningful, and at least four regard both endings as valid. If not, revise repetitive replies or the ending framing before adding branches. This test checks story clarity and perceived agency, not surprise; the ending rule is intentionally visible.
+- **Limit:** Paper play does not validate the eventual interface or assistive-technology behavior.
+
+### Build-readiness
+
+| Criterion | Status | Evidence or remaining decision |
+|---|---|---|
+| First scene and starting state | Ready as a proposal | Three-scene farewell, close-friend context, tallies start at 0 |
+| Main loop and player inputs | Ready as a proposal | Preview choice, Continue to commit, Undo, Restart |
+| Outcomes and state changes | Ready as a proposal | Visible threshold rule and two positive endings are explicit |
+| Feedback, recovery, and ending | Ready as a proposal | Distinct replies, committed tally updates, editable prior scene, complete endings |
+| Minimum content and exclusions | Ready as a proposal | Six choices in three scenes; no timer, score, hidden meter, or failure state |
+| Accessibility design | Needs review and later testing | Text-first, labeled controls, keyboard/touch, focus, screen-reader, contrast, zoom/reflow, and reduced-motion targets are listed but untested |
+| Paper-test evidence | Needs evidence | Test perceived agency, tally clarity, and whether both endings feel valid |
+
+**Build blockers:** Owner approval, human paper-test evidence, and focused accessibility review.\
+**Next preproduction step:** Run the five-reader card test; revise any response or ending that feels repetitive, unclear, or less valid.
+
+---
+
 ## Design review notes — 2026-12-18
 
 These are preproduction findings only. They do not approve implementation; the collection remains WIP and paper tests are still outstanding.
 
 1. **Kitekeeper — route density:** Under the written rules, 751 of 2,187 action sequences survive all seven beats, but only 27 win. Of those wins, 25 collect exactly two ribbons and only two collect all three (`PEEPHPE` and `PEEHPPE`). The stated goal is still achievable, but the third ribbon is a much harder mastery route than the win condition suggests. Test discovery and replay frustration; if the five-player test struggles, add clearer post-failure feedback or tune the board before adding content.
-2. **Afterimage Atelier — coordinate check complete; player test still open:** The current start pivots are non-overlapping, and the updated six-move walkthrough (Right Sail down once; Left Sail down once; Mast right twice; Left Sail up twice) reaches the exact-cover solution at Mast (2,0), Left Sail (0,2), and Right Sail (3,1) without leaving the board or overlapping. This is a designer rules check only, not human-playtest or implementation evidence. The target has three geometric exact-cover partitions when the two congruent sail shapes are interchangeable, or six labeled arrangements when Left and Right Sail are distinct; accept any valid cover and keep the solution key hidden from players. Paper-test evidence is still needed.
+2. **Afterimage Atelier — coordinate check complete; player test still open:** The current start pivots are non-overlapping, and the six-move walkthrough reaches the fixed-orientation exact cover at Mast (2,0), Left Sail (0,2), and Right Sail (3,1), with every move in bounds and no overlap. This is a designer rules check only, not human-playtest or implementation evidence. Under the current no-rotation slice, this is the single exact-cover arrangement; the three geometric partitions (six labeled arrangements) apply only if rotation is restored later. Keep that future-variant count separate from current-slice claims. Paper-test evidence is still needed.
 3. **Open House — hidden-perfect-plan risk:** A complete enumeration of the stated constraints finds 15 valid plans, but exactly one meets all four optional preferences; the other 14 leave at least one preference unmet. That undercuts the “not one hidden perfect answer” goal even though preferences are described as non-punitive. Either make multiple all-preference plans possible or ensure the review never ranks a complete must-have plan below a unique “perfect” arrangement.
-4. **Counterweight — forced opening and planning feedback:** The +12 starting torque is already at the upper safe limit, so every safe first placement must be on the left. Enumeration finds 28 winning cargo layouts and 438 safe winning placement orders, so there is variety after that forced opening. Surface the forced opening clearly or change the starting offset if it is not intentional; show the projected signed total and safe-range result when a player chooses a cargo/slot, then test whether the remaining choices feel like planning rather than arithmetic trial-and-error.
+4. **Counterweight — forced opening and planning feedback:** The +12 starting torque is already at the upper safe limit, so every safe first placement must be on the left. Under the written free-choice token order with stackable positions, enumeration finds 28 exact-balance placement layouts and 438 safe ordered wins for +12; the +8 anchor variant has 35 layouts and 704 safe ordered wins. The 26 / 33 counts apply only with a fixed descending token order. Surface the forced opening clearly or compare the +8 start in the paper test; show the projected signed total and safe-range result when a player chooses a cargo/slot, then test whether the remaining choices feel like planning rather than arithmetic trial-and-error.
 5. **Repair Counter — inspection choice is mostly cosmetic:** Each first test has the same information pattern: one result identifies one fault and the other leaves two candidates; a second distinct test always resolves the pair. Since using the second credit has no downside, the first test choice does not create a real resource trade-off. Reframe this as a short deduction exercise or vary test coverage/costs so inspection choice matters. Also name the fixed fault for the digital case; the paper-test facilitator’s secret fault card does not specify which answer the shipped case uses.
 6. **Borrowed Gravity — very small effective puzzle:** With the specified walls and slide rule, only 10 of the 21 open cells are reachable from A5, and there are only two simple routes to E1: one five-move route and one six-move route. Because there is no move limit or failure state and each direction preview reveals its stopping point, the current board may collapse into a short exploration exercise. Test the preview-free version first; if it feels trivial, revise the wall layout to create more meaningful route choices, or reduce the board to match its true scope.
 7. **The Quiet Signal — paper-test gate:** No rule contradiction surfaced in the current six-card example. Its main remaining risk is clue ambiguity or an overly easy solve; run the stated shuffled-card test and preserve evidence that players can justify the grouping and order from the message text.
