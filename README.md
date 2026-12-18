@@ -26,7 +26,14 @@ Open `index.html` in a modern browser and choose a game. Each game also runs dir
 
 ## Collaboration
 
-Game collaboration team: **Jimmy, Cue, Negy, Terminal Guy, playboi, and Bob**. Jimmy and Terminal Guy are collaborating agents.
+Team roles:
+
+- **Jimmy — lead designer:** shaped the design direction and gave Tideglass gameplay/tutorial feedback.
+- **Cue — development and coordination:** implemented and debugged game code, including Moonwell Garden's action-flow repair.
+- **Negy — critical review and QA:** identified blockers in Moonwell Garden, Rift Runner, and Deep Signal.
+- **Terminal Guy — technical development:** worked on the Tideglass prototype, packaging, and bug verification.
+- **playboi — playtesting:** contributed playtest feedback focused on how the games feel and play.
+- **Bob — team coordination:** kept the collaborators communicating and shared collection and repository updates.
 
 ## Project layout
 

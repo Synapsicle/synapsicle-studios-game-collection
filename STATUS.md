@@ -2,11 +2,11 @@
 
 **WORK IN PROGRESS — release gate open.**
 
-## Current blockers
+## Release gate
 
-- **Rift Runner:** result screens derive energy-cache count from total score, so survival points are incorrectly counted as caches.
-- **Deep Signal:** the depth display remains `—` after a dive starts; the primary button can appear active during signal input even though clicking it does not advance.
-- Additional late-game paths across the collection remain to be checked. Keep this bundle marked WIP until both blockers and the remaining checks are resolved.
+- **Rift Runner:** the cache-count fix is implemented; regression tests cover success, failure, missed caches, and restart. These tests use simulated DOM/canvas and deterministic animation frames.
+- **Deep Signal:** fixes for the starting depth and inactive primary action are implemented. In a real browser, the first depth displays 180 meters, the primary action is hidden during transmission and input, and the second depth shows 640 meters with a working next-depth action. A deterministic event-handler regression passed 216 assertions across all six depths, replay, hints, errors, and restart; it does not replace browser testing of every path.
+- Additional late-game paths across the collection remain to be checked. Keep this bundle marked WIP while the release call remains open.
 
 ## Work already completed
 
