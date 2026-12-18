@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e7">
+  <title>Starling Dispatch — A tiny city delivery puzzle</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="Starling Dispatch home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>STARLING <b>DISPATCH</b></span>
+      </a>
+      <div class="header-note"><span class="live-dot"></span> CITY ROUTE SERVICE <span class="header-divider">/</span> EST. THIS MORNING</div>
+    </header>
+
+    <section class="intro" id="top">
+      <div class="intro-copy">
+        <p class="eyebrow">A LITTLE DELIVERY PUZZLE</p>
+        <h1>Good things<br><span>are en route.</span></h1>
+        <p class="lede">Pick up the parcel. Read the streets. Find the right front door.</p>
+      </div>
+      <div class="skyline-art" aria-hidden="true">
+        <span class="sun"></span><span class="bird bird-one">⌁</span><span class="bird bird-two">⌁</span>
+        <i class="sky-building b-one"></i><i class="sky-building b-two"></i><i class="sky-building b-three"></i><i class="sky-building b-four"></i>
+        <span class="rooftop-star">✦</span>
+      </div>
+    </section>
+
+    <section class="game-layout" aria-label="Delivery puzzle">
+      <div class="board-column">
+        <div class="board-toolbar">
+          <div class="stage-heading"><span class="stage-kicker">CURRENT ROUTE</span><h2 id="stage-title">Loading route…</h2></div>
+          <div class="move-counter"><strong id="move-count">0</strong><span>STEPS</span></div>
+        </div>
+        <div class="map-frame">
+          <div class="map-label map-label-top" aria-hidden="true"><span>✳</span> THE LITTLE CITY <span>✳</span></div>
+          <div id="game-board" class="game-board" role="grid" aria-label="City street grid"></div>
+          <div class="map-label map-label-bottom" aria-hidden="true"><span>GOOD MAIL, ON ITS WAY</span><span class="route-stamp">SD · 01</span></div>
+        </div>
+        <div class="feedback-row" aria-live="polite" aria-atomic="true">
+          <span class="feedback-icon" id="feedback-icon" aria-hidden="true">✦</span><span id="feedback">A new route is waiting.</span>
+        </div>
+        <div class="action-row">
+          <button class="button button-secondary" id="undo-button" type="button"><span aria-hidden="true">↶</span> Undo</button>
+          <button class="button button-secondary" id="reset-button" type="button"><span aria-hidden="true">⟲</span> Restart route</button>
+        </div>
+      </div>
+
+      <aside class="dispatch-panel" aria-label="Route details and controls">
+        <div class="panel-topline"><span>DISPATCH NOTE</span><span class="ticket-number" id="ticket-number">NO. 01</span></div>
+        <div class="mission-card">
+          <div class="mission-icon" id="mission-icon" aria-hidden="true">✉</div>
+          <div><p class="card-label">TODAY'S LITTLE MISSION</p><h3 id="mission-title">A package to deliver</h3></div>
+          <p id="mission-description" class="mission-description"></p>
+        </div>
+        <div class="legend" aria-label="Map legend">
+          <p class="section-label">YOUR MAP KEY</p>
+          <div class="legend-item"><span class="legend-token courier-token" aria-hidden="true">●</span><span><b>You</b><small>Starling the courier</small></span></div>
+          <div class="legend-item"><span class="legend-token parcel-token" aria-hidden="true">✦</span><span><b>Parcel</b><small>Pick it up on the way</small></span></div>
+          <div class="legend-item"><span class="legend-token doorstep-token" aria-hidden="true">⌂</span><span><b>Doorstep</b><small>Deliver after pickup</small></span></div>
+          <div class="legend-item"><span class="legend-token arrow-token" aria-hidden="true">↑</span><span><b>One-way street</b><small>Arrow shows your exit</small></span></div>
+        </div>
+        <div class="route-progress" aria-live="polite">
+          <div class="progress-heading"><span>DELIVERY STATUS</span><span id="progress-label">NOT STARTED</span></div>
+          <div class="progress-track"><span id="progress-fill"></span></div>
+          <div class="progress-stops"><span id="pickup-stop">1 · PICK UP</span><span id="drop-stop">2 · DROP OFF</span></div>
+        </div>
+        <div class="controls-note">
+          <p class="section-label">HOW TO GET THERE</p>
+          <p>Tap or click a neighboring street, or use your <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> keys. Follow one-way arrows. You can undo any step.</p>
+        </div>
+        <div class="stage-nav-wrap"><div class="section-label">ROUTE BOOK</div><nav id="stage-nav" class="stage-nav" aria-label="Available routes"></nav></div>
+        <div class="panel-footer"><span>TAKE THE SCENIC ROUTE</span><span>♥</span></div>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>SMALL STREETS. IMPORTANT THINGS.</span><span>MADE FOR A BRIGHTER BLOCK <b>✦</b></span></footer>
+  </main>
+
+  <div class="win-overlay" id="win-overlay" hidden>
+    <section class="win-card" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="win-sparkle" aria-hidden="true">✦</div>
+      <p class="eyebrow">DELIVERY COMPLETE</p>
+      <h2 id="win-title">Right on the doorstep.</h2>
+      <p id="win-copy">One small parcel, safely home.</p>
+      <div class="win-stats"><span><b id="final-moves">0</b><small>STEPS TAKEN</small></span><span><b id="stage-complete-label">ROUTE 01</b><small>DELIVERED</small></span></div>
+      <div class="win-actions"><button class="button button-primary" id="next-button" type="button">Next route <span aria-hidden="true">→</span></button><button class="text-button" id="replay-button" type="button">Walk this route again</button></div>
+    </section>
+  </div>
+</body>
+</html>

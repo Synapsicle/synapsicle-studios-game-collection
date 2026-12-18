@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e8">
+  <title>Last Leaf — a ten-day plant survival game</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="#top" aria-label="Last Leaf home"><span class="wordmark-mark" aria-hidden="true">✳</span> LAST LEAF</a>
+      <span class="edition">A TEN-DAY GARDEN GAME</span>
+    </header>
+
+    <section class="intro" id="top" aria-labelledby="game-title">
+      <div>
+        <p class="eyebrow">A little care goes a long way</p>
+        <h1 id="game-title">Keep the last leaf<br><em>holding on.</em></h1>
+      </div>
+      <p class="intro-copy">Ten days. One delicate plant. Read the weather, choose one small act of care each day, and see if you can coax a bloom from the brink.</p>
+    </section>
+
+    <section class="game-grid" aria-label="Game board">
+      <div class="garden-card card">
+        <div class="garden-topline">
+          <div class="day-label"><span class="eyebrow">GARDEN JOURNAL</span><strong id="day-count">DAY 1 <span>/ 10</span></strong></div>
+          <div class="weather-chip" id="weather-chip"><span id="weather-icon" aria-hidden="true">☀</span><span><small>TODAY'S WEATHER</small><b id="weather-name">Bright sun</b></span></div>
+        </div>
+
+        <div class="plant-stage" id="plant-stage" aria-label="A small plant in a terracotta pot">
+          <div class="sun-disc" aria-hidden="true"></div>
+          <div class="stage-caption" id="plant-caption">A new day, a little hope.</div>
+          <svg class="plant-art" viewBox="0 0 340 300" role="img" aria-labelledby="plant-svg-title plant-svg-desc">
+            <title id="plant-svg-title">Your garden plant</title>
+            <desc id="plant-svg-desc">A green stem with two leaves in a small pot. Its appearance changes as it grows.</desc>
+            <ellipse cx="170" cy="257" rx="105" ry="15" fill="#d7d2c1" opacity=".55"/>
+            <path d="M113 184h114l-13 70h-88z" fill="#bd6748"/>
+            <path d="M107 179h126v16H107z" rx="4" fill="#d27c58"/>
+            <path d="M122 197h96l-3 11h-91z" fill="#a95038" opacity=".34"/>
+            <path d="M170 185C170 147 167 113 171 82" class="stem" id="plant-stem"/>
+            <path d="M169 143C144 122 122 118 108 128c1 22 24 36 61 28z" class="leaf leaf-left" id="leaf-left"/>
+            <path d="M171 119c20-24 43-29 59-19-2 22-22 38-59 35z" class="leaf leaf-right" id="leaf-right"/>
+            <path d="M170 143l-47-14M171 130l45-21" class="vein"/>
+            <g id="flower" class="flower" aria-hidden="true">
+              <path d="M171 88c-19-19-2-31 4-14 8-21 24-11 11 6 22-4 21 15 1 13 13 17-4 25-11 6-10 18-25 5-11-10-19 3-23-15-2-16-3-21 14-16 12 2z" fill="#f2bd63"/>
+              <circle cx="171" cy="88" r="7" fill="#8b573c"/>
+            </g>
+            <path d="M138 187c12-11 51-12 65 0" fill="none" stroke="#714334" stroke-width="4" opacity=".3"/>
+          </svg>
+          <div class="stage-ground" aria-hidden="true"></div>
+        </div>
+
+        <div class="growth-row"><span>Bloom progress</span><div class="growth-track" role="progressbar" id="growth-progress" aria-label="Bloom progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="growth-fill"></span></div><strong id="growth-value">0%</strong></div>
+        <div class="outcome" id="outcome" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <aside class="side-column">
+        <section class="card needs-card" aria-labelledby="needs-title">
+          <div class="section-heading"><div><p class="eyebrow">READ THE SIGNS</p><h2 id="needs-title">Plant condition</h2></div><span class="condition-dot" id="condition-dot" aria-hidden="true"></span></div>
+          <div class="meters">
+            <div class="meter" data-meter="moisture"><div class="meter-label"><span><i class="meter-icon water-icon" aria-hidden="true">◒</i> Moisture</span><strong id="moisture-value">52</strong></div><div class="meter-track" role="progressbar" id="moisture-bar" aria-label="Soil moisture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"><span id="moisture-fill"></span></div></div>
+            <div class="meter" data-meter="nutrients"><div class="meter-label"><span><i class="meter-icon nutrient-icon" aria-hidden="true">✳</i> Nutrients</span><strong id="nutrients-value">48</strong></div><div class="meter-track" role="progressbar" id="nutrients-bar" aria-label="Soil nutrients" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48"><span id="nutrients-fill"></span></div></div>
+            <div class="meter" data-meter="health"><div class="meter-label"><span><i class="meter-icon health-icon" aria-hidden="true">♡</i> Vitality</span><strong id="health-value">80</strong></div><div class="meter-track" role="progressbar" id="health-bar" aria-label="Plant vitality" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span id="health-fill"></span></div></div>
+            <div class="meter" data-meter="stress"><div class="meter-label"><span><i class="meter-icon stress-icon" aria-hidden="true">〰</i> Stress</span><strong id="stress-value">12</strong></div><div class="meter-track" role="progressbar" id="stress-bar" aria-label="Plant stress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"><span id="stress-fill"></span></div></div>
+          </div>
+          <p class="meter-note">Keep moisture and nutrients above the low mark. Stress is safest when low; vitality must stay above zero.</p>
+        </section>
+
+        <section class="card action-card" aria-labelledby="action-title">
+          <div class="section-heading action-heading"><div><p class="eyebrow">ONE CHOICE EACH DAY</p><h2 id="action-title">How will you help?</h2></div><span class="key-hint">KEYS 1–4</span></div>
+          <div class="action-list">
+            <button class="action-button" data-action="water" type="button"><span class="action-icon water-action" aria-hidden="true">滴</span><span class="action-text"><strong>Water</strong><small>Restore soil moisture</small></span><kbd>1</kbd></button>
+            <button class="action-button" data-action="feed" type="button"><span class="action-icon feed-action" aria-hidden="true">✳</span><span class="action-text"><strong>Feed</strong><small>Replenish nutrients</small></span><kbd>2</kbd></button>
+            <button class="action-button" data-action="prune" type="button"><span class="action-icon prune-action" aria-hidden="true">✂</span><span class="action-text"><strong>Prune</strong><small>Ease stress, mend vitality</small></span><kbd>3</kbd></button>
+            <button class="action-button" data-action="protect" type="button"><span class="action-icon protect-action" aria-hidden="true">⌂</span><span class="action-text"><strong>Protect</strong><small>Soften today's weather</small></span><kbd>4</kbd></button>
+          </div>
+          <p class="action-tip" id="action-tip">Choose with care — the weather acts after your choice.</p>
+        </section>
+      </aside>
+    </section>
+
+    <section class="journal card" aria-labelledby="journal-title">
+      <div class="journal-heading"><div><p class="eyebrow">THE DAYS SO FAR</p><h2 id="journal-title">Garden journal</h2></div><button class="restart-button" id="restart-button" type="button"><span aria-hidden="true">↻</span> Start over</button></div>
+      <ol class="journal-list" id="journal-list" aria-live="polite" aria-relevant="additions text"><li class="journal-empty">Your first entry is waiting. Pick an action to begin.</li></ol>
+    </section>
+
+    <details class="how-to card">
+      <summary>How to play &amp; what the numbers mean</summary>
+      <div class="rules-grid">
+        <p><strong>Goal</strong>Reach 65% bloom progress by the end of Day 10 while keeping vitality above zero. Bloom and you win; vitality reaching zero means the plant withers.</p>
+        <p><strong>Moisture &amp; nutrients</strong>Both are soil reserves (0–100). Water and Feed restore one reserve, but not the other. Either running too low harms the plant and stalls growth.</p>
+        <p><strong>Vitality &amp; stress</strong>Vitality is the plant's health. Stress rises with rough weather and neglected needs; Pruning reduces it and restores a little vitality. High stress is harmful.</p>
+        <p><strong>Weather &amp; growth</strong>Each day's forecast is fixed, but its effects happen after your action. Protect softens that day's weather. Growth rewards a healthy balance; too much water can also harm the roots.</p>
+      </div>
+      <p class="rules-foot">All weather follows the same ten-day sequence on every run. Keyboard: press <kbd>1</kbd> Water, <kbd>2</kbd> Feed, <kbd>3</kbd> Prune, <kbd>4</kbd> Protect. Press <kbd>R</kbd> to restart.</p>
+    </details>
+    <footer><span>LAST LEAF</span><span>Small choices. One more day.</span></footer>
+  </main>
+</body>
+</html>

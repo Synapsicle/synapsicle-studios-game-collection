@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d32">
+  <title>Pocket Observatory — connect the stars</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="sky-grain" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Pocket Observatory home"><span class="wordmark-mark" aria-hidden="true">✳</span> POCKET <span>OBSERVATORY</span></a>
+      <div class="session-note"><span class="live-dot" aria-hidden="true"></span> FIELD NOTES <span class="session-number">NO. 03</span></div>
+    </header>
+
+    <section class="intro" id="top">
+      <div class="intro-copy">
+        <p class="eyebrow">A LITTLE PUZZLE, A WIDE SKY</p>
+        <h1>Make the stars<br><em>mean something.</em></h1>
+      </div>
+      <p class="intro-note">Every star has a name.<br>Every line has a place.<br><span>Can you find the shape?</span></p>
+    </section>
+
+    <nav class="map-tabs" aria-label="Choose a star map">
+      <button class="map-tab is-active" data-map="0" aria-current="step"><span class="tab-index">01</span><span class="tab-name">The Driftwing</span><span class="tab-state" aria-hidden="true"></span></button>
+      <button class="map-tab" data-map="1"><span class="tab-index">02</span><span class="tab-name">The Tideglass</span><span class="tab-state" aria-hidden="true"></span></button>
+      <button class="map-tab" data-map="2"><span class="tab-index">03</span><span class="tab-name">The Far Lantern</span><span class="tab-state" aria-hidden="true"></span></button>
+    </nav>
+
+    <section class="game-card" aria-label="Constellation puzzle">
+      <div class="board-column">
+        <div class="board-topline">
+          <div><p class="board-kicker" id="map-kicker">CHART 01 / NORTHERN SKY</p><h2 id="map-title">The Driftwing</h2></div>
+          <div class="progress-chip" aria-live="polite"><span id="progress-count">0 / 8</span><span class="progress-label">STARS</span></div>
+        </div>
+        <div class="sky-board" id="sky-board">
+          <div class="sky-corner sky-corner-a" aria-hidden="true">N<br><span>↑</span></div>
+          <div class="sky-corner sky-corner-b" aria-hidden="true">POCKET SKY · 01</div>
+          <svg id="star-map" viewBox="0 0 760 430" role="group" aria-labelledby="map-title map-description" preserveAspectRatio="xMidYMid meet">
+            <desc id="map-description">Choose the named stars in the order shown to draw the hidden constellation.</desc>
+            <g id="target-lines" class="target-lines" aria-hidden="true"></g>
+            <g id="drawn-lines" class="drawn-lines" aria-hidden="true"></g>
+            <g id="star-points"></g>
+          </svg>
+          <div class="board-hint" id="board-hint" aria-live="polite"><span class="hint-spark" aria-hidden="true">✦</span> Start with <strong id="next-star">Aster</strong></div>
+        </div>
+        <div class="board-footer"><span class="legend"><i class="legend-dot" aria-hidden="true"></i> named star</span><span class="legend"><i class="legend-line" aria-hidden="true"></i> your line</span><span class="footer-coordinate">RA 04h 18m&nbsp; · &nbsp;DEC +22°</span></div>
+      </div>
+
+      <aside class="side-panel" aria-label="Puzzle instructions and controls">
+        <div class="side-head"><span class="orbit-icon" aria-hidden="true">◎</span><span class="eyebrow">YOUR OBSERVATION</span></div>
+        <h3 id="goal-title">A wing caught<br>in a night breeze.</h3>
+        <p class="goal-copy" id="goal-copy">Join each named star in order. The faint guide shows where your constellation is headed.</p>
+        <div class="route-box">
+          <div class="route-heading"><span>STAR SEQUENCE</span><span id="route-progress">0 OF 8</span></div>
+          <ol class="route-list" id="route-list" aria-label="Star sequence"></ol>
+        </div>
+        <p class="feedback" id="feedback" role="status" aria-live="polite">Select <strong>Aster</strong> on the chart to begin.</p>
+        <div class="control-row">
+          <button class="control-button secondary" id="undo-button" type="button" title="Undo the last star (U)"><span aria-hidden="true">↶</span> Undo <kbd>U</kbd></button>
+          <button class="control-button secondary" id="reset-button" type="button" title="Reset this chart (R)"><span aria-hidden="true">⟲</span> Reset <kbd>R</kbd></button>
+        </div>
+        <button class="control-button primary" id="next-button" type="button" hidden>Next chart <span aria-hidden="true">→</span></button>
+        <p class="keyboard-note"><kbd>Tab</kbd> to a star, <kbd>Enter</kbd> to connect. <kbd>U</kbd> undo · <kbd>R</kbd> reset.</p>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>THREE ORIGINAL CONSTELLATIONS</span><span>LOOK UP. CONNECT. WONDER.</span><span>MADE FOR QUIET MOMENTS <span aria-hidden="true">✳</span></span></footer>
+  </main>
+</body>
+</html>

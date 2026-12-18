@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131b">
+  <title>Deep Signal — Sonar Memory</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Deep Signal home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>PELAGIC<span class="brand-divider">/</span>FIELD TERMINAL</span>
+      </a>
+      <span class="session-tag"><span class="live-dot" aria-hidden="true"></span> LISTENING POST 07</span>
+    </header>
+
+    <section class="intro" id="top" aria-labelledby="game-title">
+      <div class="intro-copy">
+        <p class="eyebrow">SONAR MEMORY PROTOCOL <span>·</span> 06 DEPTHS</p>
+        <h1 id="game-title">Deep <em>Signal</em></h1>
+        <p class="lede">The trench is answering. Listen to the pattern, then transmit it back—one signal at a time.</p>
+      </div>
+      <div class="depth-readout" aria-label="Current depth">
+        <span class="readout-label">CURRENT DEPTH</span>
+        <strong id="depth-number">—</strong>
+        <span class="readout-unit">METERS</span>
+      </div>
+    </section>
+
+    <section class="game-layout" aria-label="Sonar memory game">
+      <aside class="side-panel">
+        <div class="panel-heading"><span>MISSION LOG</span><span class="panel-index">DS—01</span></div>
+        <ol class="stage-list" id="stage-list" aria-label="Stage progress">
+          <li class="stage-item current" data-stage="0"><span class="stage-dot"></span><span class="stage-name">Shallow Shelf</span><span class="stage-length">02</span></li>
+          <li class="stage-item" data-stage="1"><span class="stage-dot"></span><span class="stage-name">Kelp Forest</span><span class="stage-length">03</span></li>
+          <li class="stage-item" data-stage="2"><span class="stage-dot"></span><span class="stage-name">Twilight Zone</span><span class="stage-length">04</span></li>
+          <li class="stage-item" data-stage="3"><span class="stage-dot"></span><span class="stage-name">Blackwater Rise</span><span class="stage-length">05</span></li>
+          <li class="stage-item" data-stage="4"><span class="stage-dot"></span><span class="stage-name">Abyssal Plain</span><span class="stage-length">06</span></li>
+          <li class="stage-item" data-stage="5"><span class="stage-dot"></span><span class="stage-name">The Hadal Gate</span><span class="stage-length">07</span></li>
+        </ol>
+        <div class="log-divider"></div>
+        <div class="score-block">
+          <span class="readout-label">SIGNAL INTEGRITY</span>
+          <strong><span id="score">000</span><small> PTS</small></strong>
+        </div>
+        <p class="side-note">A clean transmission earns more. Hints and missed echoes reduce your final score.</p>
+      </aside>
+
+      <section class="console" aria-labelledby="console-title">
+        <div class="console-topline">
+          <div><span class="eyebrow">DEEP-SCAN CONSOLE</span><h2 id="console-title">Echo chamber</h2></div>
+          <div class="round-counter"><span>INPUT</span><strong id="input-progress">0 <i>/ 2</i></strong></div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Signal sequence progress" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0"><span id="progress-fill"></span></div>
+
+        <div class="sonar-window" id="sonar-window" aria-label="Sonar display">
+          <div class="sonar-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="scan-line" aria-hidden="true"></div>
+          <div class="sonar-center" aria-hidden="true"><span class="center-cross">+</span><span class="center-core"></span></div>
+          <div class="echo-label" id="echo-label" aria-live="polite">STANDBY</div>
+          <div class="echo-readout" id="echo-readout">AWAITING OPERATOR</div>
+        </div>
+
+        <div class="signal-grid" id="signal-grid" role="group" aria-label="Signal glyphs to transmit">
+          <button class="signal-button" type="button" data-signal="0" aria-label="Transmit signal 1, Orbit"><span class="glyph glyph-orbit" aria-hidden="true">◎</span><span class="signal-name">ORBIT</span><kbd>1</kbd></button>
+          <button class="signal-button" type="button" data-signal="1" aria-label="Transmit signal 2, Fang"><span class="glyph glyph-fang" aria-hidden="true">△</span><span class="signal-name">FANG</span><kbd>2</kbd></button>
+          <button class="signal-button" type="button" data-signal="2" aria-label="Transmit signal 3, Current"><span class="glyph glyph-current" aria-hidden="true">≋</span><span class="signal-name">CURRENT</span><kbd>3</kbd></button>
+          <button class="signal-button" type="button" data-signal="3" aria-label="Transmit signal 4, Starfall"><span class="glyph glyph-star" aria-hidden="true">✳</span><span class="signal-name">STARFALL</span><kbd>4</kbd></button>
+          <button class="signal-button" type="button" data-signal="4" aria-label="Transmit signal 5, Trench"><span class="glyph glyph-trench" aria-hidden="true">⬡</span><span class="signal-name">TRENCH</span><kbd>5</kbd></button>
+          <button class="signal-button" type="button" data-signal="5" aria-label="Transmit signal 6, Pulse"><span class="glyph glyph-pulse" aria-hidden="true">⌁</span><span class="signal-name">PULSE</span><kbd>6</kbd></button>
+          <button class="signal-button" type="button" data-signal="6" aria-label="Transmit signal 7, Beacon"><span class="glyph glyph-beacon" aria-hidden="true">✦</span><span class="signal-name">BEACON</span><kbd>7</kbd></button>
+        </div>
+
+        <div class="console-footer">
+          <p class="status-line"><span class="status-indicator" aria-hidden="true"></span><span id="status-message" role="status" aria-live="polite">Press begin dive when ready.</span></p>
+          <div class="control-row">
+            <button class="utility-button" id="replay-button" type="button" disabled><span aria-hidden="true">↻</span> Replay signal</button>
+            <button class="utility-button hint-button" id="hint-button" type="button" disabled><span aria-hidden="true">◇</span> Hint <span class="hint-cost">−10</span></button>
+          </div>
+        </div>
+        <div class="start-row">
+          <button class="primary-button" id="start-button" type="button"><span>Begin dive</span><span aria-hidden="true">↗</span></button>
+          <button class="restart-button" id="restart-button" type="button" aria-label="Restart game">Restart run</button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <p><span class="footer-mark" aria-hidden="true">◉</span> SIGNALS ARE NEVER REPEATED WITHIN A DEPTH.</p>
+      <p>OPERATOR MANUAL <span>01 / 06</span></p>
+    </footer>
+  </main>
+
+  <div class="sr-only" id="announcer" aria-live="assertive" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5e9">
+  <title>Tiny Tidal Kitchen</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Tiny Tidal Kitchen home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span><strong>Tiny Tidal</strong><small>KITCHEN</small></span>
+      </a>
+      <div class="topbar-note"><span class="sun-dot" aria-hidden="true"></span> A little seaside lunch rush</div>
+      <div class="top-actions">
+        <button id="pauseBtn" class="button button-quiet" type="button" disabled aria-label="Pause game">Ⅱ <span>Pause</span></button>
+        <button id="restartBtn" class="button button-quiet" type="button" aria-label="Restart game">↻ <span>Restart</span></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro-row" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">SALT AIR. QUICK HANDS. GOOD FOOD.</p>
+          <h1 id="page-title">Tiny Tidal Kitchen</h1>
+          <p class="intro-copy">A handful of hungry guests. A tiny counter. Let’s make their day.</p>
+        </div>
+        <div class="scoreboard" aria-label="Game score and combo">
+          <div class="stat-chip"><span class="stat-label">SCORE</span><strong id="scoreText">0000</strong></div>
+          <div class="stat-chip combo-chip"><span class="stat-label">COMBO</span><strong><span id="comboText">0</span><small>×</small></strong></div>
+          <div class="stat-chip"><span class="stat-label">SERVED</span><strong><span id="servedText">0</span><small>/ 8</small></strong></div>
+        </div>
+      </section>
+
+      <section class="rush-meter" aria-label="Rush timer">
+        <div class="meter-heading"><span><span class="clock-icon" aria-hidden="true">◷</span> LUNCH RUSH</span><strong id="timeText">01:35</strong></div>
+        <div class="meter-track"><div id="rushFill" class="meter-fill"></div></div>
+      </section>
+
+      <div class="game-layout">
+        <section class="ticket-column" aria-label="Guest order tickets">
+          <div class="section-heading">
+            <div><span class="section-kicker">AT THE WINDOW</span><h2>Guest tickets</h2></div>
+            <span id="ticketCount" class="ticket-count">8 orders</span>
+          </div>
+          <article id="currentTicket" class="ticket-card" aria-live="polite" aria-atomic="true"></article>
+          <div class="up-next-heading"><span>UP NEXT</span><span class="tiny-wave" aria-hidden="true">〰</span></div>
+          <div id="queueList" class="queue-list" aria-label="Upcoming orders"></div>
+          <p id="gameMessage" class="game-message" role="status" aria-live="polite">Ready when you are, chef. Start the rush to begin!</p>
+        </section>
+
+        <section class="counter-panel" aria-label="Kitchen counter">
+          <div class="counter-topline"><div><span class="section-kicker">YOUR LITTLE COUNTER</span><h2>Build the order</h2></div><span class="counter-sparkle" aria-hidden="true">✳</span></div>
+          <div class="recipe-area">
+            <div class="recipe-title-row"><div><span class="recipe-label">TODAY’S RECIPE</span><h3 id="recipeName">Waiting for a guest…</h3></div><span class="recipe-stamp">MADE<br>WITH CARE</span></div>
+            <div id="recipeSequence" class="recipe-sequence" aria-label="Required ingredient sequence"></div>
+            <div class="patience-row"><span>Guest patience</span><strong id="patienceText">Ready to start</strong></div>
+            <div class="patience-track"><div id="patienceFill" class="patience-fill"></div></div>
+          </div>
+
+          <div class="ingredient-heading"><span class="recipe-label">PICK INGREDIENTS IN ORDER</span><span class="key-hint">Keys 1–8</span></div>
+          <div id="ingredientGrid" class="ingredient-grid" aria-label="Ingredient buttons"></div>
+          <div class="selection-label"><span>Your plate</span><span id="selectionCount">0 ingredients</span></div>
+          <div id="selectionRow" class="selection-row" aria-live="polite" aria-label="Your selected ingredients"></div>
+          <div class="action-row">
+            <button id="clearBtn" class="button button-outline" type="button" disabled>Clear plate</button>
+            <button id="serveBtn" class="button button-serve" type="button" disabled>Serve this order <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="keyboard-note"><span aria-hidden="true">⌨</span> Click ingredients or press <kbd>1</kbd>–<kbd>8</kbd>. <kbd>Enter</kbd> serves · <kbd>P</kbd> pauses.</div>
+        </section>
+      </div>
+
+      <section class="howto" aria-label="How to play">
+        <div class="howto-icon" aria-hidden="true">☼</div>
+        <div><strong>How to play</strong><p>Match the recipe from left to right, then serve before your guest’s patience or the lunch rush runs out. A perfect order keeps your combo going!</p></div>
+        <button id="startBtn" class="button button-start" type="button">Start the rush <span aria-hidden="true">→</span></button>
+      </section>
+      <footer><span>SMALL KITCHEN, BIG HEART</span><span>Made by the water <span aria-hidden="true">·</span> 1–8 to pick <span aria-hidden="true">·</span> No rush… well, a little rush.</span></footer>
+    </main>
+  </div>
+
+  <div id="pauseOverlay" class="overlay" hidden>
+    <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <div class="dialog-icon" aria-hidden="true">Ⅱ</div><p class="eyebrow">TAKE A BREATH</p><h2 id="pauseTitle">Kitchen’s paused</h2><p>Your guests can wait. The kettle’s still warm.</p>
+      <button id="resumeBtn" class="button button-start" type="button">Back to the kitchen <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+
+  <div id="resultsOverlay" class="overlay" hidden>
+    <div class="dialog-card results-card" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
+      <div class="dialog-icon result-icon" aria-hidden="true">✳</div><p class="eyebrow" id="resultsEyebrow">SHIFT COMPLETE</p><h2 id="resultsTitle">What a lovely rush!</h2><p id="resultsCopy">The whole seaside is smiling.</p>
+      <div class="results-stats"><div><span>FINAL SCORE</span><strong id="finalScore">0</strong></div><div><span>ORDERS SERVED</span><strong id="finalServed">0 / 8</strong></div><div><span>ORDERS MISSED</span><strong id="finalMissed">0</strong></div></div>
+      <button id="playAgainBtn" class="button button-start" type="button">Play again <span aria-hidden="true">↻</span></button>
+    </div>
+  </div>
+</body>
+</html>

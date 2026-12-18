@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a29">
+  <title>Mothlight — A lantern maze</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="#game" aria-label="Mothlight home"><span class="brand-mark" aria-hidden="true">✦</span> Mothlight</a>
+      <div class="top-note"><span class="moon-dot" aria-hidden="true"></span> A little night walk</div>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">THE MOON GARDEN · NIGHT 01</div>
+      <h1 id="page-title">Follow the <em>quiet light.</em></h1>
+      <p>Guide a small moth through the sleeping garden. Keep your lantern lit, mind the shadows, and find the moonflower.</p>
+    </section>
+
+    <section class="game-layout" id="game" aria-label="Mothlight game">
+      <div class="board-card">
+        <div class="board-head">
+          <div>
+            <div class="level-kicker" id="level-kicker">CHAPTER 01</div>
+            <h2 id="level-title">The Fern Gate</h2>
+          </div>
+          <button class="restart-button" id="restart" type="button" title="Restart this level (R)"><span aria-hidden="true">↻</span> Restart</button>
+        </div>
+        <div class="board-wrap">
+          <div class="board" id="board" role="grid" aria-label="Maze grid"></div>
+        </div>
+        <div class="board-legend" aria-label="Tile legend">
+          <span><i class="legend-dot moth-dot">✦</i> You</span>
+          <span><i class="legend-dot flower-dot">✿</i> Moonflower</span>
+          <span><i class="legend-dot shade-dot"></i> Deep shade</span>
+          <span><i class="legend-dot owl-dot">◉</i> Night owl</span>
+        </div>
+      </div>
+
+      <aside class="side-panel" aria-label="Game status and controls">
+        <section class="energy-card" aria-labelledby="energy-label">
+          <div class="energy-top"><span id="energy-label">LANTERN ENERGY</span><strong id="energy-value">20 <small>turns</small></strong></div>
+          <div class="energy-track" role="progressbar" id="energy-bar" aria-label="Lantern energy" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20"><div class="energy-fill" id="energy-fill"></div></div>
+          <p id="energy-tip">Every step costs a spark. Shadows cost extra.</p>
+        </section>
+
+        <section class="message-card" aria-live="polite" aria-atomic="true">
+          <div class="message-icon" id="message-icon" aria-hidden="true">☾</div>
+          <div><h3 id="message-title">A soft beginning</h3><p id="message-text">The flower is waiting in the dark.</p></div>
+        </section>
+
+        <section class="controls-card" aria-labelledby="controls-title">
+          <div class="section-head"><h3 id="controls-title">Choose a direction</h3><span class="key-hint">ARROW KEYS</span></div>
+          <div class="dpad" aria-label="Directional controls">
+            <span class="dpad-space"></span><button class="move-button" data-dir="up" type="button" aria-label="Move up">↑</button><span class="dpad-space"></span>
+            <button class="move-button" data-dir="left" type="button" aria-label="Move left">←</button><button class="move-button" data-dir="down" type="button" aria-label="Move down">↓</button><button class="move-button" data-dir="right" type="button" aria-label="Move right">→</button>
+          </div>
+          <p class="control-caption">Tap a direction or use <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> (WASD works too).</p>
+        </section>
+
+        <section class="howto-card" aria-labelledby="howto-title">
+          <div class="howto-icon" aria-hidden="true">✧</div>
+          <div><h3 id="howto-title">A few things to know</h3>
+            <ul>
+              <li>Find the <b>moonflower</b> before your lantern fades.</li>
+              <li><b>Deep shade</b> drains an extra spark; thornbushes drain two.</li>
+              <li>Touch a <b>glowbloom</b> to regain energy. Keep clear of the owl!</li>
+            </ul>
+            <p class="tutorial-note">Walls are quiet; bumping them costs no energy. Restart any time with <kbd>R</kbd>.</p>
+          </div>
+        </section>
+
+        <section class="chapters" aria-label="Select a chapter">
+          <div class="section-head"><h3>Night paths</h3><span id="progress-label">1 OF 3</span></div>
+          <div class="chapter-list" id="chapter-list"></div>
+        </section>
+      </aside>
+    </section>
+    <footer class="footer"><span>Made for wandering, one turn at a time.</span><span>Take the path the moon remembers.</span></footer>
+  </main>
+</body>
+</html>

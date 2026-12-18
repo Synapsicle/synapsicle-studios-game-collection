@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111715">
+  <title>Archive of Echoes — a codebreaking game</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#main" aria-label="Archive of Echoes home"><span class="mark" aria-hidden="true">✳</span> ARCHIVE <span class="wordmark-light">OF ECHOES</span></a>
+      <div class="top-note"><span class="live-dot" aria-hidden="true"></span> FIELD DESK <span class="top-note-divider">/</span> VOL. 03</div>
+    </header>
+
+    <main id="main">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span>THE QUIET ARCHIVE</span><span class="eyebrow-line"></span><span>CASE FILES 01—03</span></div>
+        <h1 id="page-title">Some things are<br><em>meant to be found.</em></h1>
+        <p class="intro-copy">Three sealed records. Four symbols in each. Read the fragments, test your theory, and listen for the pattern in the echoes.</p>
+      </section>
+
+      <div class="game-layout">
+        <aside class="case-rail" aria-label="Choose a case">
+          <div class="rail-heading"><span>OPEN DOSSIERS</span><span class="rail-count" id="rail-count">01 / 03</span></div>
+          <nav class="case-list" id="case-list"></nav>
+          <div class="rail-foot"><span class="tiny-star" aria-hidden="true">✳</span><p>Every archive holds one<br>four-symbol sequence.</p></div>
+        </aside>
+
+        <section class="case-panel" aria-labelledby="case-title">
+          <div class="case-topline"><span class="case-number" id="case-number">FILE 01</span><span class="case-status" id="case-status">UNOPENED</span></div>
+          <h2 id="case-title">The Lantern Room</h2>
+          <p class="case-description" id="case-description"></p>
+
+          <div class="evidence-block">
+            <div class="section-label"><span>ARCHIVE FRAGMENTS</span><span class="label-rule"></span><span class="fragment-count">02 NOTES</span></div>
+            <div class="clue-list" id="clue-list"></div>
+          </div>
+
+          <div class="code-section">
+            <div class="section-label"><span>YOUR TRANSMISSION</span><span class="label-rule"></span><span class="section-hint">4 POSITIONS</span></div>
+            <div class="guess-slots" id="guess-slots" role="group" aria-label="Your four-symbol guess"></div>
+            <div class="palette-heading"><span>SYMBOL INDEX</span><span class="section-hint">CHOOSE A SLOT, THEN A SYMBOL</span></div>
+            <div class="symbol-palette" id="symbol-palette" aria-label="Symbol palette"></div>
+            <div class="action-row">
+              <button class="button button-primary" id="submit-guess" type="button">Transmit guess <span aria-hidden="true">↗</span></button>
+              <button class="button button-quiet" id="hint-button" type="button">Request a hint <span aria-hidden="true">⌁</span></button>
+              <button class="button button-quiet reveal-button" id="reveal-button" type="button">Reveal code</button>
+            </div>
+          </div>
+
+          <div class="feedback-box" id="feedback-box" aria-live="polite" aria-atomic="true">
+            <span class="feedback-mark" aria-hidden="true">✳</span><p id="feedback-text">Select a slot and build your first transmission.</p>
+          </div>
+
+          <section class="history-section" aria-labelledby="history-title">
+            <div class="section-label"><span id="history-title">TRANSMISSION LOG</span><span class="label-rule"></span><span class="guess-counter" id="guess-counter">0 / 8</span></div>
+            <div class="history-list" id="history-list"></div>
+            <div class="history-empty" id="history-empty">No transmissions recorded. The archive is listening.</div>
+          </section>
+        </section>
+      </div>
+
+      <section class="summary-panel" id="summary-panel" hidden aria-labelledby="summary-title">
+        <div class="summary-seal" aria-hidden="true">✳</div>
+        <div class="eyebrow"><span>ALL RECORDS ACCOUNTED FOR</span></div>
+        <h2 id="summary-title">The archive remembers.</h2>
+        <p id="summary-copy"></p>
+        <div class="summary-results" id="summary-results"></div>
+        <button class="button button-primary" id="restart-all" type="button">Begin again <span aria-hidden="true">↻</span></button>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span>ARCHIVE OF ECHOES</span><span>THINK SLOWLY. LISTEN CLOSELY.</span><button id="restart-current" type="button">Restart this case</button></footer>
+  </div>
+</body>
+</html>

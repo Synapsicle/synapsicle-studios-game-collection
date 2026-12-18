@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080914">
+  <title>Rift Runner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="#game" aria-label="Rift Runner home"><span class="mark" aria-hidden="true">✦</span> RIFT<span class="wordmark-light">RUNNER</span></a>
+      <div class="top-meta"><span class="edition">ARCADE / 01</span><span class="live-dot" aria-hidden="true"></span><span>LOCAL RUN</span></div>
+    </header>
+
+    <section class="game-card" id="game" aria-label="Rift Runner game">
+      <div class="game-heading">
+        <div><p class="eyebrow">THE RIFT IS OPEN</p><h1>Hold your line.<br><span>Find your way through.</span></h1></div>
+        <p class="heading-note">A quick reflex run<br>through the unknown.</p>
+      </div>
+
+      <div class="arena-wrap">
+        <div class="hud" aria-label="Run status">
+          <div class="hud-item score-item"><span class="hud-label">SCORE</span><strong id="score">000000</strong></div>
+          <div class="hud-center"><span class="run-label" id="run-label">READY TO RUN</span><div class="progress-track" aria-label="Run progress"><span id="progress-fill"></span></div><span class="time-readout" id="time-left">01:00</span></div>
+          <div class="hud-item best-item"><span class="hud-label">BEST</span><strong id="best">000000</strong></div>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="game-canvas" width="960" height="600" role="img" aria-label="Three-lane runner game. Switch lanes to avoid red hazards and collect cyan energy orbs."></canvas>
+          <div class="overlay" id="overlay" aria-live="polite">
+            <div class="overlay-panel">
+              <div class="overlay-kicker" id="overlay-kicker">A 60-SECOND RUN</div>
+              <h2 id="overlay-title">Ready to<br><em>cross over?</em></h2>
+              <p id="overlay-copy">Dodge the rift shards, catch the energy, and stay in motion. Three impacts end your run.</p>
+              <button class="primary-button" id="main-action" type="button"><span>START RUN</span><span aria-hidden="true">↗</span></button>
+              <p class="overlay-hint" id="overlay-hint">Use ← → or A / D to switch lanes</p>
+            </div>
+          </div>
+          <div class="corner-tag" aria-hidden="true"><span class="corner-icon">◈</span> RIFT SECTOR 09</div>
+        </div>
+        <div class="under-arena">
+          <div class="integrity" aria-label="Integrity"><span class="under-label">INTEGRITY</span><div class="pips" id="pips"><i></i><i></i><i></i></div></div>
+          <p class="arena-tip"><span class="tip-key">←</span><span class="tip-key">→</span> SWITCH LANES <span class="tip-sep">/</span> <kbd>SPACE</kbd> PAUSE</p>
+          <button class="restart-button" id="restart" type="button" aria-label="Restart run">↻ <span>RESTART</span></button>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="legend"><span class="legend-item"><i class="legend-orb"></i> ENERGY <b>+125</b></span><span class="legend-item"><i class="legend-shard"></i> RIFT SHARD <b>−1 INTEGRITY</b></span></div>
+        <p class="bottom-note">STAY SHARP. THE RIFT DOESN’T WAIT.</p>
+      </div>
+    </section>
+
+    <nav class="touch-controls" aria-label="Touch game controls">
+      <button class="lane-button" id="left-control" type="button" aria-label="Move one lane left"><span aria-hidden="true">←</span><small>LEFT</small></button>
+      <button class="pause-button" id="pause-control" type="button" aria-label="Pause run">Ⅱ<small>PAUSE</small></button>
+      <button class="lane-button" id="right-control" type="button" aria-label="Move one lane right"><span aria-hidden="true">→</span><small>RIGHT</small></button>
+    </nav>
+    <footer class="footer"><span>RIFT RUNNER <span class="footer-dim">// FIND THE SIGNAL</span></span><span>NO TWO RUNS ARE THE SAME</span></footer>
+  </main>
+</body>
+</html>

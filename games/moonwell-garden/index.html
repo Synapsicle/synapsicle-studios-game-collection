@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a26">
+  <title>Moonwell Garden</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Moonwell Garden home">
+        <span class="wordmark-mark" aria-hidden="true">✦</span>
+        <span>MOONWELL <b>GARDEN</b></span>
+      </a>
+      <button class="quiet-button" id="restart-button" type="button" title="Start a fresh garden">↻ <span>Restart</span></button>
+    </header>
+
+    <section class="intro" id="top" aria-labelledby="game-title">
+      <div class="intro-copy">
+        <p class="eyebrow">A LITTLE NIGHT-GARDEN STORY</p>
+        <h1 id="game-title">Grow gently.<br><em>Dream in bloom.</em></h1>
+        <p class="intro-text">Eight quiet days to make a home for moonlit flowers. Plant with care, mind the weather, and let the garden find its rhythm.</p>
+      </div>
+      <div class="moon-art" aria-hidden="true">
+        <svg viewBox="0 0 180 180" role="img">
+          <circle class="orbit orbit-one" cx="90" cy="90" r="72" />
+          <circle class="orbit orbit-two" cx="90" cy="90" r="57" />
+          <path class="moon-shape" d="M109 29a62 62 0 1 0 43 105A69 69 0 0 1 109 29Z" />
+          <circle class="moon-dot" cx="50" cy="55" r="2" /><circle class="moon-dot" cx="137" cy="53" r="2" />
+          <path class="moon-spark" d="M37 110v9m-4.5-4.5h9M145 112v9m-4.5-4.5h9" />
+        </svg>
+        <span class="moon-caption">a garden under<br>kind skies</span>
+      </div>
+    </section>
+
+    <section class="game-panel" aria-label="Garden game">
+      <div class="day-strip">
+        <div class="day-heading"><span class="day-kicker">YOUR GARDEN JOURNAL</span><strong id="day-label">DAY 1 <small>OF 8</small></strong></div>
+        <div class="day-track" aria-label="Days elapsed"><div id="day-progress" class="day-progress"></div></div>
+        <div class="condition-pair">
+          <div class="condition"><span class="condition-symbol" id="moon-symbol" aria-hidden="true">☾</span><span><small>MOON</small><b id="moon-label">Waxing</b></span></div>
+          <div class="condition"><span class="condition-symbol weather-symbol" id="weather-symbol" aria-hidden="true">☁</span><span><small>SKY</small><b id="weather-label">Mist</b></span></div>
+        </div>
+      </div>
+
+      <div class="resource-row" aria-label="Garden resources">
+        <div class="resource-card water-card"><span class="resource-icon" aria-hidden="true">◈</span><span class="resource-name">WATER</span><strong id="water-value">7</strong><span class="resource-limit">/ 12</span><span class="resource-note" id="water-note">stillwell stores</span></div>
+        <div class="resource-card seed-card"><span class="resource-icon" aria-hidden="true">✿</span><span class="resource-name">SEEDS</span><strong id="seed-value">7</strong><span class="resource-limit">packets</span><span class="resource-note">ready to sow</span></div>
+        <div class="resource-card bloom-card"><span class="resource-icon" aria-hidden="true">✧</span><span class="resource-name">BLOOMS</span><strong id="bloom-value">0</strong><span class="resource-limit">growing</span><span class="resource-note">in your beds</span></div>
+      </div>
+
+      <div class="play-layout">
+        <section class="garden-section" aria-labelledby="garden-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR LITTLE PATCH</p><h2 id="garden-heading">The garden beds</h2></div>
+            <span class="plot-count">12 plots</span>
+          </div>
+          <p class="garden-hint" id="garden-hint">Choose an action, then select a plot. Your flowers grow overnight when their soil is moist.</p>
+          <div class="garden-frame">
+            <div class="garden-deck" aria-hidden="true"><span>MOONWELL</span><span>~</span><span>MOONWELL</span></div>
+            <div class="garden-grid" id="garden-grid" role="group" aria-label="Twelve garden plots"></div>
+            <div class="garden-ground" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+          </div>
+          <div class="legend"><span><i class="legend-dot moist"></i>moist soil</span><span><i class="legend-dot dry"></i>dry soil</span><span><i class="legend-dot ripe"></i>mature bloom</span></div>
+          <div class="journal" aria-live="polite" aria-atomic="true"><span class="journal-mark" aria-hidden="true">✎</span><p id="journal-message">A soft mist settles over the empty beds. Your first seeds are waiting.</p></div>
+        </section>
+
+        <aside class="action-panel" aria-labelledby="action-heading">
+          <div class="section-heading action-title"><div><p class="eyebrow">TODAY'S LITTLE CHOICE</p><h2 id="action-heading">Tend the garden</h2></div></div>
+          <div class="action-tabs" role="group" aria-label="Choose today's action">
+            <button class="action-tab is-active" type="button" data-action="plant" aria-pressed="true"><span>✿</span><b>Plant</b></button>
+            <button class="action-tab" type="button" data-action="water" aria-pressed="false"><span>◈</span><b>Water</b></button>
+            <button class="action-tab" type="button" data-action="gather" aria-pressed="false"><span>✧</span><b>Gather</b></button>
+          </div>
+          <div id="action-content"></div>
+          <div class="turn-footer">
+            <p id="turn-instruction">Choose a flower, then tap an empty plot.</p>
+            <button class="primary-button" id="end-day-button" type="button" disabled>Settle in for the night <span aria-hidden="true">→</span></button>
+            <p class="turn-reminder">One garden action each day · overnight dew restores 1 water</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="results-panel" id="results-panel" hidden aria-live="polite" aria-labelledby="results-title">
+        <div class="results-flower" aria-hidden="true">✿</div><p class="eyebrow">THE EIGHTH NIGHT HAS PASSED</p>
+        <h2 id="results-title">Your garden is a small wonder.</h2>
+        <p id="results-copy"></p>
+        <div class="results-stats" id="results-stats"></div>
+        <button class="primary-button" id="play-again-button" type="button">Plant another moon garden <span aria-hidden="true">↻</span></button>
+      </section>
+    </section>
+    <footer class="footer-note"><span>Take your time. The moon always comes around again.</span><span>MOONWELL GARDEN <i>·</i> 8 DAYS UNDER THE STARS</span></footer>
+  </main>
+</body>
+</html>
